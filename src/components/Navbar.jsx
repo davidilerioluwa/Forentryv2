@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   AiOutlineLogin,
   AiOutlineMenu,
@@ -38,10 +39,14 @@ function Navbar() {
           <AiOutlineArrowLeft className='ml-auto border-2 text-2xl rounded-full' />
         </div>
         <div className=' text-center  h-full'>
-          <h1 className='border-b-2 mt-3'>Home</h1>
+          <Link to='/' onClick={() => setOpen(false)}>
+            <h1 className='border-b-2 mt-3'>Home</h1>
+          </Link>
           <h1 className='border-b-2 mt-3'>About</h1>
           <h1 className='border-b-2 mt-3'>Jobs</h1>
-          <h1 className='border-b-2 mt-3'>Post job</h1>
+          <Link to='/post-job' onClick={() => setOpen(false)}>
+            <h1 className='border-b-2 mt-3'>Post job</h1>
+          </Link>
         </div>
       </aside>
     </header>
