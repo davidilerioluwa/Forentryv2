@@ -7,9 +7,9 @@ import {
 } from 'react-icons/ai';
 function Navbar() {
   const [open, setOpen] = useState(false);
-  const navPages = ['Home', 'About', 'Jobs', 'Post job'];
+  const navPages = ['Home', 'About', 'Jobs', 'Companies', 'Post job'];
   return (
-    <header className='h-16 '>
+    <header className='h-16 z-22'>
       <nav className='flex w-full fixed top-0 h-16 bg-lgray border-b-1 border-dgray shadow-md'>
         <div className='flex justify-between items-center w-5/6 mx-auto '>
           <AiOutlineMenu
@@ -31,7 +31,7 @@ function Navbar() {
         </div>
       </nav>
       <aside
-        className={`fixed w-1/2 top-0 bottom-0 left-0 bg-lblue md:hidden py-8  px-4 duration-300
+        className={`fixed w-1/2 top-0 bottom-0 left-0 bg-mgray md:hidden py-8  px-4 duration-300 text-lblue z-22
         ${open ? 'translate-x-0' : 'translate-x-[-350px]'}
         `}
       >
@@ -44,6 +44,7 @@ function Navbar() {
           </Link>
           <h1 className='border-b-2 mt-3'>About</h1>
           <h1 className='border-b-2 mt-3'>Jobs</h1>
+          <h1 className='border-b-2 mt-3'>Companies</h1>
           <Link to='/post-job' onClick={() => setOpen(false)}>
             <h1 className='border-b-2 mt-3'>Post job</h1>
           </Link>

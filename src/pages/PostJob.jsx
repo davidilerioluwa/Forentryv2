@@ -1,6 +1,31 @@
 import React from 'react';
-
+import Select from 'react-select';
 function PostJob() {
+  const jobType = [
+    { value: 'freelance', label: 'Freelance' },
+    { value: 'fullTime', label: 'Full Time' },
+    { value: 'partTime', label: 'Part Time' },
+    { value: 'internship', label: 'Internship' },
+    { value: 'contract', label: 'Contract' },
+  ];
+  const gender = [
+    { value: '', label: '-' },
+    { value: 'male', label: 'Male' },
+    { value: 'female', label: 'Female' },
+  ];
+  const qualification = [
+    { value: 'associate', label: 'Associate Degree' },
+    { value: 'bachelor', label: 'Bachelor Degree' },
+    { value: 'certificate', label: 'Certificate' },
+    { value: 'diploma', label: 'Diploma' },
+  ];
+  const size = [
+    { value: '-', label: '-' },
+    { value: '1-50', label: '1-50' },
+    { value: '51-100', label: '50-100' },
+    { value: '101-200', label: '101-200' },
+    { value: 'above', label: '>200' },
+  ];
   return (
     <section className='p-6 bg-lgray text-dgray'>
       <div className='flex h-48 bg-mgray'>
@@ -31,11 +56,13 @@ function PostJob() {
           <label htmlFor=''>Remote Position</label>
           <input type='checkbox' />
         </div>
-        <div className='flex flex-col sm:flex-row sm:gap-2 flex-wrap sm:justify-between'>
+        <div className='flex flex-col sm:flex-row gap-2 flex-wrap sm:justify-between'>
           <div className='flex flex-col'>
             <label htmlFor=''>Job type</label>
-            <input
-              type='text'
+            <Select
+              defaultValue={''}
+              onChange={''}
+              options={jobType}
               className='border-2 rounded-sm p-1 outline-none'
             />
           </div>
@@ -58,8 +85,8 @@ function PostJob() {
           </div>
           <div className='flex flex-col'>
             <label htmlFor=''>Gender</label>
-            <input
-              type='text'
+            <Select
+              options={gender}
               className='border-2 rounded-sm p-1 outline-none'
               placeholder='Choose a gender'
             />
@@ -74,8 +101,8 @@ function PostJob() {
           </div>
           <div className='flex flex-col'>
             <label htmlFor=''>Job qualification</label>
-            <input
-              type='text'
+            <Select
+              options={qualification}
               className='border-2 rounded-sm p-1 outline-none'
               placeholder='Choose a job qualification'
             />
@@ -106,7 +133,7 @@ function PostJob() {
             placeholder='Enter the name of the company'
           />
         </div>
-        <div className='flex flex-col sm:flex-row sm:gap-2 flex-wrap sm:justify-between'>
+        <div className='flex flex-col sm:flex-row gap-2 flex-wrap sm:justify-between'>
           <div className='flex flex-col'>
             <label htmlFor=''>Website</label>
             <input
@@ -128,7 +155,7 @@ function PostJob() {
             <input
               type='url'
               className='border-2 rounded-sm p-1 outline-none'
-              placeholder='t=Twitter url'
+              placeholder='Twitter url'
             />
           </div>
         </div>
@@ -146,11 +173,11 @@ function PostJob() {
             className='border-2 rounded-sm p-1 outline-none'
           ></textarea>
         </div>
-        <div className='flex flex-col sm:flex-row sm:gap-2 flex-wrap sm:justify-between'>
+        <div className='flex flex-col sm:flex-row gap-2 flex-wrap sm:justify-between'>
           <div className='flex flex-col'>
             <label htmlFor=''>Team size</label>
-            <input
-              type='text'
+            <Select
+              options={size}
               className='border-2 rounded-sm p-1 outline-none w-full'
             />
           </div>
