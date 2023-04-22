@@ -59,6 +59,7 @@ function PostJob() {
         <div className='flex flex-col sm:flex-row gap-2 flex-wrap sm:justify-between'>
           <div className='flex flex-col'>
             <label htmlFor=''>Job type</label>
+
             <Select
               defaultValue={''}
               onChange={''}

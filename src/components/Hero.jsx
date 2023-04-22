@@ -18,31 +18,37 @@ export default function Hero() {
     countries();
   });
   return (
-    <main className="bg-[url('/images/hero.jpg')] bg-cover bg-no-repeat bg h-[500px] p-12 flex w-full">
-      <div className='flex flex-col gap-16 text-lblue opacity-100 z-2 text-yellow m-auto'>
-        <div className='text-center '>
-          <h1 className='text-2xl font-bold'>
+    // <main className="bg-[url('/images/hero.jpg')] bg-cover bg-no-repeat bg h-[500px] p-12 flex w-full">
+    <main className='bg-dgray h-[720px] p-8 flex w-full'>
+      <div className='flex flex-col gap-12 text-lblue opacity-100 z-2 text-black m-auto'>
+        <div className='text-left '>
+          <h1 className='text-3xl font-bold'>
             Bringing you the platform to search for entry level jobs and
             internships
           </h1>
-          <p>Search entry Jobs in your niche in tech</p>
+          <p className='text-lgray text-2xl'>
+            Search entry Jobs in your niche in tech
+          </p>
         </div>
         <form
           action=''
-          className='flex flex-col md:flex-row  gap-3 w-4/5 mx-auto'
+          className='flex flex-col md:flex-row w-full  gap-3 w-4/5 mx-auto'
         >
           <input
             type='text'
-            className='h-8 w-full border-2 border-dblue outline-0 p-2'
+            className='h-16 w-full outline-0 p-2 rounded-md'
             placeholder='Departments'
           />
           <input
             type='text'
-            className='h-8 w-full border-2 border-dblue outline-0 p-2'
+            className='h-16 w-full  outline-0 p-2 rounded-md'
             placeholder='Location'
           />
-          <button type='submit' className='bg-dblue h-8 w-full'>
-            Search
+          <button
+            type='submit'
+            className='bg-dblue hover:bg-lblue h-16 w-full rounded-md text-2xl text-white'
+          >
+            Find Jobs
           </button>
         </form>
       </div>
