@@ -2,8 +2,8 @@ import React from 'react';
 import { AiOutlineTwitter, AiOutlineLinkedin } from 'react-icons/ai';
 function Footer() {
   return (
-    <footer className='bg-lgray'>
-      <section className='flex flex-col md:flex-row p-6 gap-4 w-full items-center justify-around border-y-2 border-lblue text-dgray'>
+    <footer className='bg-dgray'>
+      <section className='flex flex-col md:flex-row p-6 gap-4 w-full items-center justify-around border-y-2 border-white text-white'>
         <div>
           <h1 className='text-3xl text-center'>forEntry</h1>
           <p>Best platform to search for your entry level jobs </p>
@@ -25,7 +25,7 @@ function Footer() {
           </div>
         </div>
       </section>
-      <footer className='h-12 bg-lblue flex'>
+      <footer className='h-12 bg-dgray flex'>
         <p className='m-auto'>2023 forEntry. All rights reserved</p>
       </footer>
     </footer>

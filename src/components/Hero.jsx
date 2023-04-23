@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-
+import { FaSearch, FaSearchLocation } from 'react-icons/fa';
 export default function Hero() {
   // const url = ' http://api.geonames.org/countryInfo?username=demo';
   const url = 'https://harvest.greenhouse.io/v1/jobs/%7Bjob_id%7D/openings';
@@ -32,21 +32,38 @@ export default function Hero() {
         </div>
         <form
           action=''
-          className='flex flex-col md:flex-row w-full  gap-3 w-4/5 mx-auto'
+          className='flex flex-col md:flex-row w-full  gap-6 w-4/5 mx-auto'
         >
-          <input
-            type='text'
-            className='h-16 w-full outline-0 p-2 rounded-md'
-            placeholder='Departments'
-          />
-          <input
-            type='text'
-            className='h-16 w-full  outline-0 p-2 rounded-md'
-            placeholder='Location'
-          />
+          <div className='flex items-center w-full bg-white rounded-md p-2'>
+            <label
+              htmlFor=''
+              className='w-1/12 md:w-2/12 p-2 text-2xl text-dgray'
+            >
+              <FaSearch />
+            </label>
+            <input
+              type='text'
+              className='h-16 w-full outline-0 p-1 text-xl text-black '
+              placeholder='Job title, keywords, company, department'
+            />
+          </div>
+          <div className='flex items-center w-full bg-white rounded-md p-2'>
+            <label
+              htmlFor=''
+              className='w-1/12 md:w-2/12 p-2 text-2xl text-dgray  '
+            >
+              <FaSearchLocation />
+            </label>
+            <input
+              type='text'
+              className='h-16 w-full outline-0 p-1 text-xl text-black '
+              placeholder='Location'
+            />
+          </div>
+
           <button
             type='submit'
-            className='bg-dblue hover:bg-lblue h-16 w-full rounded-md text-2xl text-white'
+            className='bg-dblue hover:bg-lblue h-20 w-full rounded-md text-2xl text-white'
           >
             Find Jobs
           </button>

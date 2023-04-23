@@ -1,11 +1,11 @@
 import React from 'react';
-import Categories from '../components/Categories';
+import JobList from '../components/JobList';
 import Hero from '../components/Hero';
 function Main() {
   return (
     <div>
       <Hero />
-      <Categories />
+      <JobList />
     </div>
   );
 }
