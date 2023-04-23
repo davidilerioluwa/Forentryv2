@@ -3,15 +3,27 @@ import { AiOutlineTwitter, AiOutlineLinkedin } from 'react-icons/ai';
 function Footer() {
   return (
     <footer className='bg-dgray'>
-      <section className='flex flex-col md:flex-row p-6 gap-4 w-full items-center justify-around border-y-2 border-white text-white'>
+      <section className='flex flex-col md:flex-row p-6 gap-8 w-full md:items-center justify-around border-y-2 border-white text-white'>
         <div>
-          <h1 className='text-3xl text-center'>forEntry</h1>
+          <h1 className='text-3xl text-dblue font-bold'>forEntry</h1>
           <p>Best platform to search for your entry level jobs </p>
         </div>
-        <div className='flex flex-col md:flex-row items-center gap-2'>
-          <h1 className='text-xl'>Home</h1>
-          <h1 className='text-xl'>Jobs</h1>
-          <h1 className='text-xl'>Post job</h1>
+        <div className='flex flex-col  gap-2'>
+          <h1 className='text-2xl font-bold'>For Candidates</h1>
+          <div className='text-lg'>
+            <h1>Browse Jobs</h1>
+            <h1>Jobs Categories</h1>
+            <h1>Dashboard</h1>
+          </div>
+        </div>
+
+        <div className='flex flex-col   gap-2'>
+          <h1 className='text-2xl font-bold'>For Employers</h1>
+          <div className='text-lg'>
+            <h1>Browse Candidates</h1>
+            <h1>Employer Dashboard</h1>
+            <h1>Post Job</h1>
+          </div>
         </div>
 
         <div>
@@ -25,7 +37,7 @@ function Footer() {
           </div>
         </div>
       </section>
-      <footer className='h-12 bg-dgray flex'>
+      <footer className='h-12 bg-dgray flex text-lgray'>
         <p className='m-auto'>2023 forEntry. All rights reserved</p>
       </footer>
     </footer>

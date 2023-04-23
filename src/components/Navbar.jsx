@@ -19,7 +19,7 @@ function Navbar() {
           <div className='text-dblue font-bold text-4xl'>
             <Link to='/'>forEntry</Link>
           </div>
-          <div className='hidden md:flex flex-row gap-4 text-md lg:text-2xl text-black'>
+          <div className='hidden md:flex flex-row sm:gap-4 lg:gap-10 text-md lg:text-xl text-black'>
             <button>
               <Link to='/'>Home</Link>
             </button>
