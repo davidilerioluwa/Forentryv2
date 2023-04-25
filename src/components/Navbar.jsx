@@ -5,12 +5,13 @@ import {
   AiOutlineMenu,
   AiOutlineArrowLeft,
 } from 'react-icons/ai';
+import Login from './Login';
 function Navbar() {
   const [open, setOpen] = useState(false);
-  const navPages = ['Home', 'About', 'Jobs', 'Companies', 'Post job'];
+  const [openLogin, setOpenLogin] = useState(false);
   return (
-    <header className='h-20 z-22'>
-      <nav className='flex w-full fixed top-0 h-20 bg-white border-b-1 border-dgray shadow-md'>
+    <header className='h-20 '>
+      <nav className='flex w-full fixed top-0 h-20 bg-white border-b-1 border-dblue shadow-md'>
         <div className='flex justify-between items-center w-5/6 mx-auto '>
           <AiOutlineMenu
             className='text-xl md:hidden'
@@ -20,21 +21,27 @@ function Navbar() {
             <Link to='/'>forEntry</Link>
           </div>
           <div className='hidden md:flex flex-row sm:gap-4 lg:gap-10 text-md lg:text-xl text-black'>
-            <button>
+            <button className='hover:text-dgray'>
               <Link to='/'>Home</Link>
             </button>
-            <button>About</button>
-            <button>Jobs</button>
-            <button>Companies</button>
+            <button className='hover:text-dgray'>About</button>
+            <button className='hover:text-dgray'>Jobs</button>
+            <button className='hover:text-dgray'>Companies</button>
           </div>
           <div className='flex gap-4'>
-            <button className='bg-lgray p-3 text-md lg:text-2xl rounded-md text-dblue hidden md:block'>
+            <button
+              className='bg-lgray p-3 text-md lg:text-2xl rounded-md text-dblue hidden md:block hover:bg-dgray hover:text-lgray'
+              onClick={() => setOpenLogin(true)}
+            >
               Register/Login
             </button>
-            <button className='bg-dblue p-3 text-md lg:text-2xl rounded-md text-white hidden md:block'>
+            <button className='bg-dblue p-3 text-md lg:text-2xl rounded-md text-white hidden md:block hover:bg-lblue'>
               <Link to='/post-job'>Post Job</Link>
             </button>
-            <AiOutlineLogin className='text-xl text-dblue md:hidden' />
+            <AiOutlineLogin
+              onClick={() => setOpenLogin(true)}
+              className='text-xl text-dblue md:hidden'
+            />
           </div>
         </div>
       </nav>
@@ -60,10 +67,16 @@ function Navbar() {
             <h1 className='p-3 hover:bg-lgray hover:text-dgray'>Jobs</h1>
             <h1 className='p-3 hover:bg-lgray hover:text-dgray'>Companies</h1>
             <Link to='/post-job' onClick={() => setOpen(false)}>
-              <button className='bg-dblue p-3 my-4 text-md lg:text-2xl rounded-md text-white w-full'>
+              <button className='bg-dblue hover:bg-lblue p-3 my-4 text-md lg:text-2xl rounded-md text-white w-full'>
                 Post Job
               </button>
             </Link>
+            <button
+              className='bg-lgray p-3 text-md lg:text-2xl rounded-md text-dblue  md:block hover:bg-dgray hover:text-lgray'
+              onClick={() => setOpenLogin(true)}
+            >
+              Login
+            </button>
           </div>
         </div>
         <div
@@ -71,6 +84,9 @@ function Navbar() {
           onClick={() => setOpen(false)}
         />
       </aside>
+      {/* LOGIN */}
+
+      {openLogin && <Login setOpenLogin={setOpenLogin} />}
     </header>
   );
 }
