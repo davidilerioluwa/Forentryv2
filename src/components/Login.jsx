@@ -6,7 +6,7 @@ function Login({ setOpenLogin }) {
   return (
     <section
       className='fixed flex top-0 bottom-0 left-0 right-0  p-12 w-full h-full'
-      style={{ backgroundColor: 'rgba(128, 128, 128, 0.7)' }}
+      style={{ backgroundColor: 'rgba(128, 128, 128, 0.8)' }}
     >
       <div className='bg-white   p-8 m-auto w-full md:w-4/5 xl:w-2/5 rounded-lg h-full overflow-y-auto'>
         <GrClose
@@ -67,14 +67,13 @@ function LoginDetails({ setOpenSignUp }) {
           className='font-bold text-dgray hover:text-dblue cursor-pointer'
           onClick={() => setOpenSignUp(true)}
         >
-          {' '}
           SignUp
         </span>
       </p>
       <h1 className='text-center font-bold my-2'> OR</h1>
       <button
         type='submit'
-        className='bg-dgray w-full font-bold hover:bg-lgray h-12 rounded-md text-lgray hover:text-dgray'
+        className='bg-lgray w-full font-bold hover:bg-dgray h-12 rounded-md text-dgray hover:text-lgray border border-dgray'
       >
         SignUp with Google
       </button>

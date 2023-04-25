@@ -30,7 +30,7 @@ function Navbar() {
           </div>
           <div className='flex gap-4'>
             <button
-              className='bg-lgray p-3 text-md lg:text-2xl rounded-md text-dblue hidden md:block hover:bg-dgray hover:text-lgray'
+              className='bg-dgray p-3 text-md lg:text-2xl rounded-md  hidden md:block hover:bg-lgray hover:text-dgray'
               onClick={() => setOpenLogin(true)}
             >
               Register/Login
@@ -80,7 +80,7 @@ function Navbar() {
           </div>
         </div>
         <div
-          className='bg-dgray h-full opacity-50 w-2/5  py-8  px-4'
+          className='bg-dgray h-full opacity-70 w-2/5  py-8  px-4'
           onClick={() => setOpen(false)}
         />
       </aside>
