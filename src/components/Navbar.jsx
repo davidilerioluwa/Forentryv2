@@ -25,7 +25,9 @@ function Navbar() {
               <Link to='/'>Home</Link>
             </button>
             <button className='hover:text-dgray'>About</button>
-            <button className='hover:text-dgray'>Jobs</button>
+            <button className='hover:text-dgray'>
+              <Link to='/jobs'>Jobs</Link>
+            </button>
             <button className='hover:text-dgray'>Companies</button>
           </div>
           <div className='flex gap-4'>
@@ -60,11 +62,17 @@ function Navbar() {
           </div>
           <hr className='text-dgray mb-6 -ml-5 w-screen' />
           <div className='flex flex-col text-xl text-black  h-full'>
-            <Link to='/' onClick={() => setOpen(false)}>
-              <h1 className='p-3 hover:bg-lgray hover:text-dgray'>Home</h1>
-            </Link>
+            <h1 className='p-3 hover:bg-lgray hover:text-dgray'>
+              <Link to='/' onClick={() => setOpen(false)}>
+                Home
+              </Link>
+            </h1>
             <h1 className='p-3 hover:bg-lgray hover:text-dgray'>About</h1>
-            <h1 className='p-3 hover:bg-lgray hover:text-dgray'>Jobs</h1>
+            <h1 className='p-3 hover:bg-lgray hover:text-dgray'>
+              <Link to='/jobs' onClick={() => setOpen(false)}>
+                Jobs
+              </Link>
+            </h1>
             <h1 className='p-3 hover:bg-lgray hover:text-dgray'>Companies</h1>
             <Link to='/post-job' onClick={() => setOpen(false)}>
               <button className='bg-dblue hover:bg-lblue p-3 my-4 text-md lg:text-2xl rounded-md text-white w-full'>
