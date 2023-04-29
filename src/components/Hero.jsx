@@ -56,14 +56,14 @@ export default function Hero() {
   });
   return (
     // <main className="bg-[url('/images/hero.jpg')] bg-cover bg-no-repeat bg h-[500px] p-12 flex w-full">
-    <main className='bg-dgray h-[720px] p-8 flex w-full'>
+    <main className='bg-lgray h-[720px] p-8 flex w-full'>
       <div className='flex flex-col gap-12 text-lblue opacity-100 z-2 text-black m-auto'>
         <div className='text-left '>
           <h1 className='text-3xl font-bold'>
             Bringing you the platform to search for entry level jobs and
             internships
           </h1>
-          <p className='text-lgray text-2xl'>
+          <p className='text-dgray text-2xl'>
             Search entry Jobs in your niche in tech
           </p>
         </div>
