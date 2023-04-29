@@ -11,14 +11,14 @@ function JobList() {
         <div className='md:w-[47%] lg:w-[32%]'>
           <div className='flex flex-col border border-lgray rounded-xl p-4 z-3 overflow-hidden'>
             <div className='flex justify-between w-full'>
-              <p className='bg-dblue rounded-md py-1 px-4 w-24 -ml-7 text-dgray text-sm '>
+              <p className='bg-dblue rounded-md py-1 px-4 -ml-7 text-dgray text-sm '>
                 Private
               </p>
-              <p className='bg-dgray rounded-md py-1 px-4 w-24 text-lgray '>
+              <p className='bg-dgray rounded-md py-1 px-4  text-lgray '>
                 Full Time
               </p>
             </div>
-            <p className='bg-yellow rounded-md py-1 px-4  w-24 my-3 -ml-7 text-white'>
+            <p className='bg-yellow rounded-md py-1 px-4 w-20 my-3 -ml-7 text-white'>
               urgent
             </p>
             <div className='flex flex-col items-center justify-center w-full'>
@@ -44,14 +44,14 @@ function JobList() {
         <div className='md:w-[47%] lg:w-[32%]'>
           <div className='flex flex-col border border-lgray rounded-xl p-4 z-3 overflow-hidden'>
             <div className='flex justify-between w-full'>
-              <p className='bg-dblue rounded-md py-1 px-4 w-24 -ml-7 text-dgray '>
+              <p className='bg-dblue rounded-md py-1 px-4 -ml-7 text-dgray '>
                 Private
               </p>
-              <p className='bg-dgray rounded-md py-1 px-4 w-24 text-lgray '>
+              <p className='bg-dgray rounded-md py-1 px-4  text-lgray '>
                 Full Time
               </p>
             </div>
-            <p className='bg-yellow rounded-md py-1 px-4  w-24 my-3 -ml-7 text-white'>
+            <p className='bg-yellow rounded-md py-1 px-4 w-20 my-3 -ml-7 text-white'>
               urgent
             </p>
             <div className='flex flex-col items-center justify-center w-full'>
@@ -78,14 +78,14 @@ function JobList() {
         <div className='md:w-[47%] lg:w-[32%]'>
           <div className='flex flex-col border border-lgray rounded-xl p-4 z-3 overflow-hidden'>
             <div className='flex justify-between w-full'>
-              <p className='bg-dblue rounded-md py-1 px-4 w-24 -ml-7 text-dgray '>
+              <p className='bg-dblue rounded-md py-1 px-4  -ml-7 text-dgray '>
                 Private
               </p>
-              <p className='bg-dgray rounded-md py-1 px-4 w-24 text-lgray '>
+              <p className='bg-dgray rounded-md py-1 px-4  text-lgray '>
                 Full Time
               </p>
             </div>
-            <p className='bg-yellow rounded-md py-1 px-4  w-24 my-3 -ml-7 text-white'>
+            <p className='bg-yellow rounded-md py-1 px-4 w-20 my-3 -ml-7 text-white'>
               urgent
             </p>
             <div className='flex flex-col items-center justify-center w-full'>
@@ -107,6 +107,7 @@ function JobList() {
             </div>
           </div>
         </div>
+        {/* End */}
       </div>
     </section>
   );

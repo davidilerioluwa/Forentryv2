@@ -18,7 +18,7 @@ function JobsJoblist() {
         <div className='flex flex-col lg:flex-row gap-3 justify-center md:flex-wrap'>
           {/* start */}
           <div className='lg:w-[49%]'>
-            <div className='flex flex-col gap-4 h-40 border border-dgray bg-white rounded-xl p-4 z-3'>
+            <div className='flex flex-col gap-4 border border-dgray bg-white rounded-xl p-4 z-3'>
               <div className='flex flex-row gap-4'>
                 <img
                   src='./images/hero.jpg'
@@ -54,7 +54,7 @@ function JobsJoblist() {
           </div>
           {/* end */} {/* start */}
           <div className='lg:w-[49%]'>
-            <div className='flex flex-col gap-4 h-40 border border-dgray bg-white rounded-xl p-4 z-3'>
+            <div className='flex flex-col gap-4 border border-dgray bg-white rounded-xl p-4 z-3'>
               <div className='flex flex-row gap-4'>
                 <img
                   src='./images/hero.jpg'
