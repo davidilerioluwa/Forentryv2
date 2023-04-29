@@ -1,9 +1,46 @@
 import React, { useEffect } from 'react';
 import { FaSearch, FaSearchLocation } from 'react-icons/fa';
+import Slider from 'react-slick';
 export default function Hero() {
   // const url = ' http://api.geonames.org/countryInfo?username=demo';
   const url = 'https://harvest.greenhouse.io/v1/jobs/%7Bjob_id%7D/openings';
-
+  const categories = [
+    {
+      category: 'Software Developer',
+    },
+    {
+      category: 'sales',
+      // svg: sale
+    },
+    {
+      category: 'operations',
+      // svg: operations
+    },
+    {
+      category: 'designer',
+      // svg: design
+    },
+    {
+      category: 'product',
+      // svg: product
+    },
+    {
+      category: 'marketing',
+      // svg: marketing
+    },
+    {
+      category: 'management',
+      // svg: marketing
+    },
+  ];
+  console.log(categories.category);
+  var settings = {
+    dots: true,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+  };
   useEffect(() => {
     const countries = async () => {
       try {
@@ -37,7 +74,7 @@ export default function Hero() {
           <div className='flex items-center w-full bg-white rounded-md p-2'>
             <label
               htmlFor=''
-              className='w-1/12 md:w-2/12 p-2 text-2xl text-dgray'
+              className='w-2/12 md:w-2/12 p-2 text-2xl text-dgray'
             >
               <FaSearch />
             </label>
@@ -50,7 +87,7 @@ export default function Hero() {
           <div className='flex items-center w-full bg-white rounded-md p-2'>
             <label
               htmlFor=''
-              className='w-1/12 md:w-2/12 p-2 text-2xl text-dgray  '
+              className='w-2/12 md:w-2/12 p-2 text-2xl text-dgray  '
             >
               <FaSearchLocation />
             </label>
@@ -68,6 +105,7 @@ export default function Hero() {
             Find Jobs
           </button>
         </form>
+        <Slider {...settings}>{categories.category}</Slider>
       </div>
     </main>
   );

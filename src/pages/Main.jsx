@@ -7,7 +7,7 @@ function Main() {
     <div>
       <Hero />
       <JobList />
-      <Category />
+      {/* <Category /> */}
     </div>
   );
 }
