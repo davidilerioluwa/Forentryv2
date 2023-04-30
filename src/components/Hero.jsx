@@ -74,20 +74,20 @@ export default function Hero() {
           <div className='flex items-center w-full bg-white rounded-md p-2'>
             <label
               htmlFor=''
-              className='w-2/12 md:w-2/12 p-2 text-2xl text-dgray'
+              className='w-2/12 sm:w-1/12 md:w-1/6 p-2 text-2xl text-dgray'
             >
               <FaSearch />
             </label>
             <input
               type='text'
-              className='h-16 w-full outline-0 p-1 text-xl text-black '
+              className='h-16 w-full outline-0 p-1 text-xl text-black'
               placeholder='Job title, keywords, company, department'
             />
           </div>
           <div className='flex items-center w-full bg-white rounded-md p-2'>
             <label
               htmlFor=''
-              className='w-2/12 md:w-2/12 p-2 text-2xl text-dgray  '
+              className='w-2/12 md:w-1/6 p-2 text-2xl text-dgray  '
             >
               <FaSearchLocation />
             </label>

@@ -26,7 +26,7 @@ function Search() {
         <div className='flex items-center w-full bg-white rounded-md p-2 border-1 border-dblue shadow-md'>
           <label
             htmlFor=''
-            className='w-2/12 md:w-2/12 p-2 text-2xl text-dgray'
+            className='w-2/12 sm:w-1/12 md:w-1/6 p-2 text-2xl text-dgray'
           >
             <FaSearch />
           </label>
@@ -39,7 +39,7 @@ function Search() {
         <div className='flex items-center w-full bg-white rounded-md p-2 border-1 border-dblue shadow-md'>
           <label
             htmlFor=''
-            className='w-2/12 md:w-2/12 p-2 text-2xl text-dgray  '
+            className='w-2/12 sm:w-1/12 md:w-1/6 p-2 text-2xl text-dgray  '
           >
             <FaSearchLocation />
           </label>
