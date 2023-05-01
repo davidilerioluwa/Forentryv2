@@ -65,7 +65,7 @@ function Navbar() {
         </div>
       </nav>
       {/* Aside */}
-      <Aside open={open} setOpen={setOpen} />
+      <Aside open={open} setOpen={setOpen} setOpenLogin={setOpenLogin} />
       {/* LOGIN */}
 
       {openLogin && <Login setOpenLogin={setOpenLogin} />}

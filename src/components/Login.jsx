@@ -5,7 +5,7 @@ function Login({ setOpenLogin }) {
   const [openSignUp, setOpenSignUp] = useState(false);
   return (
     <section
-      className='fixed flex top-0 bottom-0 left-0 right-0  p-12 w-full h-full'
+      className='fixed flex top-0 bottom-0 left-0 right-0  p-12 w-full h-full z-50'
       style={{ backgroundColor: 'rgba(128, 128, 128, 0.8)' }}
     >
       <div className='bg-white   p-8 m-auto w-full md:w-4/5 xl:w-2/5 rounded-lg h-full overflow-y-auto'>
