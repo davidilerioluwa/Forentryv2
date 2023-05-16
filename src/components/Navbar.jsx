@@ -70,7 +70,7 @@ function Navbar() {
 
       {openLogin && <Login setOpenLogin={setOpenLogin} />}
       {/* Dropdown */}
-      {openDropdown && <DropDown />}
+      {openDropdown && <DropDown position={"fixed top-[75px] right-[15px]"}/>}
     </header>
   );
 }

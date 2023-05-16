@@ -2,7 +2,7 @@ import React from 'react';
 import { AiOutlineTwitter, AiOutlineLinkedin } from 'react-icons/ai';
 function Footer() {
   return (
-    <footer className='bg-dgray'>
+    <footer className='bg-dgray absolute bottom-0 w-full '>
       <section className='flex flex-col md:flex-row p-6 gap-8 w-full md:items-center justify-around border-y-2 border-white text-white'>
         <div>
           <h1 className='text-3xl text-dblue font-bold'>forEntry</h1>

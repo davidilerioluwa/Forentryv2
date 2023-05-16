@@ -33,7 +33,7 @@ export default function Hero() {
       // svg: marketing
     },
   ];
-  console.log(categories.category);
+  // console.log(categories.category);
   var settings = {
     dots: true,
     infinite: true,
@@ -41,19 +41,19 @@ export default function Hero() {
     slidesToShow: 1,
     slidesToScroll: 1,
   };
-  useEffect(() => {
-    const countries = async () => {
-      try {
-        const response = await fetch(url);
-        // console.log(response);
-        const data = await response.json();
-        console.log(data);
-      } catch (error) {
-        console.log(error);
-      }
-    };
-    countries();
-  });
+  // useEffect(() => {
+  //   const countries = async () => {
+  //     try {
+  //       const response = await fetch(url);
+  //       // console.log(response);
+  //       const data = await response.json();
+  //       console.log(data);
+  //     } catch (error) {
+  //       console.log(error);
+  //     }
+  //   };
+  //   countries();
+  // });
   return (
     // <main className="bg-[url('/images/hero.jpg')] bg-cover bg-no-repeat bg h-[500px] p-12 flex w-full">
     <main className='bg-lgray h-[720px] p-8 flex w-full'>
@@ -105,7 +105,7 @@ export default function Hero() {
             Find Jobs
           </button>
         </form>
-        <Slider {...settings}>{categories.category}</Slider>
+        {/* <Slider {...settings}>{categories.category}</Slider> */}
       </div>
     </main>
   );
