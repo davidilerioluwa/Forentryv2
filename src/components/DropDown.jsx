@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { useSnapshot } from 'valtio';
 import {
   AiOutlineHome,
   AiOutlineDelete,
@@ -12,35 +13,70 @@ import {
 } from 'react-icons/md';
 import { RiLockPasswordLine } from 'react-icons/ri';
 import { BiLogOut } from 'react-icons/bi';
-function DropDown() {
+import state from '../store/state';
+import { Link } from 'react-router-dom';
+function DropDown({position}) {
+  const snap=useSnapshot(state)
+  const tab=state.tab
+  const [activeDashboardStyle,setActiveDashboardStyle]=useState("")
+  const [activeProfileStyle,setActiveProfileStyle]=useState("")
+  const [activeResumeStyle,setActiveResumeStyle]=useState("")
+  const [activeAppliedJobsStyle,setActiveAppliedJobsStyle]=useState("")
+  const [activeShortlistedJobsStyle,setActiveShortlistedJobsStyle]=useState("")
+  const [activeMessagesStyle,setActiveMessagesStyle]=useState("")
+  const [activeChangePasswordStyle,setActiveChangePasswordStyle]=useState("")
+  useEffect(()=>{
+    // this useEffect decided which link to set as active
+    switch (tab) {
+      case "dashboard":
+        setActiveDashboardStyle("bg-dblue text-white")
+        break;
+      case "profile":
+        setActiveProfileStyle("bg-dblue text-white")
+      case "resume":
+        setActiveResumeStyle("bg-dblue text-white")
+      case "appliedJobs":
+        setActiveAppliedJobsStyle("bg-dblue text-white")
+      case "shortlistedJobs":
+        setActiveShortlistedJobsStyle("bg-dblue text-white")
+      case "messages":
+        setActiveMessagesStyle("bg-dblue text-white")
+      case "changePassword":
+        setActiveChangePasswordStyle("bg-dblue text-white")
+        break;
+    }
+    
+  },[tab])
+
+
   return (
-    <div className='fixed bg-white text-center border-dgray border rounded-md  w-[300px] top-[75px] right-[15px] p-4 z-20'>
+    <div className={`bg-white text-center border-dgray border rounded-md  w-[300px]  p-4 z-20  ${position}`}>
       <ul className='flex flex-col items-center justify-center overflow-y-auto'>
-        <li className='flex items-center justify-start gap-3 my-3 text-lg hover:bg-lgray w-full p-2 rounded-md text-dgray hover:text-dblue'>
-          <span>My Dashboard</span> <AiOutlineHome />
+        <li className={`flex items-center justify-start gap-3 my-3 text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer ${activeDashboardStyle}`}>
+          <span><Link to="/tabs/dashboard">My Dashboard</Link></span> <AiOutlineHome />
         </li>
-        <li className='flex items-center justify-start gap-3 my-3 text-lg hover:bg-lgray w-full p-2 rounded-md text-dgray hover:text-dblue'>
+        <li className={`flex items-center justify-start gap-3 my-3 text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer ${activeProfileStyle}`}>
           <span>My Profile</span> <AiOutlineProfile />
         </li>
-        <li className='flex items-center justify-start gap-3 my-3 text-lg hover:bg-lgray w-full p-2 rounded-md text-dgray hover:text-dblue'>
+        <li className={`flex items-center justify-start gap-3 my-3 text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer ${activeResumeStyle}`}>
           <span>My Resume</span> <AiOutlineFileAdd />
         </li>
-        <li className='flex items-center justify-start gap-3 my-3 text-lg hover:bg-lgray w-full p-2 rounded-md text-dgray hover:text-dblue'>
+        <li className={`flex items-center justify-start gap-3 my-3 text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer ${activeAppliedJobsStyle}`}>
           <span>Applied jobs</span> <MdOutlineAssuredWorkload />
         </li>
-        <li className='flex items-center justify-start gap-3 my-3 text-lg hover:bg-lgray w-full p-2 rounded-md text-dgray hover:text-dblue'>
+        <li className='flex items-center justify-start gap-3 my-3 text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer'>
           <span>Shortlisted jobs</span> <MdOutlineWorkspacePremium />
         </li>
-        <li className='flex items-center justify-start gap-3 my-3 text-lg hover:bg-lgray w-full p-2 rounded-md text-dgray hover:text-dblue'>
+        <li className='flex items-center justify-start gap-3 my-3 text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer'>
           <span>Messages</span> <MdOutlineMessage />
         </li>
-        <li className='flex items-center justify-start gap-3 my-3 text-lg hover:bg-lgray w-full p-2 rounded-md text-dgray hover:text-dblue'>
+        <li className='flex items-center justify-start gap-3 my-3 text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer'>
           <span>Change password</span> <RiLockPasswordLine />
         </li>
-        <li className='flex items-center justify-start gap-3 my-3 text-lg hover:bg-lgray w-full p-2 rounded-md text-dgray hover:text-dblue'>
+        <li className='flex items-center justify-start gap-3 my-3 text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer'>
           <span>Logout</span> <BiLogOut />
         </li>
-        <li className='flex items-center justify-start gap-3 my-3 text-lg hover:bg-lgray w-full p-2 rounded-md text-dgray hover:text-dblue'>
+        <li className='flex items-center justify-start gap-3 my-3 text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer'>
           <span>Delete Account</span> <AiOutlineDelete />
         </li>
       </ul>

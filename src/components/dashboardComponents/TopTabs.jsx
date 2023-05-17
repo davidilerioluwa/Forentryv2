@@ -1,0 +1,54 @@
+import React from 'react'
+import {BiBriefcase,BiNotification,BiBookmark,BiMessageAltDetail} from "react-icons/bi";
+
+const TopTabs = () => {
+  return (
+    <div  className='text-red-100 '>
+     <div className='w-full grid md:grid-cols-2 xl:grid-cols-4  gap-5 text-right'>
+
+      <div className='flex bg-white rounded-md p-5 basis-52 justify-between items-center basis-80' >
+        <span className=' bg-vlblue p-4 rounded-md'>
+          <BiBriefcase className='text-dblue text-5xl font-bold'/>
+        </span>
+        <span className='flex flex-col gap-5'>
+          <span className='text-dblue text-5xl font-bold'>22</span>
+          <span>Applied Jobs </span>
+        </span>
+      </div>
+
+      <div className='flex bg-white rounded-md p-5 basis-52 justify-between items-center basis-80' >
+        <span className=' bg-lred p-4 rounded-md'>
+          <BiNotification className='text-red text-5xl font-bold'/>
+        </span>
+        <span className='flex flex-col gap-5'>
+          <span className='text-red text-5xl font-bold'>22</span>
+          <span>Notifications </span>
+        </span>
+      </div>
+
+      <div className='flex bg-white rounded-md p-5 basis-52 justify-between items-center basis-80' >
+        <span className=' bg-lyellow p-4 rounded-md'>
+          <BiMessageAltDetail className='text-yellow text-5xl font-bold'/>
+        </span>
+        <span className='flex flex-col gap-5'>
+          <span className='text-yellow text-5xl font-bold'>22</span>
+          <span>Messages </span>
+        </span>
+      </div>
+
+      <div className='flex bg-white rounded-md p-5 basis-52 justify-between items-center basis-80' >
+        <span className=' bg-lgreen p-4 rounded-md'>
+          <BiBookmark className='text-green text-5xl font-bold'/>
+        </span>
+        <span className='flex flex-col gap-5'>
+          <span className='text-green text-5xl font-bold'>22</span>
+          <span>Shortlisted Jobs </span>
+        </span>
+      </div>
+
+    </div>
+  </div>
+  )
+}
+
+export default TopTabs

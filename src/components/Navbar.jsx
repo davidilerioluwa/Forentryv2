@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AiOutlineLogin, AiOutlineMenu, AiFillCaretDown } from 'react-icons/ai';
-
+import image from "../hero.jpg"
 import Login from './Login';
 
 import DropDown from './DropDown';
@@ -39,7 +39,7 @@ function Navbar() {
               className='flex items-center'
             >
               <img
-                src='./images/hero.jpg'
+                src='/images/hero.jpg'
                 className='h-16 w-16 rounded-full'
                 alt=''
               />
@@ -70,7 +70,7 @@ function Navbar() {
 
       {openLogin && <Login setOpenLogin={setOpenLogin} />}
       {/* Dropdown */}
-      {openDropdown && <DropDown />}
+      {openDropdown && <DropDown position={"fixed top-[75px] right-[15px]"}/>}
     </header>
   );
 }

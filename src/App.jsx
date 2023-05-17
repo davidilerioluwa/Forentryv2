@@ -6,15 +6,22 @@ import { Route, Routes } from 'react-router-dom';
 import PostJob from './pages/PostJob';
 import Jobs from './pages/Jobs';
 import SingleJob from './pages/SingleJob';
+import Tabs from './pages/Tabs';
+import Dashboard from './pages/Tabs/Dashboard';
+import React from 'react';
+
 function App() {
   return (
     <>
-      <Navbar />
+      <Navbar/>
       <Routes>
         <Route path='' element={<Main />} />
         <Route path='post-job' element={<PostJob />} />
         <Route path='jobs' element={<Jobs />} />
         <Route path='jobs/single-job' element={<SingleJob />} />
+        <Route path='tabs' element={<Tabs/>}>       
+          <Route path="dashboard" element={<Dashboard/>}/>
+        </Route>      
       </Routes>
       <Footer />
     </>
