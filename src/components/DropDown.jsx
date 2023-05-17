@@ -26,6 +26,7 @@ function DropDown({position}) {
   const [activeMessagesStyle,setActiveMessagesStyle]=useState("")
   const [activeChangePasswordStyle,setActiveChangePasswordStyle]=useState("")
   useEffect(()=>{
+    // this useEffect decided which link to set as active
     switch (tab) {
       case "dashboard":
         setActiveDashboardStyle("bg-dblue text-white")
@@ -47,12 +48,12 @@ function DropDown({position}) {
     
   },[tab])
 
-  console.log(position);
+
   return (
     <div className={`bg-white text-center border-dgray border rounded-md  w-[300px]  p-4 z-20  ${position}`}>
       <ul className='flex flex-col items-center justify-center overflow-y-auto'>
         <li className={`flex items-center justify-start gap-3 my-3 text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer ${activeDashboardStyle}`}>
-          <span><Link to="/dashboard">My Dashboard</Link></span> <AiOutlineHome />
+          <span><Link to="/tabs/dashboard">My Dashboard</Link></span> <AiOutlineHome />
         </li>
         <li className={`flex items-center justify-start gap-3 my-3 text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer ${activeProfileStyle}`}>
           <span>My Profile</span> <AiOutlineProfile />
