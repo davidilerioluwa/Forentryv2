@@ -19,13 +19,14 @@ module.exports = {
       // => @media (min-width: 1536px) { ... }
     },
     colors: {
-      
       white: '#ffffff',
       black: '#000000',
       transparent: 'transparent',
       current: 'currentColor',
-      dblue: '#6CB4EE',
+      dblue: '#2291eb',
       lblue: '#87D3F8',
+      vdblue:"#081c2d",
+      vvdblue:'#060c22',
       vlblue:"#87d2f825",
       yellow: '#ffc000',
       lyellow:"rgba(255, 255, 0, 0.088)",
