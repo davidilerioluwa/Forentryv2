@@ -17,13 +17,16 @@ const Dashboard = () => {
   },[])
 
   return (
-    <div className='p-2  '>
+    <div className='p-4 gap-5 lg:grid lg:grid-cols-2'>
+      <div>
        <TopTabs/>
-       <div className='grid lg:grid-cols-2 gap-5 mt-5'>
-          <Linechart/>
+      </div>
+       <div className='bg-white'>
+          {/* <Linechart/> */}
           <Notifications/>
+          <JobsApplied/>
        </div>
-       <JobsApplied/>
+       
     </div>
   )
 }

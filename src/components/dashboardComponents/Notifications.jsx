@@ -27,7 +27,7 @@ const Notifications = () => {
 
     }
   return (
-    <div className='bg-white py-24 px-6 relative'>
+    <div className='bg-white pt-16 px-6 relative'>
         <h3 className='font-bold absolute top-6'>Notifications</h3>
         {notifications()}
     </div>

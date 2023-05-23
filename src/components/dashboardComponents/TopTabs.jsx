@@ -4,9 +4,9 @@ import {BiBriefcase,BiNotification,BiBookmark,BiMessageAltDetail} from "react-ic
 const TopTabs = () => {
   return (
     <div  className='text-red-100 '>
-     <div className='w-full grid md:grid-cols-2 xl:grid-cols-4  gap-5 text-right'>
+     <div className='w-full flex flex-col   gap-5 text-right'>
 
-      <div className='flex bg-white rounded-md p-5 basis-52 justify-between items-center basis-80' >
+      <div className='flex bg-white rounded-md p-5 justify-between items-center border-b-4 border-dblue' >
         <span className=' bg-vlblue p-4 rounded-md'>
           <BiBriefcase className='text-dblue text-5xl font-bold'/>
         </span>
@@ -16,7 +16,7 @@ const TopTabs = () => {
         </span>
       </div>
 
-      <div className='flex bg-white rounded-md p-5 basis-52 justify-between items-center basis-80' >
+      <div className='flex bg-white rounded-md p-5  justify-between items-center border-b-4 border-red' >
         <span className=' bg-lred p-4 rounded-md'>
           <BiNotification className='text-red text-5xl font-bold'/>
         </span>
@@ -26,7 +26,7 @@ const TopTabs = () => {
         </span>
       </div>
 
-      <div className='flex bg-white rounded-md p-5 basis-52 justify-between items-center basis-80' >
+      <div className='flex bg-white rounded-md p-5  justify-between items-center border-b-4 border-yellow' >
         <span className=' bg-lyellow p-4 rounded-md'>
           <BiMessageAltDetail className='text-yellow text-5xl font-bold'/>
         </span>
@@ -36,7 +36,7 @@ const TopTabs = () => {
         </span>
       </div>
 
-      <div className='flex bg-white rounded-md p-5 basis-52 justify-between items-center basis-80' >
+      <div className='flex bg-white rounded-md p-5 justify-between items-center border-b-4 border-green' >
         <span className=' bg-lgreen p-4 rounded-md'>
           <BiBookmark className='text-green text-5xl font-bold'/>
         </span>

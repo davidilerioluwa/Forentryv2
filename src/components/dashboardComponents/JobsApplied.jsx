@@ -5,7 +5,7 @@ const JobsApplied = () => {
     const Jobs=()=>{
         const jobs=[1,2,3,4]
         return(
-            <div className='grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-5'>
+            <div className='grid grid-cols-1  gap-5'>
                 {jobs.map((job,index)=>(
                     <div className='flex flex-col p-5 border border-lgray rounded-md gap-4' key={index}>
                         <div className='flex gap-4'>
@@ -32,8 +32,8 @@ const JobsApplied = () => {
         )
     }
   return (
-    <div className='bg-white relative mt-4 py-24 px-6'>
-        <h3 className='absolute top-6 left-6 font-bold'>Jobs applied for</h3>
+    <div className='bg-white relative mt-4 pt-16 px-6'>
+        <h3 className='absolute top-6 left-6 font-bold'>Recent Applications</h3>
         <div>
             {Jobs()}
         </div>
