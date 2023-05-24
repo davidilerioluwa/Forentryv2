@@ -56,25 +56,25 @@ export default function Hero() {
   // });
   return (
     // <main className="bg-[url('/images/hero.jpg')] bg-cover bg-no-repeat bg h-[500px] p-12 flex w-full">
-    <main className='bg-lgray h-[720px] p-8 flex w-full'>
-      <div className='flex flex-col gap-12 text-lblue opacity-100 z-2 text-black m-auto'>
+    <main className='bg-vlblue  p-8 flex w-full '>
+      <div className='flex flex-col w-full gap-12 text-lblue opacity-100 z-2 text-black m-auto'>
         <div className='text-left '>
-          <h1 className='text-3xl font-bold'>
+          {/* <h1 className='text-3xl font-bold'>
             Bringing you the platform to search for entry level jobs and
             internships
           </h1>
           <p className='text-dgray text-2xl'>
             Search entry Jobs in your niche in tech
-          </p>
+          </p> */}
         </div>
         <form
           action=''
-          className='flex flex-col md:flex-row w-full  gap-6 w-4/5 mx-auto'
+          className='flex flex-col md:flex-row w-full md:w-9/12 gap-6  mx-auto'
         >
-          <div className='flex items-center w-full bg-white rounded-md p-2'>
+          <div className='flex items-center w-full  bg-white rounded-md p-2'>
             <label
               htmlFor=''
-              className='w-2/12 sm:w-1/12 md:w-1/6 p-2 text-2xl text-dgray'
+              className='p-2 text-2xl text-dgray'
             >
               <FaSearch />
             </label>
@@ -87,7 +87,7 @@ export default function Hero() {
           <div className='flex items-center w-full bg-white rounded-md p-2'>
             <label
               htmlFor=''
-              className='w-2/12 md:w-1/6 p-2 text-2xl text-dgray  '
+              className=' p-2 text-2xl text-dgray  '
             >
               <FaSearchLocation />
             </label>
