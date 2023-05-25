@@ -14,7 +14,7 @@ const JobsSection = () => {
         setJobId(jobsArr[0].jobId)
         {id && setJobId(id)}
       
-    },[])
+    },[id])
    
   return (
     <div className=''>
