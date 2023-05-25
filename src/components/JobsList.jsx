@@ -1,48 +1,18 @@
 import React, { useEffect } from 'react'
 import { BiBriefcase,BiCurrentLocation,BiTime,BiMoney } from 'react-icons/bi'
+import { Link } from 'react-router-dom'
+import jobsArr from '../store/jobsArr'
 
-const JobsList = ({setJobId}) => {
+const JobsList = ({setJobId,id}) => {
 
-    useEffect(()=>{
-        setJobId(jobsArr[0].jobId)
-    },[])
-    const jobsArr=[
-    {
-        jobId:"1",
-        employer:"Netflix",
-        jobTitle:"Ui/UX designer",
-        location:"California,USA",
-        salary:"24k-28k",
-        tags:["full-time","Private","urgent"],
-
-    },
-    {
-        jobId:"2",
-        employer:"Netflix",
-        jobTitle:"BlockChain Engineer",
-        location:"California,USA",
-        salary:"24k-28k",
-        tags:["full-time","Private","urgent"],
-
-    },
-    {
-        jobId:"3",
-        employer:"Netflix",
-        jobTitle:"Backend Web Developer",
-        location:"California,USA",
-        salary:"24k-28k",
-        tags:["full-time","Private","urgent"],
-
-    },
-]
 
     const Jobs=({job})=>{
        
         return(
-            <div 
+            <Link 
+            to={`/jobs/${job.jobId}`}
             id={job.jobId}
-            className='flex flex-col p-5 border border-lgray rounded-md gap-4'
-            onClick={()=>{setJobId(job.jobId)}}
+            className='flex flex-col p-5 border border-lgray rounded-md gap-4 bg-white '
             >
                         <div className='flex gap-4'>
                                 <img className='bg-black basis-[50px] h-[50px] rounded-full' src='/images/netflix.jfif'/>
@@ -64,12 +34,12 @@ const JobsList = ({setJobId}) => {
                                     </div>
                                 </div>
                         </div>
-            </div>
+            </Link>
         )
     }
 
   return (
-    <div className='flex flex-col gap-5'>
+    <div className={`flex flex-col gap-5 ${id?"hidden":"flex"} md:flex`}>
         {jobsArr.map((job,index)=><Jobs key={index} job={job}/>)}
     </div>
   )

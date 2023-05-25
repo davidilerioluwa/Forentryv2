@@ -56,7 +56,7 @@ export default function Hero() {
   // });
   return (
     // <main className="bg-[url('/images/hero.jpg')] bg-cover bg-no-repeat bg h-[500px] p-12 flex w-full">
-    <main className='bg-vlblue  p-8 flex w-full '>
+    <main className='p-8 flex w-full '>
       <div className='flex flex-col w-full gap-12 text-lblue opacity-100 z-2 text-black m-auto'>
         <div className='text-left '>
           {/* <h1 className='text-3xl font-bold'>

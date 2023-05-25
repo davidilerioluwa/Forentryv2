@@ -4,10 +4,10 @@ import Hero from '../components/Hero';
 import Category from '../components/Category';
 function Main() {
   return (
-    <div>
+    <div className='bg-vlblue'>
       <Hero />
       <JobsSection/>
-      <Category />
+      {/* <Category /> */}
     </div>
   );
 }
