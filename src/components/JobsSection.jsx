@@ -24,7 +24,7 @@ const JobsSection = () => {
         className='grid md:grid-cols-2 gap-10 p-10 lg:w-10/12 m-auto'
         >
         <JobsList setJobId={setJobId} id={id}/>
-        <JobDetails jobId={jobId}/>
+        <JobDetails jobId={jobId} id={id}/>
         </div>
     </div>
   )
