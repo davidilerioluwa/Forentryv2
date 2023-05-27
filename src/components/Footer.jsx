@@ -3,8 +3,8 @@ import { AiOutlineTwitter, AiOutlineLinkedin } from 'react-icons/ai';
 import img from "../../public/images/sky2.jfif"
 function Footer() {
   return (
-    <footer style={{"backgroundImage":`url(${img})`}} className='bg-gradient-to-r from-white via-vlblue to-white '>
-      <section className='flex bg-white flex-col md:flex-row p-6 gap-8 w-full md:items-center justify-around border-y border-lgray bg-clip-padding backdrop-filter backdrop-blur-3xl bg-opacity-20'>
+    <footer  className=' '>
+      <section className='flex  flex-col md:flex-row p-6 gap-8 w-full md:items-center justify-around border-y border-lgray'>
         <div>
           <h1 className='text-3xl text-dblue font-bold'>forEntry</h1>
           <p>Best platform to search for your entry level jobs </p>
@@ -38,7 +38,7 @@ function Footer() {
           </div>
         </div>
       </section>
-      <footer className='h-12 flex text-dgray bg-clip-padding backdrop-filter backdrop-blur-3xl bg-opacity-100'>
+      <footer className='h-12 flex text-dgray'>
         <p className='m-auto'>2023 forEntry. All rights reserved</p>
       </footer>
     </footer>

@@ -12,7 +12,7 @@ const JobsList = ({setJobId,id}) => {
             <Link 
             to={`/jobs/${job.jobId}`}
             id={job.jobId}
-            className='flex flex-col p-5 border border-lgray rounded-md gap-4 bg-white '
+            className='flex flex-col p-5 border border-lgray rounded-md gap-4 bg-white drop-shadow-lg'
             >
                         <div className='flex gap-4'>
                                 <img className='bg-black basis-[50px] h-[50px] rounded-full' src='/images/netflix.jfif'/>

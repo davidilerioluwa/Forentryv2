@@ -17,11 +17,11 @@ const JobsSection = () => {
     },[id])
    
   return (
-    <div className=''>
+    <div className='bg-white'>
         {/* this displays the search only if there is an id in the jobs url */}
         {id && <Search/>}
         <div  
-        className='grid md:grid-cols-2 gap-10 p-10 lg:w-10/12 m-auto'
+        className='grid md:grid-cols-2 gap-10 p-10 m-auto'
         >
         <JobsList setJobId={setJobId} id={id}/>
         <JobDetails jobId={jobId} id={id}/>

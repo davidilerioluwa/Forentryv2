@@ -32,7 +32,7 @@ function Search() {
           </label>
           <input
             type='text'
-            className='h-16 w-full outline-0 p-1 text-xl text-dgray '
+            className='lg:h-16 w-full outline-0 p-1 text-xl text-dgray '
             placeholder='Job title, keywords, company, department'
           />
         </div>
@@ -45,14 +45,14 @@ function Search() {
           </label>
           <input
             type='text'
-            className='h-16 w-full outline-0 p-1 text-xl text-dgray '
+            className='lg:h-16 w-full outline-0 p-1 text-xl text-dgray '
             placeholder='Location'
           />
         </div>
 
         <button
           type='submit'
-          className='bg-dblue hover:bg-lblue h-20 w-full md:w-96 rounded-md text-2xl text-white'
+          className='bg-dblue hover:bg-lblue  py-2 lg:py-4 w-full md:w-96 rounded-md text-2xl text-white'
         >
           Find Jobs
         </button>

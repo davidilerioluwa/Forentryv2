@@ -29,6 +29,7 @@ module.exports = {
       vdblue:"#063a67",
       vvdblue:'#060c22',
       vlblue:"#87d2f825",
+      vvlblue:"#f6fcff",
       yellow: '#ffc000',
       lyellow:"rgba(255, 255, 0, 0.088)",
       red:"red",

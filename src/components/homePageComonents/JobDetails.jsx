@@ -8,7 +8,7 @@ const JobDetails = ({jobId,id}) => {
   return (
     <div 
     style={{left:"50vw"}}
-    className={` h-fit bg-white rounded-md ${id?"inline":"hidden"} md:inline border-lgray md:border sticky top-24`}>
+    className={` h-fit bg-white rounded-md ${id?"inline":"hidden"} md:inline border-lgray md:border sticky top-24 md:drop-shadow-lg`}>
         {details && <div>
             <div className='md:border-b-2 border-lgray  p-5 drop-shadow-lg'>
                 <h2 className='text-2xl font-bold mb-2'>{details.jobTitle}</h2>

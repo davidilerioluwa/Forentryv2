@@ -56,22 +56,22 @@ export default function Hero() {
   // });
   return (
     // <main className="bg-[url('/images/hero.jpg')] bg-cover bg-no-repeat bg h-[500px] p-12 flex w-full">
-    <main className='p-8 flex w-full '>
-      <div className='flex flex-col w-full gap-12 text-lblue opacity-100 z-2 text-black m-auto'>
-        <div className='text-left '>
-          {/* <h1 className='text-3xl font-bold'>
+    <main className='p-8 flex w-full bg-white drop-shadow-lg border-white border-b'>
+      <div className='flex flex-col w-full gap-12 text-dblue  opacity-100 z-2 m-auto'>
+        <div className='text-center '>
+          <h1 className='text-3xl font-bold'>
             Bringing you the platform to search for entry level jobs and
             internships
           </h1>
           <p className='text-dgray text-2xl'>
             Search entry Jobs in your niche in tech
-          </p> */}
+          </p>
         </div>
         <form
           action=''
           className='flex flex-col md:flex-row w-full md:w-9/12 gap-6  mx-auto'
         >
-          <div className='flex items-center w-full  bg-white rounded-md p-2'>
+          <div className='flex items-center w-full  bg-white rounded-md p-2 border-2'>
             <label
               htmlFor=''
               className='p-2 text-2xl text-dgray'
@@ -80,11 +80,11 @@ export default function Hero() {
             </label>
             <input
               type='text'
-              className='h-16 w-full outline-0 p-1 text-xl text-black'
+              className='h-16 w-full  p-1 text-xl text-black'
               placeholder='Job title, keywords, company, department'
             />
           </div>
-          <div className='flex items-center w-full bg-white rounded-md p-2'>
+          <div className='flex items-center w-full bg-white rounded-md p-2 border-2'>
             <label
               htmlFor=''
               className=' p-2 text-2xl text-dgray  '
@@ -105,7 +105,7 @@ export default function Hero() {
             Find Jobs
           </button>
         </form>
-        {/* <Slider {...settings}>{categories.category}</Slider> */}
+        <Slider {...settings}>{categories.category}</Slider>
       </div>
     </main>
   );
