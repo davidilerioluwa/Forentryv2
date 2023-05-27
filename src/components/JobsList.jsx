@@ -15,7 +15,7 @@ const JobsList = ({setJobId,id}) => {
             className='flex flex-col p-5 border border-lgray rounded-md gap-4 bg-white drop-shadow-lg'
             >
                         <div className='flex gap-4'>
-                                <img className='bg-black basis-[50px] h-[50px] rounded-full' src='/images/netflix.jfif'/>
+                                <img className=' basis-[50px] h-[50px] object-cover rounded-full' src={job.icon}/>
                                 <div className='grow flex flex-col gap-2'>
                                     <h2 className='font-bold font-xs m-0'>{job.jobTitle}</h2>
                                     <div className='flex flex-col w-10/12 justify-between sm:flex-row md:flex-col text-dgray'>

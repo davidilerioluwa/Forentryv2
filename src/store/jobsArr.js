@@ -6,6 +6,7 @@ const jobsArr=[
         location:"California,USA",
         salary:"36k-58k",
         tags:["full-time","Private","urgent"],
+        icon:"/images/netflix.jfif",
 
     },
     {
@@ -15,6 +16,7 @@ const jobsArr=[
         location:"Berlin, Germany",
         salary:"24k-28k",
         tags:["full-time","Private","urgent"],
+        icon:"/images/ethereum.jfif",
 
     },
     {
@@ -24,6 +26,7 @@ const jobsArr=[
         location:"Texas, USA",
         salary:"53k-88k",
         tags:["full-time","Private","urgent"],
+        icon:"/images/google.jfif",
 
     },
     {
@@ -33,6 +36,7 @@ const jobsArr=[
         location:"Paris, France",
         salary:"100k-128k",
         tags:["full-time","Private","urgent"],
+        icon:"/images/facebook.jfif",
 
     },
 ]

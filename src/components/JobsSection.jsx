@@ -1,6 +1,6 @@
 import React, { useState,useEffect } from 'react'
 import JobsList from './JobsList'
-import JobDetails from './homePageComonents/JobDetails'
+import JobDetails from './homePageComponents/JobDetails'
 import { useParams } from 'react-router-dom'
 import Search from './Search'
 import jobsArr from '../store/jobsArr'
@@ -17,11 +17,11 @@ const JobsSection = () => {
     },[id])
    
   return (
-    <div className='bg-white'>
+    <div className=' bg-vvlblue'>
         {/* this displays the search only if there is an id in the jobs url */}
         {id && <Search/>}
         <div  
-        className='grid md:grid-cols-2 gap-10 p-10 m-auto'
+        className='grid md:grid-cols-2 gap-5 lg:gap-10 p-2  lg:px-10 lg:py-5 m-auto'
         >
         <JobsList setJobId={setJobId} id={id}/>
         <JobDetails jobId={jobId} id={id}/>

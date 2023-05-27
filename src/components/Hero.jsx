@@ -58,12 +58,12 @@ export default function Hero() {
     // <main className="bg-[url('/images/hero.jpg')] bg-cover bg-no-repeat bg h-[500px] p-12 flex w-full">
     <main className='p-8 flex w-full bg-white drop-shadow-lg border-white border-b'>
       <div className='flex flex-col w-full gap-12 text-dblue  opacity-100 z-2 m-auto'>
-        <div className='text-center '>
-          <h1 className='text-3xl font-bold'>
+        <div className='text-center lg:w-2/3 m-auto lg:py-10'>
+          <h1 className=' text-3xl xl:text-6xl font-bold mb-4 lg:mb-8 '>
             Bringing you the platform to search for entry level jobs and
-            internships
+            Internships
           </h1>
-          <p className='text-dgray text-2xl'>
+          <p className='text-dgray text-xl w-10/12 m-auto'>
             Search entry Jobs in your niche in tech
           </p>
         </div>
@@ -74,26 +74,26 @@ export default function Hero() {
           <div className='flex items-center w-full  bg-white rounded-md p-2 border-2'>
             <label
               htmlFor=''
-              className='p-2 text-2xl text-dgray'
+              className='p-2 text-2xl text-blue'
             >
               <FaSearch />
             </label>
             <input
               type='text'
-              className='h-16 w-full  p-1 text-xl text-black'
+              className='h-16 w-full outline-0  p-1 text-xl  placeholder:text-dblue'
               placeholder='Job title, keywords, company, department'
             />
           </div>
           <div className='flex items-center w-full bg-white rounded-md p-2 border-2'>
             <label
               htmlFor=''
-              className=' p-2 text-2xl text-dgray  '
+              className=' p-2 text-2xl text-dblue  '
             >
               <FaSearchLocation />
             </label>
             <input
               type='text'
-              className='h-16 w-full outline-0 p-1 text-xl text-black '
+              className='h-16 w-full outline-0 p-1 text-xl placeholder:text-dblue '
               placeholder='Location'
             />
           </div>

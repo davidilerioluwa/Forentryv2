@@ -5,6 +5,7 @@ const jobDetails=[
         employer:"Netflix",
         location:"California,USA",
         salary:"36k-58k",
+        icon:"/images/netflix.jfif"
     },
     {
         jobId:"2",
@@ -12,6 +13,7 @@ const jobDetails=[
         employer:"Ethereum",
         location:"Berlin, Germany",
         salary:"24k-28k",
+        icon:"/images/ethereum.jfif"
     },
     {
         jobId:"3",
@@ -19,6 +21,7 @@ const jobDetails=[
         employer:"Google",
         location:"Texas, USA",
         salary:"53k-88k",
+        icon:"/images/google.jfif",
     },
     {
         jobId:"4",
@@ -26,6 +29,7 @@ const jobDetails=[
         employer:"Facebook",
         location:"Paris, France",
         salary:"100k-128k",
+        icon:"/images/facebook.jfif"
     },
 ]
 
