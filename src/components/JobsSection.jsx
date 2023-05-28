@@ -8,7 +8,7 @@ import jobsArr from '../store/jobsArr'
 const JobsSection = () => {
     const [jobId,setJobId]=useState("")
     const {id}=useParams()
-    console.log(id);
+    const viewportWidth=window.innerWidth
 
     useEffect(()=>{
         setJobId(jobsArr[0].jobId)
@@ -19,7 +19,7 @@ const JobsSection = () => {
   return (
     <div className=' bg-vvlblue'>
         {/* this displays the search only if there is an id in the jobs url */}
-        {id && <Search/>}
+        {id&& <div className='hidden md:block'><Search/></div>}
         <div  
         className='grid md:grid-cols-2 gap-5 lg:gap-10 p-2  lg:px-10 lg:py-5 m-auto'
         >

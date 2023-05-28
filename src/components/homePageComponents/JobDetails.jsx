@@ -21,7 +21,7 @@ const JobDetails = ({jobId,id}) => {
                         <p className='flex items-center gap-2 text-dgray'> <BiCurrentLocation/> <span>{details.location}</span></p>
                         <p className='flex items-center gap-2 text-dgray'> <BiMoney/> ${details.salary}</p>
                     </div>
-                    <button className='text-white bg-dblue h-fit  py-3 px-5 rounded-md text-lg'>Apply Now</button>
+                    <button className='text-white bg-dblue h-fit  py-3 px-2 md:px-5 rounded-md text-lg'>Apply Now</button>
                 </div>
             </div>
             <div 
