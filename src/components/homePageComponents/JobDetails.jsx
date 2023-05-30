@@ -7,8 +7,7 @@ const JobDetails = ({jobId,id}) => {
     const details= jobDetails.find((job)=> job.jobId===jobId)
   return (
     <div 
-    style={{left:"50vw"}}
-    className={` h-fit bg-white rounded-md ${id?"inline":"hidden"} md:inline border-lgray md:border sticky top-24 drop-shadow-lg`}>
+    className={` h-fit bg-white rounded-md  border-lgray  sticky top-24 drop-shadow-lg`}>
         {details && <div>
             <div className='border-b-2 border-lgray bg-white  p-8 drop-shadow-xl'>
                 <div className='flex gap-2 items-center mb-3'>

@@ -1,20 +1,25 @@
 import React, { useEffect } from 'react'
 import { BiBriefcase,BiCurrentLocation,BiTime,BiMoney } from 'react-icons/bi'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import jobsArr from '../store/jobsArr'
 
 const JobsList = ({setJobId,id}) => {
+    const navigate=useNavigate()
+    const viewport=window.innerWidth
 
 
     const Jobs=({job})=>{
        
         return(
-            <Link 
-            to={`/jobs/${job.jobId}`}
-            id={job.jobId}
-            className='flex flex-col p-5 border border-lgray rounded-md gap-4 bg-white drop-shadow-lg'
+            <div 
+                to={`/jobs/${job.jobId}`}
+                id={job.jobId}
+                className='flex flex-col p-5 border border-lgray rounded-md gap-4 bg-white drop-shadow-lg cursor-pointer'
+                onClick={()=>{
+                    {viewport>1024?setJobId(job.jobId):navigate(`/jobs/${job.jobId}`)}
+                    }}
             >
-                        <div className='flex gap-4'>
+                        <div className='flex gap-4 items-center'>
                                 <img className=' w-12 h-12 object-cover rounded-full border-lgray border-2' src={job.icon}/>
                                 <div className='grow flex flex-col gap-2'>
                                     <h2 className='font-bold font-xs m-0'>{job.jobTitle}</h2>
@@ -25,6 +30,7 @@ const JobsList = ({setJobId,id}) => {
                                         <span className='flex items-center gap-1'><BiMoney/><span>{job.salary}</span></span>
                                     </div>
                                 </div>
+                                <Link className='bg-dblue text-white p-3 hidden md:inline' to={`/jobs/${job.jobId}`}>View Job</Link>
                         </div>
                         <div className='flex flex-wrap gap-4 '>
                                         {job.tags.map((tag,i)=>(
@@ -34,12 +40,13 @@ const JobsList = ({setJobId,id}) => {
                                         >{tag}</span>
                                         ))}
                         </div>
-            </Link>
+            </div>
         )
     }
 
   return (
-    <div className={`flex flex-col gap-5 ${id?"hidden":"flex"} md:flex`}>
+    // this page becomes hidden on a job detailsPage as shown in the next line
+    <div className={`flex flex-col gap-5 ${id?"hidden":"flex"}`}>
         {jobsArr.map((job,index)=><Jobs key={index} job={job}/>)}
     </div>
   )
