@@ -4,12 +4,12 @@ import img from "../../public/images/sky2.jfif"
 function Footer() {
   return (
     <footer  className=' '>
-      <section className='flex  flex-col md:flex-row p-6 gap-8 w-full md:items-center justify-around border-y border-lgray'>
+      <section className='flex  flex-col md:flex-row p-4 md:p-6 gap-2 md:gap-8 w-full md:items-center justify-around border-y border-lgray'>
         <div>
           <h1 className='text-3xl text-dblue font-bold'>forEntry</h1>
           <p>Best platform to search for your entry level jobs </p>
         </div>
-        <div className='flex flex-col  gap-2'>
+        <div className='hidden md:flex flex-col  gap-2 '>
           <h1 className='text-2xl font-bold'>For Candidates</h1>
           <div className='text-lg'>
             <h1>Browse Jobs</h1>
@@ -18,7 +18,7 @@ function Footer() {
           </div>
         </div>
 
-        <div className='flex flex-col   gap-2'>
+        <div className='hidden md:flex flex-col   gap-2 '>
           <h1 className='text-2xl font-bold'>For Employers</h1>
           <div className='text-lg'>
             <h1>Browse Candidates</h1>
@@ -29,7 +29,7 @@ function Footer() {
 
         <div>
           <h1 className='text-2xl'>Follow us</h1>
-          <div className='flex items-center gap-2'>
+          <div className='flex items-center gap-2 inline'>
             <AiOutlineTwitter />
             Twitter
           </div>
@@ -38,7 +38,7 @@ function Footer() {
           </div>
         </div>
       </section>
-      <footer className='h-12 flex text-dgray'>
+      <footer className='py-2 md:h-12 flex text-dgray'>
         <p className='m-auto'>2023 forEntry. All rights reserved</p>
       </footer>
     </footer>

@@ -7,12 +7,12 @@ const JobDetails = ({jobId,id}) => {
     const details= jobDetails.find((job)=> job.jobId===jobId)
   return (
     <div 
-    className={` h-fit bg-white rounded-md  border-lgray  sticky top-24 drop-shadow-lg`}>
+    className={` h-fit bg-white rounded-md ${id?"":"hidden"} border-lgray md:block sticky top-24 drop-shadow-lg`}>
         {details && <div>
-            <div className='border-b-2 border-lgray bg-white  p-8 drop-shadow-xl'>
+            <div className='bosrder-b-2 border-lgray bg-white  p-8 drop-shadow-xl'>
                 <div className='flex gap-2 items-center mb-3'>
                     <img className='w-16 h-16 rounded-full object-cover border border-vlblue' src={details.icon}/>
-                    <h2 className='text-2xl font-bold mb-2'>{details.jobTitle}</h2>
+                    <h2 classNasme='text-2xl font-bold mb-2'>{details.jobTitle}</h2>
                 </div>
                 <div className='flex w-full justify-between px-3 items-center'>
                     <div>

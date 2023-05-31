@@ -6,7 +6,7 @@ function Aside({ open, setOpen, setOpenLogin }) {
   return (
     <aside
       className={`fixed w-full top-0 bottom-0 left-0  md:hidden duration-300 text-lblue z-40 flex flex-row
-        ${open ? 'translate-x-50' : 'translate-x-[-750px]'}
+        ${open ? 'flex' : 'hidden'}
         `}
     >
       <div className='w-3/5  bg-white h-full  '>
