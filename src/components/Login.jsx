@@ -8,9 +8,9 @@ function Login({ setOpenLogin }) {
       className='fixed flex top-0 bottom-0 left-0 right-0  p-12 w-full h-full z-50'
       style={{ backgroundColor: 'rgba(128, 128, 128, 0.8)' }}
     >
-      <div className='bg-white   p-8 m-auto w-full md:w-4/5 xl:w-2/5 rounded-lg h-full overflow-y-auto'>
+      <div className='bg-white relative p-8 m-auto w-full max-w-screen-sm  rounded-lg h-full overflow-y-auto'>
         <GrClose
-          className='text-4xl ml-auto bg-lgray p-2 hover:bg-dgray rounded-md'
+          className='text-4xl absolute top-2 right-2 ml-auto cursor-pointer bg-lgray p-2 hover:bg-dblue hover:text-white rounded-md'
           onClick={() => setOpenLogin(false)}
         />
         {openSignUp ? (
@@ -26,27 +26,29 @@ function Login({ setOpenLogin }) {
 function LoginDetails({ setOpenSignUp }) {
   return (
     <>
-      <h1 className='text-center text-black font-bold text-3xl py-6'>
-        Login to forEntry
+      <h1 className='text-center text-black font-bold pb-4 text-xl'>
+        Login to <span className='text-dblue text-2xl'>forEntry</span>
       </h1>
       <form action='' className='flex flex-col gap-6'>
         <div className='flex flex-col gap-2'>
-          <label htmlFor='' className='text-lg text-dgray'>
+          <label htmlFor='' className=' font-bold'>
             Email
           </label>
           <input
             type='email'
-            className='bg-lgray h-12 rounded-md outline-none p-2'
+            placeholder='email'
+            className='bg-vlblue  rounded-md outline-none p-4'
           />
         </div>
 
         <div className='flex flex-col gap-2'>
-          <label htmlFor='' className='text-lg text-dgray'>
+          <label htmlFor='' className=' font-bold'>
             Password
           </label>
           <input
             type='password'
-            className='bg-lgray h-12 rounded-md outline-none p-2'
+            placeholder='password'
+            className='bg-vlblue  rounded-md outline-none p-4'
           />
         </div>
 
@@ -55,7 +57,7 @@ function LoginDetails({ setOpenSignUp }) {
             <input type='checkbox' />
             <p>Remember me</p>
           </div>
-          <p>forgot password?</p>
+          <p className='text-dblue font-bold cursor-pointer'>forgot password?</p>
         </div>
         <button className='bg-dblue font-bold hover:bg-lblue h-12 rounded-md text-lgray'>
           LOGIN
@@ -64,7 +66,7 @@ function LoginDetails({ setOpenSignUp }) {
       <p className='text-center py-4'>
         Don't have an account?
         <span
-          className='font-bold text-dgray hover:text-dblue cursor-pointer'
+          className='font-bold text-dblue hover:text-dblue cursor-pointer pl-2'
           onClick={() => setOpenSignUp(true)}
         >
           SignUp
@@ -73,9 +75,15 @@ function LoginDetails({ setOpenSignUp }) {
       <h1 className='text-center font-bold my-2'> OR</h1>
       <button
         type='submit'
-        className='bg-lgray w-full font-bold hover:bg-dgray h-12 rounded-md text-dgray hover:text-lgray border border-dgray'
+        className=' w-full  hover:bg-dblue p-4 rounded-md text-dblue hover:text-lgray border border-dblue'
       >
-        SignUp with Google
+        LogIn with Facebook
+      </button>
+      <button
+        type='submit'
+        className=' w-full  p-4 mt-4 rounded-md text-red border border-red hover:bg-red hover:text-white'
+      >
+        LogIn with Gmail
       </button>
     </>
   );
