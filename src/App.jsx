@@ -9,6 +9,7 @@ import SingleJob from './pages/SingleJob';
 import Tabs from './pages/Tabs';
 import Dashboard from './pages/Tabs/Dashboard';
 import React from 'react';
+import JobsSection from './components/JobsSection';
 
 function App() {
   return (
@@ -17,7 +18,8 @@ function App() {
       <Routes>
         <Route path='' element={<Main />} />
         <Route path='post-job' element={<PostJob />} />
-        <Route path='jobs' element={<Jobs />} />
+        <Route path='jobs' element={<JobsSection />} />
+        <Route path='jobs/:id' element={<JobsSection />} />
         <Route path='jobs/single-job' element={<SingleJob />} />
         <Route path='tabs' element={<Tabs/>}>       
           <Route path="dashboard" element={<Dashboard/>}/>

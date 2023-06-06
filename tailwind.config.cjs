@@ -6,7 +6,7 @@ module.exports = {
       'sm': '640px',
       // => @media (min-width: 640px) { ... }
 
-      'md': '768px',
+      'md': '850px',
       // => @media (min-width: 768px) { ... }
 
       'lg': '1024px',
@@ -25,9 +25,11 @@ module.exports = {
       current: 'currentColor',
       dblue: '#2291eb',
       lblue: '#87D3F8',
-      vdblue:"#081c2d",
+      // vdblue:"#081c2d",
+      vdblue:"#063a67",
       vvdblue:'#060c22',
-      vlblue:"#87d2f825",
+      vlblue:"#ddeaf2",
+      vvlblue:"#dfe8ee",
       yellow: '#ffc000',
       lyellow:"rgba(255, 255, 0, 0.088)",
       red:"red",

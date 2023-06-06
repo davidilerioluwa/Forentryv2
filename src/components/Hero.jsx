@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { FaSearch, FaSearchLocation } from 'react-icons/fa';
 import Slider from 'react-slick';
+import Search from './Search';
 export default function Hero() {
   // const url = ' http://api.geonames.org/countryInfo?username=demo';
   const url = 'https://harvest.greenhouse.io/v1/jobs/%7Bjob_id%7D/openings';
@@ -56,56 +57,16 @@ export default function Hero() {
   // });
   return (
     // <main className="bg-[url('/images/hero.jpg')] bg-cover bg-no-repeat bg h-[500px] p-12 flex w-full">
-    <main className='bg-lgray h-[720px] p-8 flex w-full'>
-      <div className='flex flex-col gap-12 text-lblue opacity-100 z-2 text-black m-auto'>
-        <div className='text-left '>
-          <h1 className='text-3xl font-bold'>
+    <main className=' flex w-full bg-white drop-shadow-lg border-white border-b'>
+      <div className='flex flex-col w-full text-dblue  opacity-100 z-2 m-auto'>
+        <div className='text-center lg:w-2/3 m-auto'>
+          <h1 className=' text-xl xl:text-3xl font-bold mt-6 mb-0'>
             Bringing you the platform to search for entry level jobs and
-            internships
+            Internships
           </h1>
-          <p className='text-dgray text-2xl'>
-            Search entry Jobs in your niche in tech
-          </p>
         </div>
-        <form
-          action=''
-          className='flex flex-col md:flex-row w-full  gap-6 w-4/5 mx-auto'
-        >
-          <div className='flex items-center w-full bg-white rounded-md p-2'>
-            <label
-              htmlFor=''
-              className='w-2/12 sm:w-1/12 md:w-1/6 p-2 text-2xl text-dgray'
-            >
-              <FaSearch />
-            </label>
-            <input
-              type='text'
-              className='h-16 w-full outline-0 p-1 text-xl text-black'
-              placeholder='Job title, keywords, company, department'
-            />
-          </div>
-          <div className='flex items-center w-full bg-white rounded-md p-2'>
-            <label
-              htmlFor=''
-              className='w-2/12 md:w-1/6 p-2 text-2xl text-dgray  '
-            >
-              <FaSearchLocation />
-            </label>
-            <input
-              type='text'
-              className='h-16 w-full outline-0 p-1 text-xl text-black '
-              placeholder='Location'
-            />
-          </div>
-
-          <button
-            type='submit'
-            className='bg-dblue hover:bg-lblue h-20 w-full rounded-md text-2xl text-white'
-          >
-            Find Jobs
-          </button>
-        </form>
-        {/* <Slider {...settings}>{categories.category}</Slider> */}
+        <Search/>
+        <Slider {...settings}>{categories.category}</Slider>
       </div>
     </main>
   );

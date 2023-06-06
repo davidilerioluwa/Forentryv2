@@ -18,51 +18,57 @@ const time = [
 ];
 function Search() {
   return (
-    <section className='w-full p-8'>
+    <section className='w-full  bg-white drop-shadow-lg relative z-10'>
       <form
         action=''
-        className='flex flex-col md:flex-row w-full  gap-12 p-8 w-4/5 mx-auto'
+        className='flex flex-col md:flex-row w-full gap-3 lg:gap-12 p-8 w-4/5 mx-auto'
       >
-        <div className='flex items-center w-full bg-white rounded-md p-2 border-1 border-dblue shadow-md'>
-          <label
-            htmlFor=''
-            className='w-2/12 sm:w-1/12 md:w-1/6 p-2 text-2xl text-dgray'
-          >
-            <FaSearch />
-          </label>
-          <input
-            type='text'
-            className='h-16 w-full outline-0 p-1 text-xl text-dgray '
-            placeholder='Job title, keywords, company, department'
-          />
-        </div>
-        <div className='flex items-center w-full bg-white rounded-md p-2 border-1 border-dblue shadow-md'>
-          <label
-            htmlFor=''
-            className='w-2/12 sm:w-1/12 md:w-1/6 p-2 text-2xl text-dgray  '
-          >
-            <FaSearchLocation />
-          </label>
-          <input
-            type='text'
-            className='h-16 w-full outline-0 p-1 text-xl text-dgray '
-            placeholder='Location'
-          />
-        </div>
+        <div className='flex items-center w-full  bg-white rounded-md p-2 border-2 border-dblue'>
+            <label
+              htmlFor=''
+              className=' text-2xl text-dblue'
+            >
+              <FaSearch />
+            </label>
+            <input
+              type='text'
+              className='lg:p-2 lg:h-16 w-full outline-0  p-1 lg:text-xl  placeholder:text-dblue'
+              placeholder='Job title, keywords, company, department'
+            />
+          </div>
+          <div className='flex items-center w-full bg-white rounded-md p-2 border-2 border-dblue'>
+            <label
+              htmlFor=''
+              className='  text-2xl text-dblue  '
+            >
+              <FaSearchLocation />
+            </label>
+            <input
+              type='text'
+              className='lg:p-2 lg:h-16 w-full outline-0 p-1 lg:text-xl placeholder:text-dblue '
+              placeholder='Location'
+            />
+          </div>
 
-        <button
-          type='submit'
-          className='bg-dblue hover:bg-lblue h-20 w-full md:w-96 rounded-md text-2xl text-white'
-        >
-          Find Jobs
-        </button>
+          <button
+            type='submit'
+            className='bg-dblue hover:bg-lblue py-2.5 lg:h-20 w-full rounded-md lg:text-2xl text-white'
+          >
+            Find Jobs
+          </button>
       </form>
-      <div className='flex flex-col items-center justify-center  md:flex-row gap-2 '>
+      {/* <div className='flex flex-col items-center justify-center  md:flex-row gap-2 relative z-50'>
         <Select
           placeholder='Job type'
           defaultValue={''}
           onChange={''}
           options={jobType}
+          styles={{
+            control: (baseStyles, state) => ({
+              ...baseStyles,
+              borderColor: "#2291eb",
+            }),
+          }}
           className='w-full md:w-96'
         />{' '}
         <Select
@@ -70,9 +76,15 @@ function Search() {
           defaultValue={''}
           onChange={''}
           options={time}
+          styles={{
+            control: (baseStyles, state) => ({
+              ...baseStyles,
+              borderColor: "#2291eb",
+            }),
+          }}
           className='w-full md:w-96'
         />
-      </div>
+      </div> */}
     </section>
   );
 }
