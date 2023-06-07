@@ -4,13 +4,18 @@ import { AiOutlineLogin, AiOutlineMenu, AiFillCaretDown } from 'react-icons/ai';
 import image from "../hero.jpg"
 import Login from './Login';
 
+import { useSnapshot } from 'valtio';
+import state from '../store/state';
+
 import DropDown from './DropDown';
 import Aside from './Aside';
 function Navbar() {
   const [open, setOpen] = useState(false);
   const [openLogin, setOpenLogin] = useState(false);
-  const [userLogin, setUserLogin] = useState(true);
-  const [openDropdown, setOpenDropDown] = useState(false);
+  const [userLogin, setUserLogin] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState(false);
+
+  const snap=useSnapshot(state)
 
   return (
     <header className='h-20 bg-gradient-to-r from-white via-vlblue to-white'>
@@ -33,9 +38,9 @@ function Navbar() {
             </button>
             <button className='hover:text-dgray'>Companies</button>
           </div>
-          {userLogin ? (
+          {snap.loggedIn ? (
             <div
-              onClick={() => setOpenDropDown(!openDropdown)}
+              onClick={() => setOpenDropdown(!openDropdown)}
               className='flex items-center'
             >
               <img
@@ -48,12 +53,12 @@ function Navbar() {
           ) : (
             <div className='flex gap-4'>
               <button
-                className='bg-lgray p-3 text-md lg:text-2xl rounded-md  hidden md:block hover:bg-dgray hover:text-white'
+                className='bg-dblue p-3 text-md lg:text-2xl rounded-md text-white hidden md:block hover:bg-lblue'
                 onClick={() => setOpenLogin(true)}
               >
                 Register/Login
               </button>
-              <button className='bg-dblue p-3 text-md lg:text-2xl rounded-md text-white hidden md:block hover:bg-lblue'>
+              <button className='border p-3 text-md lg:text-2xl rounded-md text-dblue hidden md:block hover:bg-lblue hover:text-white'>
                 <Link to='/post-job'>Post Job</Link>
               </button>
               <AiOutlineLogin
@@ -65,12 +70,12 @@ function Navbar() {
         </div>
       </nav>
       {/* Aside */}
-      <Aside open={open} setOpen={setOpen} setOpenLogin={setOpenLogin} />
+      <Aside open={open} setOpen={setOpen} setOpenLogin={setOpenLogin}/>
       {/* LOGIN */}
 
-      {openLogin && <Login setOpenLogin={setOpenLogin} />}
+      {openLogin && <Login setOpenLogin={setOpenLogin} setOpen={setOpen}/>}
       {/* Dropdown */}
-      {openDropdown && <DropDown position={"fixed top-[75px] right-[15px]"}/>}
+      {openDropdown && <DropDown position={"fixed top-[75px] right-[15px]"} setOpenDropdown={setOpenDropdown}/>}
     </header>
   );
 }

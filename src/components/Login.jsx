@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { GrClose } from 'react-icons/gr';
+import { useSnapshot } from 'valtio';
+import state from '../store/state';
 
-function Login({ setOpenLogin }) {
+function Login({ setOpenLogin,setOpen}) {
   const [openSignUp, setOpenSignUp] = useState(false);
   return (
     <section
@@ -14,16 +16,17 @@ function Login({ setOpenLogin }) {
           onClick={() => setOpenLogin(false)}
         />
         {openSignUp ? (
-          <SignUpDetails />
+          <SignUpDetails setOpenSignUp={setOpenSignUp} setOpenLogin={setOpenLogin}/>
         ) : (
-          <LoginDetails setOpenSignUp={setOpenSignUp} />
+          <LoginDetails setOpenSignUp={setOpenSignUp} setOpenLogin={setOpenLogin} setOpen={setOpen}/>
         )}
       </div>
     </section>
   );
 }
 
-function LoginDetails({ setOpenSignUp }) {
+function LoginDetails({ setOpenSignUp,setOpenLogin,setOpen}) {
+  const snap=useSnapshot(state)
   return (
     <>
       <h1 className='text-center text-black font-bold pb-4 text-xl'>
@@ -59,7 +62,15 @@ function LoginDetails({ setOpenSignUp }) {
           </div>
           <p className='text-dblue font-bold cursor-pointer'>forgot password?</p>
         </div>
-        <button className='bg-dblue font-bold hover:bg-lblue h-12 rounded-md text-lgray'>
+        <button className='bg-dblue font-bold hover:bg-lblue h-12 rounded-md text-lgray'
+          onClick={(e)=>{
+            e.preventDefault()
+            state.loggedIn=true
+            setOpenLogin(false)
+            setOpen(false)
+            console.log(snap);
+          }}
+        >
           LOGIN
         </button>
       </form>
@@ -89,44 +100,62 @@ function LoginDetails({ setOpenSignUp }) {
   );
 }
 
-function SignUpDetails() {
+function SignUpDetails({ setOpenSignUp }) {
   return (
     <>
-      <h1 className='text-center text-black font-bold text-3xl py-6'>
-        Create a new forEntry account
-      </h1>
-      <form action='' className='flex flex-col gap-6'>
-        <div className='flex flex-col gap-2'>
-          <label htmlFor='' className='text-lg text-dgray'>
-            Email
-          </label>
-          <input
-            type='email'
-            className='bg-lgray h-12 rounded-md outline-none p-2'
-          />
-        </div>
+    <h1 className='text-center text-black font-bold pb-4 text-xl'>
+      Create a new <span className='text-dblue text-2xl'>forEntry</span> account
+    </h1>
+    <form action='' className='flex flex-col gap-6'>
+      <div className='flex flex-col gap-2'>
+        <label htmlFor='' className=' font-bold'>
+          Email
+        </label>
+        <input
+          type='email'
+          placeholder='email'
+          className='bg-vlblue  rounded-md outline-none p-4'
+        />
+      </div>
 
-        <div className='flex flex-col gap-2'>
-          <label htmlFor='' className='text-lg text-dgray'>
-            Password
-          </label>
-          <input
-            type='password'
-            className='bg-lgray h-12 rounded-md outline-none p-2'
-          />
-        </div>
-        <button className='bg-dblue font-bold hover:bg-lblue h-12 rounded-md text-lgray'>
-          Register
-        </button>
-      </form>
-      <h1 className='text-center font-bold my-2'> OR</h1>
-      <button
-        type='submit'
-        className='bg-dgray w-full font-bold hover:bg-lgray h-12 rounded-md text-lgray hover:text-dgray'
-      >
-        SignUp with Google
+      <div className='flex flex-col gap-2'>
+        <label htmlFor='' className=' font-bold'>
+          Password
+        </label>
+        <input
+          type='password'
+          placeholder='password'
+          className='bg-vlblue  rounded-md outline-none p-4'
+        />
+      </div>
+
+      <button className='bg-dblue font-bold hover:bg-lblue h-12 rounded-md text-lgray'>
+        LOGIN
       </button>
-    </>
+    </form>
+    <p className='text-center py-4'>
+      Already have an account?
+      <span
+        className='font-bold text-dblue hover:text-dblue cursor-pointer pl-2'
+        onClick={() => setOpenSignUp(false)}
+      >
+        SignIn
+      </span>
+    </p>
+    <h1 className='text-center font-bold my-2'> OR</h1>
+    <button
+      type='submit'
+      className=' w-full  hover:bg-dblue p-4 rounded-md text-dblue hover:text-lgray border border-dblue'
+    >
+      LogIn with Facebook
+    </button>
+    <button
+      type='submit'
+      className=' w-full  p-4 mt-4 rounded-md text-red border border-red hover:bg-red hover:text-white'
+    >
+      LogIn with Gmail
+    </button>
+  </>
   );
 }
 
