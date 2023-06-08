@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AiOutlineLogin, AiOutlineMenu, AiFillCaretDown } from 'react-icons/ai';
+import { BiLogIn } from 'react-icons/bi';
 import image from "../hero.jpg"
 import Login from './Login';
 
@@ -22,7 +23,7 @@ function Navbar() {
       <nav className='flex w-full fixed top-0 h-20 bg-white border-b-1 border-dblue shadow-md z-20 bg-clip-padding backdrop-filter backdrop-blur-lg bg-opacity-20'>
         <div className='flex justify-between items-center w-5/6 mx-auto '>
           <AiOutlineMenu
-            className='text-xl md:hidden'
+            className='text-xl md:hidden text-dblue'
             onClick={() => setOpen(true)}
           />
           <div className='text-dblue font-bold text-4xl'>
@@ -61,9 +62,9 @@ function Navbar() {
               <button className='border p-3 text-md lg:text-2xl rounded-md text-dblue hidden md:block hover:bg-lblue hover:text-white'>
                 <Link to='/post-job'>Post Job</Link>
               </button>
-              <AiOutlineLogin
+              <BiLogIn
                 onClick={() => setOpenLogin(true)}
-                className='text-xl text-dblue md:hidden'
+                className='text-3xl text-dblue md:hidden'
               />
             </div>
           )}

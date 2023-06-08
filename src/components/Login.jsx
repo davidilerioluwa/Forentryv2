@@ -7,7 +7,7 @@ function Login({ setOpenLogin,setOpen}) {
   const [openSignUp, setOpenSignUp] = useState(false);
   return (
     <section
-      className='fixed flex top-0 bottom-0 left-0 right-0  p-12 w-full h-full z-50'
+      className='fixed flex top-0 bottom-0 left-0 right-0  p-4 w-full h-full z-50'
       style={{ backgroundColor: 'rgba(128, 128, 128, 0.8)' }}
     >
       <div className='bg-white relative p-8 m-auto w-full max-w-screen-sm  rounded-lg h-full overflow-y-auto'>
@@ -130,7 +130,7 @@ function SignUpDetails({ setOpenSignUp }) {
       </div>
 
       <button className='bg-dblue font-bold hover:bg-lblue h-12 rounded-md text-lgray'>
-        LOGIN
+        SIGN UP
       </button>
     </form>
     <p className='text-center py-4'>
