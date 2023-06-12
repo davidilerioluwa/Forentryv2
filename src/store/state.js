@@ -1,6 +1,7 @@
 import { proxy } from "valtio";
 
 const state=proxy({
-  tab:""
+  tab:"",
+  loggedIn:false
 })
 export default state

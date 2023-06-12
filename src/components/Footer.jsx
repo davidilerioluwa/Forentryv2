@@ -1,6 +1,5 @@
 import React from 'react';
 import { AiOutlineTwitter, AiOutlineLinkedin } from 'react-icons/ai';
-import img from "../../public/images/sky2.jfif"
 function Footer() {
   return (
     <footer  className=' '>
