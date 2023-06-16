@@ -78,7 +78,7 @@ console.log(form);
             />
           </div>
           <div className='flex flex-col'>
-            <label htmlFor=''>Job title</label>
+            <label htmlFor=''>*Job title</label>
             <input 
               type='text' 
               className='border border-lgray rounded-md p-2 outline-none'
@@ -87,7 +87,7 @@ console.log(form);
              />
           </div>
           <div className='flex flex-col'>
-            <label htmlFor=''>Location</label>
+            <label htmlFor=''>*Location</label>
             <input
               type='text'
               className='border border-lgray rounded-md p-2 outline-none'
@@ -100,19 +100,19 @@ console.log(form);
             <label htmlFor=''>Remote Position</label>
             <input type='checkbox' />
           </div>
-          <div className='flex flex-col sm:flex-row gap-2 flex-wrap sm:justify-between items-center '>
-            <div className='flex flex-col w-full sm:w-60'>
-              <label htmlFor=''>Job type</label>
+          {/* <div className='flex flex-col sm:flex-row gap-2 flex-wrap sm:justify-between items-center '> */}
+            <div className='flex flex-col w-full'>
+              <label htmlFor=''>*Employment type</label>
 
               <Select
                 defaultValue={''}
-                name='jobType'
+                name='employmentType'
                 onChange={(e,name)=>{setFormFunction(e,name)}}
                 options={jobType}
                 className=' rounded-md p-2 outline-none'
               />
             </div>
-            <div className='flex flex-col  w-full sm:w-60'>
+            {/* <div className='flex flex-col  w-full sm:w-60'>
               <label htmlFor=''>Job salary</label>
               <Select
                 name='jobSalary'
@@ -121,9 +121,9 @@ console.log(form);
                 placeholder='choose Experience'
                 onChange={(e,name)=>{setFormFunction(e,name)}}
               />
-            </div>
+            </div> */}
 
-            <div className='flex flex-col  w-full sm:w-60'>
+            {/* <div className='flex flex-col  w-full sm:w-60'>
               <label htmlFor=''>Expericence</label>
               <Select
                 options={experience}
@@ -132,8 +132,8 @@ console.log(form);
                 name="experience"
                 onChange={(e,name)=>{setFormFunction(e,name)}}
               />
-            </div>
-            <div className='flex flex-col  w-full sm:w-60'>
+            </div> */}
+            {/* <div className='flex flex-col  w-full sm:w-60'>
               <label htmlFor=''>Job Industry</label>
               <Select
                 options={experience}
@@ -142,25 +142,88 @@ console.log(form);
                 placeholder='choose Experience'
                 onChange={(e,name)=>{setFormFunction(e,name)}}
               />
+            </div> */}
+          {/* </div> */}
+
+          <div className='flex flex-col gap-3'>
+            <label htmlFor=''>*Job Description</label>
+            <ReactQuill theme="snow" name="jobDescription" value={jobDescription} onChange={setJobDescription} />
+          </div>
+          <div>
+            <label>
+              <p className='text-md'>Why work at this company?</p>
+              <p className='text-sm text-dgray'>write a one time sales pitch</p>
+            </label>
+            <input 
+            type='text'
+            className='border border-lgray rounded-md w-full p-2'
+            placeholder='e.g "we have a great working environment"'
+            />
+          </div>
+          <div className='flex flex-col'>
+            <p>*Benefits</p>
+            <div className='w-full grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 bg-vlblue p-2 rounded-md gap-4'>
+                <div className='flex gap-2 items-center justify-center'>
+                  <label>Medical Insurance</label>
+                  <input type='checkbox'/>
+                </div>
+                <div className='flex gap-2 items-center justify-center'>
+                  <label>Medical Insurance</label>
+                  <input type='checkbox'/>
+                </div>
+                <div className='flex gap-2 items-center justify-center'>
+                  <label>Medical Insurance</label>
+                  <input type='checkbox'/>
+                </div>
+                <div className='flex gap-2 items-center justify-center'>
+                  <label>Medical Insurance</label>
+                  <input type='checkbox'/>
+                </div>
             </div>
           </div>
 
-          <div className='flex flex-col gap-3'>
-            <label htmlFor=''>Job Description</label>
-            <ReactQuill theme="snow" name="jobDescription" value={jobDescription} onChange={setJobDescription} />
+          <div>
+            <p className='font-bold'>Salary</p>
+            <div className='p-2 flex flex-col gap-2'>
+              <div className='flex flex-col gap-2'>
+                <label>Pay Type</label>
+                <Select
+                  options={jobType} 
+                />
+              </div>
+              <div className='flex flex-col gap-2'>
+                <label>Minimum Pay</label>
+                <input
+                  type='number'
+                  className='border border-lgray p-2 rounded-md'
+                />
+              </div>
+              <div className='flex flex-col gap-2'>
+                <label>Maximum Pay</label>
+                <input
+                  type='number'
+                  className='border border-lgray p-2 rounded-md'
+                />
+              </div>
+              <div className='flex flex-col gap-2'>
+                <label>Currency</label>
+                <Select
+                  options={jobType} 
+                />
+              </div>
+              <div className='flex flex-col gap-2'>
+                <label>Payment Frequency</label>
+                <Select
+                  options={jobType} 
+                />
+              </div>
+            </div>
           </div>
-          <div className='flex flex-col'>
-            <label htmlFor=''>Application email/URL</label>
-            <input type='text' 
-            className='border border-lgray rounded-md p-2 outline-none' 
-            name="applicationUrl"
-            onChange={(e)=>setFormFunction(e)}
-            />
-          </div>
-          <div className='flex flex-col gap-4'>
+ 
+          <div className='flex flex-col gap-4 mt-4'>
             <h1 className='text-xl font-bold'>Company Details</h1>
             <div className='flex flex-col'>
-              <label htmlFor=''>Company name</label>
+              <label htmlFor=''>*Company name</label>
               <input
                 type='text'
                 className='border border-lgray rounded-md p-2 outline-none'
@@ -169,7 +232,7 @@ console.log(form);
                 onChange={(e)=>setFormFunction(e)}
               />
             </div>
-            <div className='flex flex-col sm:flex-row gap-2 flex-wrap sm:justify-between'>
+            {/* <div className='flex flex-col sm:flex-row gap-2 flex-wrap sm:justify-between'> */}
               <div className='flex flex-col'>
                 <label htmlFor=''>Website</label>
                 <input
@@ -198,12 +261,12 @@ console.log(form);
                   placeholder='Twitter url'
                 />
               </div> */}
-            </div>
+            {/* </div> */}
             <div className='flex flex-col'>
               <label htmlFor=''>Logo</label>
               <input type='file' className='border   border-lgray rounded-md p-2 outline-none' />
             </div>
-            <div className='flex flex-col sm:flex-row gap-2 flex-wrap sm:justify-between'>
+            {/* <div className='flex flex-col sm:flex-row gap-2 flex-wrap sm:justify-between'> */}
               <div className='flex flex-col'>
                 <label htmlFor=''>Team size</label>
                 <Select
@@ -211,7 +274,7 @@ console.log(form);
                   className=' rounded-md p-2 outline-none w-full'
                 />
               </div>
-              <div className='flex flex-col gap-2'>
+              {/* <div className='flex flex-col gap-2'>
                 <label htmlFor=''>Category</label>
                 <input
                   type='text'
@@ -219,7 +282,7 @@ console.log(form);
                   placeholder='Choose a category'
                   onChange={(e)=>setFormFunction(e)}
                 />
-              </div>
+              </div> */}
               <div className='flex flex-col gap-2'>
                 <label htmlFor=''>Location</label>
                 <input
@@ -266,7 +329,7 @@ console.log(form);
                   placeholder='LinkedIn url'
                 />
               </div> */}
-          </div>
+          {/* </div> */}
 
           <div className='flex flex-row gap-6'>
             <button className='p-2 border border-dblue text-dblue rounded-md'>Preview</button>
