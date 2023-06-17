@@ -33,6 +33,7 @@ const setFormFunction=(e,reactSelectName)=>{
 }
 console.log(form);
 
+
   const jobType = [
     { value: 'freelance', label: 'Freelance' },
     { value: 'fullTime', label: 'Full Time' },
@@ -47,12 +48,12 @@ console.log(form);
     { value: 'midLevel', label: 'Mid-Level' },
     { value: 'senior', label: 'Senior' },
   ];
-  const qualification = [
-    { value: 'associate', label: 'Associate Degree' },
-    { value: 'bachelor', label: 'Bachelor Degree' },
-    { value: 'certificate', label: 'Certificate' },
-    { value: 'diploma', label: 'Diploma' },
-  ];
+  // const qualification = [
+  //   { value: 'associate', label: 'Associate Degree' },
+  //   { value: 'bachelor', label: 'Bachelor Degree' },
+  //   { value: 'certificate', label: 'Certificate' },
+  //   { value: 'diploma', label: 'Diploma' },
+  // ];
   const size = [
     { value: '-', label: '-' },
     { value: '1-50', label: '1-50' },
@@ -60,6 +61,22 @@ console.log(form);
     { value: '101-200', label: '101-200' },
     { value: 'above', label: '>200' },
   ];
+
+  const Currency=[
+    {value:"USD",label:"USD"},
+    {value:"GBP",label:"GBP"},
+    {value:"AUD",label:"AUD"},
+    {value:"EUR",label:"EUR"},
+    {value:"YEN",label:"YEN"},
+  ]
+
+  const paymentFrequency=[
+    {value:"yearly",label:"Yearly"},
+    {value:"monthly",label:"Monthly"},
+    {value:"weekly",label:"Weekly"},
+    {value:"daily",label:"Daily"},
+    {value:"hourly",label:"Hourly"},
+  ]
   return (
     <section className='bg-vlblue md:p-10'>
       
@@ -81,6 +98,7 @@ console.log(form);
             <label htmlFor=''>*Job title</label>
             <input 
               type='text' 
+              placeholder='job title'
               className='border border-lgray rounded-md p-2 outline-none'
               onChange={(e)=>setFormFunction(e)}
               name="jobTitle"
@@ -162,21 +180,29 @@ console.log(form);
           </div>
           <div className='flex flex-col'>
             <p>*Benefits</p>
-            <div className='w-full grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 bg-vlblue p-2 rounded-md gap-4'>
-                <div className='flex gap-2 items-center justify-center'>
+            <div className='text-xs md:text-md grid grid-cols-1 xs:grid-cols-2   md:flex justify-start bg-vlblue p-2 rounded-md gap-4  truncate '>
+                <div className='flex gap-2 items-center justify-start'>
                   <label>Medical Insurance</label>
                   <input type='checkbox'/>
                 </div>
-                <div className='flex gap-2 items-center justify-center'>
-                  <label>Medical Insurance</label>
+                <div className='flex gap-2 items-center justify-start'>
+                  <label>Dental Insurance</label>
                   <input type='checkbox'/>
                 </div>
-                <div className='flex gap-2 items-center justify-center'>
-                  <label>Medical Insurance</label>
+                <div className='flex gap-2 items-center justify-start'>
+                  <label>Vision Insurance</label>
                   <input type='checkbox'/>
                 </div>
-                <div className='flex gap-2 items-center justify-center'>
-                  <label>Medical Insurance</label>
+                <div className='flex gap-2 items-center justify-start'>
+                  <label>401K</label>
+                  <input type='checkbox'/>
+                </div>
+                <div className='flex gap-2 items-center justify-start'>
+                  <label>Life Insurance</label>
+                  <input type='checkbox'/>
+                </div>
+                <div className='flex gap-2 items-center justify-start'>
+                  <label>None</label>
                   <input type='checkbox'/>
                 </div>
             </div>
@@ -195,6 +221,7 @@ console.log(form);
                 <label>Minimum Pay</label>
                 <input
                   type='number'
+                  placeholder='minimum pay'
                   className='border border-lgray p-2 rounded-md'
                 />
               </div>
@@ -202,19 +229,21 @@ console.log(form);
                 <label>Maximum Pay</label>
                 <input
                   type='number'
+                  placeholder='maximum pay'
                   className='border border-lgray p-2 rounded-md'
                 />
               </div>
               <div className='flex flex-col gap-2'>
                 <label>Currency</label>
                 <Select
-                  options={jobType} 
+                  options={Currency} 
                 />
               </div>
               <div className='flex flex-col gap-2'>
                 <label>Payment Frequency</label>
                 <Select
-                  options={jobType} 
+
+                  options={paymentFrequency} 
                 />
               </div>
             </div>
