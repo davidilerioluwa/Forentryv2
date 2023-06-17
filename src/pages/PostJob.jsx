@@ -80,7 +80,7 @@ console.log(form);
   return (
     <section className='bg-vlblue md:p-10'>
       
-      <div className='p-6 max-w-4xl m-auto bg-white rounded-md'>
+      <div className='p-6 max-w-4xl m-auto bg-white rounded-md shadow-2xl'>
         <h1 className='text-2xl w-full text-cente font-bold '>Job Details</h1>
         <form action='' className='flex flex-col gap-3 p-4'>
           
@@ -180,7 +180,7 @@ console.log(form);
           </div>
           <div className='flex flex-col'>
             <p>*Benefits</p>
-            <div className='text-xs md:text-md grid grid-cols-1 xs:grid-cols-2   md:flex justify-start bg-vlblue p-2 rounded-md gap-4  truncate '>
+            <div className='text-xs md:text-md grid grid-cols-1 xs:grid-cols-2   md:flex justify-start bg-vvlblue p-2 rounded-md gap-4  truncate '>
                 <div className='flex gap-2 items-center justify-start'>
                   <label>Medical Insurance</label>
                   <input type='checkbox'/>
@@ -210,7 +210,7 @@ console.log(form);
 
           <div>
             <p className='font-bold'>Salary</p>
-            <div className='p-2 flex flex-col gap-2'>
+            <div className='text-xs md:text-md grid grid-cols-1 xs:grid-cols-2   md:flex justify-start bg-vvlblue p-2 rounded-md gap-4  '>
               <div className='flex flex-col gap-2'>
                 <label>Pay Type</label>
                 <Select
@@ -325,14 +325,14 @@ console.log(form);
               <div className='flex flex-col gap-2'>
                 <label htmlFor=''>Phone </label>
                 <input
-                  type='text'
+                  type='number'
                   className='border border-lgray rounded-md p-2 outline-none w-full'
                   placeholder='Phone number'
                   name='phoneNumber'
                   onChange={(e)=>setFormFunction(e)}
                 />
               </div>
-              <div className='flex flex-col gap-2'>
+              {/* <div className='flex flex-col gap-2'>
                 <label htmlFor=''>Facebook</label>
                 <input
                   type='url'
@@ -341,7 +341,7 @@ console.log(form);
                   name='facebook'
                   onChange={(e)=>setFormFunction(e)}
                 />
-              </div>
+              </div> */}
               {/* <div className='flex flex-col gap-2'>
                 <label htmlFor=''>Google</label>
                 <input
