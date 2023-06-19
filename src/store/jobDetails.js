@@ -2,7 +2,9 @@ const jobDetails=[
     {
         jobId:"1",
         jobTitle:"UI/UX Designer",
-        employer:"Netflix",
+        companyDetails:{
+            companyName:"netflix"
+        },
         location:"California,USA",
         salary:"36k-58k",
         icon:"/images/netflix.jfif"
@@ -10,7 +12,9 @@ const jobDetails=[
     {
         jobId:"2",
         jobTitle:"BlockChain Engineer",
-        employer:"Ethereum",
+        companyDetails:{
+            companyName:"ethereum"
+        },
         location:"Berlin, Germany",
         salary:"24k-28k",
         icon:"/images/ethereum.jfif"
@@ -18,7 +22,9 @@ const jobDetails=[
     {
         jobId:"3",
         jobTitle:"Backend Web Developer",
-        employer:"Google",
+        companyDetails:{
+            companyName:"google"
+        },
         location:"Texas, USA",
         salary:"53k-88k",
         icon:"/images/google.jfif",
@@ -26,7 +32,9 @@ const jobDetails=[
     {
         jobId:"4",
         jobTitle:"Cyber security researcher",
-        employer:"Facebook",
+        companyDetails:{
+            companyName:"facebook"
+        },
         location:"Paris, France",
         salary:"100k-128k",
         icon:"/images/facebook.jfif"

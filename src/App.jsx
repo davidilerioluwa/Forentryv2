@@ -10,6 +10,7 @@ import Tabs from './pages/Tabs';
 import Dashboard from './pages/Tabs/Dashboard';
 import React from 'react';
 import JobsSection from './components/JobsSection';
+import JobPostPreview from './components/jobPostPreview';
 
 function App() {
   return (
@@ -17,7 +18,8 @@ function App() {
       <Navbar/>
       <Routes>
         <Route path='' element={<Main />} />
-        <Route path='post-job' element={<PostJob />} />
+        <Route path='post-job' element={<PostJob />}/>
+        <Route path='post-job/preview' element={<JobPostPreview/>}/>
         <Route path='jobs' element={<JobsSection />} />
         <Route path='jobs/:id' element={<JobsSection />} />
         <Route path='jobs/single-job' element={<SingleJob />} />

@@ -2,21 +2,31 @@ import React from 'react'
 import jobDetails from "../../store/jobDetails"
 import { BiCurrentLocation,BiBriefcase,BiMoney } from 'react-icons/bi'
 
-const JobDetails = ({jobId,id}) => {
+const JobDetails = ({jobId,id,jobPreviewDetails}) => {
 
-    const details= jobDetails.find((job)=> job.jobId===jobId)
+   function detailsFunction(){
+        if(jobId){
+            return jobDetails.find((job)=> job.jobId===jobId)
+        }else{
+           
+            return jobPreviewDetails
+        }
+    }
+   
+    const details=detailsFunction()
+    // console.log(details);
   return (
     <div 
-    className={` h-fit bg-white rounded-md ${id?"":"hidden"} border-lgray md:block sticky top-24 drop-shadow-lg`}>
+    className={` h-fit bg-white rounded-md ${(id || jobPreviewDetails) ?"":"hidden"} border-lgray md:block sticky top-24 drop-shadow-lg `}>
         {details && <div>
             <div className='bosrder-b-2 border-lgray bg-white  p-8 drop-shadow-xl'>
                 <div className='flex gap-2 items-center mb-3'>
                     <img className='w-16 h-16 rounded-full object-cover border border-vlblue' src={details.icon}/>
-                    <h2 classNasme='text-2xl font-bold mb-2'>{details.jobTitle}</h2>
+                    <h2 className='text-2xl font-bold'>{details.jobTitle}</h2>
                 </div>
                 <div className='flex w-full justify-between px-3 items-center'>
                     <div>
-                        <p className='flex items-center gap-2 text-dgray'><BiBriefcase/> <span>{details.employer}</span> </p>
+                      {details.companyDetails.companyName &&   <p className={`flex items-center gap-2 text-dgray  `}><BiBriefcase/> <span>{details.companyDetails.companyName}</span> </p>}
                         <p className='flex items-center gap-2 text-dgray'> <BiCurrentLocation/> <span>{details.location}</span></p>
                         <p className='flex items-center gap-2 text-dgray'> <BiMoney/> ${details.salary}</p>
                     </div>
