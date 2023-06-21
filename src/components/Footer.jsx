@@ -5,29 +5,29 @@ function Footer() {
     <footer  className=' '>
       <section className='flex  flex-col md:flex-row p-4 md:p-6 gap-2 md:gap-8 w-full md:items-center justify-around border-y border-lgray'>
         <div>
-          <h1 className='text-3xl text-dblue font-bold'>forEntry</h1>
+          <h2 className='text-3xl text-dblue font-bold'>forEntry</h2>
           <p>Best platform to search for your entry level jobs </p>
         </div>
         <div className='hidden md:flex flex-col  gap-2 '>
-          <h1 className='text-2xl font-bold'>For Candidates</h1>
+          <h2 className='text-2xl font-bold'>For Candidates</h2>
           <div className='text-lg'>
-            <h1>Browse Jobs</h1>
-            <h1>Jobs Categories</h1>
-            <h1>Dashboard</h1>
+            <h2>Browse Jobs</h2>
+            <h2>Jobs Categories</h2>
+            <h2>Dashboard</h2>
           </div>
         </div>
 
         <div className='hidden md:flex flex-col   gap-2 '>
-          <h1 className='text-2xl font-bold'>For Employers</h1>
+          <h2 className='text-2xl font-bold'>For Employers</h2>
           <div className='text-lg'>
-            <h1>Browse Candidates</h1>
-            <h1>Employer Dashboard</h1>
-            <h1>Post Job</h1>
+            <h2>Browse Candidates</h2>
+            <h2>Employer Dashboard</h2>
+            <h2>Post Job</h2>
           </div>
         </div>
 
         <div>
-          <h1 className='text-2xl'>Follow us</h1>
+          <h2 className='text-2xl'>Follow us</h2>
           <div className='flex items-center gap-2 inline'>
             <AiOutlineTwitter />
             Twitter
