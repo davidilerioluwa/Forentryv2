@@ -5,7 +5,7 @@ import 'react-quill/dist/quill.snow.css';
 import state from '../store/state';
 import { useSnapshot } from 'valtio';
 import { useNavigate } from 'react-router-dom';
-// import JobPostPreview from '../components/jobPostPreview';
+import JobPostPreview from '../components/JobPostPreview';
 
 
 function PostJob(props) {
