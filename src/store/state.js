@@ -4,13 +4,9 @@ const state=proxy({
   tab:"",
   loggedIn:false,
   jobPostPreview:{
-    companyDetails:{
-      companyName:"",
-      companyWebsite:"",
-      companyTagline:"",
-      companyLogo:"",
-      companyPhone:""
-    }
+    companyDetails:{},
+    salary:{},
+    benefits:{}
   },
 })
 export default state

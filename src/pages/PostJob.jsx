@@ -5,13 +5,14 @@ import 'react-quill/dist/quill.snow.css';
 import state from '../store/state';
 import { useSnapshot } from 'valtio';
 import { useNavigate } from 'react-router-dom';
+import JobPostPreview from '../components/jobPostPreview';
 
 
 function PostJob(props) {
   const snap=useSnapshot(state)
   const navigate=useNavigate()
  
-  
+  const [displayPreview,setDisplayPreview]=useState("hide")
   const [email,setEmail]=useState("")
   const [jobTitle,setJobTitle]=useState("")
   const [location,setLocation]=useState("")
@@ -26,6 +27,7 @@ function PostJob(props) {
     lifeInsurance:false,
     none:true,
   })
+  console.log(jobDescription);
   const [salary,setSalary]=useState({
     payType:"",
     minimumPay:0,
@@ -50,12 +52,12 @@ function PostJob(props) {
     employmentType: employmentType,
     jobDescription: jobDescription,
     benefits: benefits,
-    Salary:salary,
+    salary:salary,
     companyDetails:companyDetails
   }
   // console.log(jobForm);
 
-
+  const [value, setValue] = useState('');
 
   const jobType = [
     { value: 'freelance', label: 'Freelance' },
@@ -84,16 +86,31 @@ function PostJob(props) {
   const openPreview=(e)=>{
       e.preventDefault()
       state.jobPostPreview=jobForm
-     navigate("/post-job/preview")
+    //  navigate("/post-job/preview")
+    setDisplayPreview("show")
       console.log(snap.jobPostPreview);
   
   }
 
   return (
     <section className='bg-vlblue md:p-10  w-full'>
+      <div className={`${displayPreview==="show"?"":"hidden"} `}>
+        <JobPostPreview/>
+        <div className='p-10 md:px-16 flex gap-4 md:py-0 bg-white md:bg-vlblue'>
+          <button
+          className='bg-dblue text-white rounded-md py-5 px-10'
+          onClick={()=>setDisplayPreview("hidden")}
+          >Edit</button>
+          <button
+          className='text-dblue border-2 border-dblue rounded-md py-5 px-10'
+          // onClick={()=>setDisplayPreview("hidden")}
+          >Save</button>
+        </div>
+      </div>
       
-      <div className={`p-6 max-w-4xl m-auto bg-white rounded-md shadow-2xl ` }>
+      <div className={`p-6 max-w-4xl m-auto bg-white rounded-md shadow-2xl ${displayPreview==="show"?"hidden":"block"}` }>
         <h1 className='text-2xl w-full text-cente font-bold '>Job Details</h1>
+        
         <form action='' className='flex flex-col gap-3 p-4' onSubmit={(e)=>openPreview(e)}>
           
           <div className='flex flex-col'>
@@ -146,9 +163,9 @@ function PostJob(props) {
             </div>
            
 
-          <div className='flex flex-col gap-3'>
+          <div className='mb-16 h-fit'>
             <label htmlFor=''>*Job Description</label>
-            <ReactQuill theme="snow" name="jobDescription" value={jobDescription} onChange={setJobDescription} />
+            <ReactQuill theme="snow" name="jobDescription" value={jobDescription} onChange={setJobDescription} style={{height:"300px"}} />
           </div>
           <div className='flex flex-col'>
             <p>*Benefits</p>
@@ -244,7 +261,7 @@ function PostJob(props) {
                 className='border border-lgray rounded-md p-2 outline-none'
                 placeholder='Enter the name of the company'
                 name="companyName"
-                onChange={(e)=>setCompanyDetails({...companyDetails,companyName:e.target.name})}
+                onChange={(e)=>setCompanyDetails({...companyDetails,companyName:e.target.value})}
               />
             </div>
               <div className='flex flex-col'>
@@ -254,7 +271,7 @@ function PostJob(props) {
                   className='border border-lgray rounded-md p-2 outline-none'
                   placeholder='https://'
                   name='website'
-                  onChange={(e)=>setCompanyDetails({...companyDetails,companyWebsite:e.target.name})}
+                  onChange={(e)=>setCompanyDetails({...companyDetails,companyWebsite:e.target.value})}
                 />
               </div>
               <div className='flex flex-col'>
@@ -264,7 +281,7 @@ function PostJob(props) {
                   className='border border-lgray rounded-md p-2 outline-none'
                   placeholder='Briefly describe your company'
                   name='tagline'
-                  onChange={(e)=>setCompanyDetails({...companyDetails,companyTagline:e.target.name})}
+                  onChange={(e)=>setCompanyDetails({...companyDetails,companyTagline:e.target.value})}
                 />
               </div>
            
@@ -282,7 +299,7 @@ function PostJob(props) {
                   className='border border-lgray rounded-md p-2 outline-none w-full'
                   placeholder='Phone number'
                   name='phoneNumber'
-                  onChange={(e)=>setCompanyDetails({...companyDetails,companyPhone:e.target.name})}
+                  onChange={(e)=>setCompanyDetails({...companyDetails,companyPhone:e.target.value})}
                 />
               </div>
           
@@ -297,23 +314,7 @@ function PostJob(props) {
         
         
       </div>
-
-      <button 
-            type='submit'
-            className='p-2 border border-dblue text-dblue rounded-md'
-            onClick={(e)=>{e.preventDefault()
-            state.jobPostPreview=snap.jobPostPreview+1
-            
-            }}
-            >Preview</button>
-              <button 
-            type='submit'
-            className='p-2 border border-dblue text-dblue rounded-md'
-            onClick={(e)=>{e.preventDefault()
-            console.log(snap);
-            
-            }}
-            >Preview</button>
+      
     </section>
   );
 }

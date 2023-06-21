@@ -5,14 +5,10 @@ import state from '../store/state'
 
 const JobPostPreview = () => {
   const snap=useSnapshot(state)
- 
+//  console.log(snap.jobPostPreview);
   return (
     <div className='bg-vlblue md:p-10  w-full'>
       <JobDetails jobPreviewDetails={snap.jobPostPreview}/>
-      <button onClick={()=>console.log(snap)}>
-        click
-      </button>
-      
     </div>
   )
 }

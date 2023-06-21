@@ -1,6 +1,11 @@
 import React from 'react'
 import jobDetails from "../../store/jobDetails"
 import { BiCurrentLocation,BiBriefcase,BiMoney } from 'react-icons/bi'
+import ReactQuill from 'react-quill'
+
+// const ReactMarkdown = require("react-markdown/with-html")
+import ReactMarkdown from "react-markdown"
+import rehypeRaw from 'rehype-raw'
 
 const JobDetails = ({jobId,id,jobPreviewDetails}) => {
 
@@ -14,7 +19,7 @@ const JobDetails = ({jobId,id,jobPreviewDetails}) => {
     }
    
     const details=detailsFunction()
-    // console.log(details);
+    // console.log(details.salary);
   return (
     <div 
     className={` h-fit bg-white rounded-md ${(id || jobPreviewDetails) ?"":"hidden"} border-lgray md:block sticky top-24 drop-shadow-lg `}>
@@ -28,7 +33,7 @@ const JobDetails = ({jobId,id,jobPreviewDetails}) => {
                     <div>
                       {details.companyDetails.companyName &&   <p className={`flex items-center gap-2 text-dgray  `}><BiBriefcase/> <span>{details.companyDetails.companyName}</span> </p>}
                         <p className='flex items-center gap-2 text-dgray'> <BiCurrentLocation/> <span>{details.location}</span></p>
-                        <p className='flex items-center gap-2 text-dgray'> <BiMoney/> ${details.salary}</p>
+                        <p className='flex items-center gap-2 text-dgray'> <BiMoney/> ${details.salary.minimumPay}-${details.salary.maximumPay}</p>
                     </div>
                     <button className='text-white bg-dblue h-fit  py-3 px-2 md:px-5 rounded-md text-lg'>Apply Now</button>
                 </div>
@@ -38,10 +43,29 @@ const JobDetails = ({jobId,id,jobPreviewDetails}) => {
             className='md:overflow-y-auto p-5 md:h-[450px]'
             >
                <div>
+                    
                     <h2 className='font-bold text-xl'>Job Description</h2>
-                    <p className='p-3'>
-                        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quas, porro dolorem. Necessitatibus qui saepe eum minima placeat beatae magni quidem ipsa, quibusdam animi ad neque odio quam inventore sunt! Tenetur voluptas maiores praesentium velit molestias corporis, consequuntur voluptatum perspiciatis aspernatur cumque nemo quae, corrupti minima deleniti nostrum? Blanditiis rem alias eius provident sapiente quo ipsum, ex optio aspernatur, dolorem magnam consequatur velit iste iusto dolore, omnis doloribus asperiores sequi amet veniam delectus praesentium! Quasi necessitatibus veritatis officiis repellat eos! Eos ex, eveniet illum corporis nostrum quibusdam voluptate. Aspernatur error, delectus quod atque doloribus sapiente ad enim eum nihil illum id doloremque, quisquam quidem fuga fugit cupiditate. Hic, maxime natus blanditiis perspiciatis distinctio quos consequuntur laboriosam? Ab perspiciatis enim atque ipsum molestias magni saepe dignissimos dolorum voluptates. Animi assumenda, ipsam nam dolorem placeat laborum enim culpa, dolorum eaque facilis ullam rerum veniam nulla sed expedita quod, perspiciatis quibusdam accusamus suscipit quidem porro consequuntur ex. Sed molestias sunt repudiandae, quasi impedit repellendus doloremque libero minima quod tenetur, perspiciatis perferendis debitis suscipit nisi, eaque reiciendis hic ipsam necessitatibus consequatur nobis accusamus. Dicta iure unde ducimus soluta voluptate, vitae qui laudantium! Assumenda, itaque beatae sed dolor quas perspiciatis qui, voluptas dolores consequatur sapiente magnam.
-                    </p>
+                    {/* <p className='p-3'>{details.jobDescription}</p> */}
+                    <div className='p-2'>
+                        <ReactQuill
+                            value={details.jobDescription}
+                            readOnly={true}
+                            theme={"bubble"}
+                            />
+                    </div>
+                    
+               </div>
+               <div>
+                    <h2 className='font-bold'>Job Details</h2>
+                    <div className='p-4'>
+                        
+                        <p> <span className='font-bold text-sm'> Contract type :</span> {details.employmentType}</p>
+                        <p><span className='font-bold text-sm'> Salary range :</span>   ${details.salary.minimumPay}-${details.salary.maximumPay}</p>
+                        {/* this shows up whenever benefits none is set to false(this means that the benefits is not none) */}
+                        {!details.benefits.none && <p>
+                                
+                        </p>}
+                    </div>
                </div>
             </div>
             

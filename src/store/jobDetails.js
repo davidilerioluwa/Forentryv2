@@ -2,41 +2,93 @@ const jobDetails=[
     {
         jobId:"1",
         jobTitle:"UI/UX Designer",
+        employmentType:"FullTime",
+        jobDescription:"Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quas, porro dolorem. Necessitatibus qui saepe eum minima placeat beatae magni quidem ipsa, quibusdam animi ad neque odio quam inventore sunt! Tenetur voluptas maiores praesentium velit molestias corporis, consequuntur voluptatum perspiciatis aspernatur cumque nemo quae, corrupti minima deleniti nostrum? Blanditiis rem alias eius provident sapiente quo ipsum, ex optio aspernatur, dolorem magnam consequatur velit iste iusto dolore, omnis doloribus asperiores sequi amet veniam delectus praesentium! Quasi necessitatibus veritatis officiis repellat eos! Eos ex, eveniet illum corporis nostrum quibusdam voluptate. Aspernatur error, delectus quod atque doloribus sapiente ad enim eum nihil illum id doloremque, quisquam quidem fuga fugit cupiditate. Hic, maxime natus blanditiis perspiciatis distinctio quos consequuntur laboriosam? Ab perspiciatis enim atque ipsum molestias magni saepe dignissimos dolorum voluptates. Animi assumenda, ipsam nam dolorem placeat laborum enim culpa, dolorum eaque facilis ullam rerum veniam nulla sed expedita quod, perspiciatis quibusdam accusamus suscipit quidem porro consequuntur ex. Sed molestias sunt repudiandae, quasi impedit repellendus doloremque libero minima quod tenetur, perspiciatis perferendis debitis suscipit nisi, eaque reiciendis hic ipsam necessitatibus consequatur nobis accusamus. Dicta iure unde ducimus solut",
+        benefits:{
+            medicalInsurance:false,
+            visionInsurance:false,
+            dentalInsurance:true,
+            fourZeroOneK:false,
+            lifeInsurance:false,
+            none:false,
+        },
         companyDetails:{
             companyName:"netflix"
         },
         location:"California,USA",
-        salary:"36k-58k",
+        salary:{
+            minimumPay:"10k",
+            maximumPay:"230k",
+        },
         icon:"/images/netflix.jfif"
     },
     {
         jobId:"2",
         jobTitle:"BlockChain Engineer",
+        employmentType:"FullTime",
+        jobDescription:"Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quas, porro dolorem. Necessitatibus qui saepe eum minima placeat beatae magni quidem ipsa, quibusdam animi ad neque odio quam inventore sunt! Tenetur voluptas maiores praesentium velit molestias corporis, consequuntur voluptatum perspiciatis aspernatur cumque nemo quae, corrupti minima deleniti nostrum? Blanditiis rem alias eius provident sapiente quo ipsum, ex optio aspernatur, dolorem magnam consequatur velit iste iusto dolore, omnis doloribus asperiores sequi amet veniam delectus praesentium! Quasi necessitatibus veritatis officiis repellat eos! Eos ex, eveniet illum corporis nostrum quibusdam voluptate. Aspernatur error, delectus quod atque doloribus sapiente ad enim eum nihil illum id doloremque, quisquam quidem fuga fugit cupiditate. Hic, maxime natus blanditiis perspiciatis distinctio quos consequuntur laboriosam? Ab perspiciatis enim atque ipsum molestias magni saepe dignissimos dolorum voluptates. Animi assumenda, ipsam nam dolorem placeat laborum enim culpa, dolorum eaque facilis ullam rerum veniam nulla sed expedita quod, perspiciatis quibusdam accusamus suscipit quidem porro consequuntur ex. Sed molestias sunt repudiandae, quasi impedit repellendus doloremque libero minima quod tenetur, perspiciatis perferendis debitis suscipit nisi, eaque reiciendis hic ipsam necessitatibus consequatur nobis accusamus. Dicta iure unde ducimus solut",
+        benefits:{
+            medicalInsurance:false,
+            visionInsurance:false,
+            dentalInsurance:true,
+            fourZeroOneK:false,
+            lifeInsurance:false,
+            none:false,
+        },
         companyDetails:{
             companyName:"ethereum"
         },
         location:"Berlin, Germany",
-        salary:"24k-28k",
+        salary:{
+            minimumPay:"10k",
+            maximumPay:"230k",
+        },
         icon:"/images/ethereum.jfif"
     },
     {
         jobId:"3",
         jobTitle:"Backend Web Developer",
+        employmentType:"FullTime",
+        jobDescription:"Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quas, porro dolorem. Necessitatibus qui saepe eum minima placeat beatae magni quidem ipsa, quibusdam animi ad neque odio quam inventore sunt! Tenetur voluptas maiores praesentium velit molestias corporis, consequuntur voluptatum perspiciatis aspernatur cumque nemo quae, corrupti minima deleniti nostrum? Blanditiis rem alias eius provident sapiente quo ipsum, ex optio aspernatur, dolorem magnam consequatur velit iste iusto dolore, omnis doloribus asperiores sequi amet veniam delectus praesentium! Quasi necessitatibus veritatis officiis repellat eos! Eos ex, eveniet illum corporis nostrum quibusdam voluptate. Aspernatur error, delectus quod atque doloribus sapiente ad enim eum nihil illum id doloremque, quisquam quidem fuga fugit cupiditate. Hic, maxime natus blanditiis perspiciatis distinctio quos consequuntur laboriosam? Ab perspiciatis enim atque ipsum molestias magni saepe dignissimos dolorum voluptates. Animi assumenda, ipsam nam dolorem placeat laborum enim culpa, dolorum eaque facilis ullam rerum veniam nulla sed expedita quod, perspiciatis quibusdam accusamus suscipit quidem porro consequuntur ex. Sed molestias sunt repudiandae, quasi impedit repellendus doloremque libero minima quod tenetur, perspiciatis perferendis debitis suscipit nisi, eaque reiciendis hic ipsam necessitatibus consequatur nobis accusamus. Dicta iure unde ducimus solut",
+        benefits:{
+            medicalInsurance:false,
+            visionInsurance:false,
+            dentalInsurance:true,
+            fourZeroOneK:false,
+            lifeInsurance:false,
+            none:false,
+        },
         companyDetails:{
             companyName:"google"
         },
         location:"Texas, USA",
-        salary:"53k-88k",
+        salary:{
+            minimumPay:"10k",
+            maximumPay:"230k",
+        },
         icon:"/images/google.jfif",
     },
     {
         jobId:"4",
         jobTitle:"Cyber security researcher",
+        benefits:{
+            medicalInsurance:false,
+            visionInsurance:false,
+            dentalInsurance:true,
+            fourZeroOneK:false,
+            lifeInsurance:false,
+            none:false,
+        },
+        employmentType:"FullTime",
+        jobDescription:"Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quas, porro dolorem. Necessitatibus qui saepe eum minima placeat beatae magni quidem ipsa, quibusdam animi ad neque odio quam inventore sunt! Tenetur voluptas maiores praesentium velit molestias corporis, consequuntur voluptatum perspiciatis aspernatur cumque nemo quae, corrupti minima deleniti nostrum? Blanditiis rem alias eius provident sapiente quo ipsum, ex optio aspernatur, dolorem magnam consequatur velit iste iusto dolore, omnis doloribus asperiores sequi amet veniam delectus praesentium! Quasi necessitatibus veritatis officiis repellat eos! Eos ex, eveniet illum corporis nostrum quibusdam voluptate. Aspernatur error, delectus quod atque doloribus sapiente ad enim eum nihil illum id doloremque, quisquam quidem fuga fugit cupiditate. Hic, maxime natus blanditiis perspiciatis distinctio quos consequuntur laboriosam? Ab perspiciatis enim atque ipsum molestias magni saepe dignissimos dolorum voluptates. Animi assumenda, ipsam nam dolorem placeat laborum enim culpa, dolorum eaque facilis ullam rerum veniam nulla sed expedita quod, perspiciatis quibusdam accusamus suscipit quidem porro consequuntur ex. Sed molestias sunt repudiandae, quasi impedit repellendus doloremque libero minima quod tenetur, perspiciatis perferendis debitis suscipit nisi, eaque reiciendis hic ipsam necessitatibus consequatur nobis accusamus. Dicta iure unde ducimus solut",
         companyDetails:{
             companyName:"facebook"
         },
         location:"Paris, France",
-        salary:"100k-128k",
+        salary:{
+            minimumPay:"10k",
+            maximumPay:"230k",
+        },
         icon:"/images/facebook.jfif"
     },
 ]

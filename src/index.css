@@ -3,7 +3,11 @@
 @tailwind utilities;
 body {
   box-sizing: border-box;
+
 }
 input > body {
   /* outline: 0; */
+}
+h1{
+  font-size: 30px;
 }
