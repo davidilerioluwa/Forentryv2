@@ -1,16 +1,16 @@
-import React from 'react'
-import JobDetails from './homePageComponents/JobDetails'
-import { useSnapshot } from 'valtio'
-import state from '../store/state'
+// import React from 'react'
+// import JobDetails from './homePageComponents/JobDetails'
+// import { useSnapshot } from 'valtio'
+// import state from '../store/state'
 
-const JobPostPreview = () => {
-  const snap=useSnapshot(state)
-  // Text
-  return (
-    <div className='bg-vlblue md:p-10  w-full'>
-      <JobDetails jobPreviewDetails={snap.jobPostPreview}/>
-    </div>
-  )
-}
+// const JobPostPreview = () => {
+//   const snap=useSnapshot(state)
 
-export default JobPostPreview
+//   return (
+//     <div className='bg-vlblue md:p-10  w-full'>
+//       <JobDetails jobPreviewDetails={snap.jobPostPreview}/>
+//     </div>
+//   )
+// }
+
+// export default JobPostPreview
