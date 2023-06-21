@@ -5,6 +5,7 @@ import state from '../store/state'
 
 const JobPostPreview = () => {
   const snap=useSnapshot(state)
+  // Text
   return (
     <div className='bg-vlblue md:p-10  w-full'>
       <JobDetails jobPreviewDetails={snap.jobPostPreview}/>
