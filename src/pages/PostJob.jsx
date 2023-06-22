@@ -55,7 +55,7 @@ function PostJob(props) {
     salary:salary,
     companyDetails:companyDetails
   }
-  // console.log(jobForm);
+  console.log(jobForm);
 
   const [value, setValue] = useState('');
 
@@ -264,7 +264,7 @@ function PostJob(props) {
                 onChange={(e)=>setCompanyDetails({...companyDetails,companyName:e.target.value})}
               />
             </div>
-              <div className='flex flex-col'>
+              {/* <div className='flex flex-col'>
                 <label htmlFor=''>Website</label>
                 <input
                   type='url'
@@ -273,8 +273,8 @@ function PostJob(props) {
                   name='website'
                   onChange={(e)=>setCompanyDetails({...companyDetails,companyWebsite:e.target.value})}
                 />
-              </div>
-              <div className='flex flex-col'>
+              </div> */}
+              {/* <div className='flex flex-col'>
                 <label htmlFor=''>Tagline</label>
                 <input
                   type='text'
@@ -283,13 +283,13 @@ function PostJob(props) {
                   name='tagline'
                   onChange={(e)=>setCompanyDetails({...companyDetails,companyTagline:e.target.value})}
                 />
-              </div>
+              </div> */}
            
             <div className='flex flex-col'>
               <label htmlFor=''>Logo</label>
               <input type='file'
                className='border   border-lgray rounded-md p-2 outline-none'
-               onChange={(e)=>setCompanyDetails({...companyDetails,companyLogo:e.target.files[0]})}
+               onChange={(e)=>setCompanyDetails({...companyDetails,companyLogo:URL.createObjectURL(e.target.files[0])})}
                />
             </div>
               <div className='flex flex-col gap-2'>
