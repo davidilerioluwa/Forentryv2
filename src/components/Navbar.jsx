@@ -29,15 +29,14 @@ function Navbar() {
           <div className='text-dblue font-bold text-4xl'>
             <Link to='/'>forEntry</Link>
           </div>
-          <div className='hidden md:flex flex-row sm:gap-4 lg:gap-10 text-md lg:text-xl text-black'>
-            <button className='hover:text-dgray'>
-              <Link to='/'>Home</Link>
+          <div className='hidden md:flex flex-row sm:gap-4 lg:gap-10 text-md lg:text-lg text-black'>
+            <button className='hover:text-dgray text-dblue'>
+              <Link to='/post-job'>Post a Job</Link>
             </button>
-            <button className='hover:text-dgray'>About</button>
-            <button className='hover:text-dgray'>
+            <button className='hover:text-dgray text-dblue'>
               <Link to='/jobs'>Jobs</Link>
             </button>
-            <button className='hover:text-dgray'>Companies</button>
+            <button className='hover:text-dgray text-dblue'>Companies</button>
           </div>
           {snap.loggedIn ? (
             <div
@@ -59,9 +58,9 @@ function Navbar() {
               >
                 Register/Login
               </button>
-              <button className='border p-3 text-md lg:text-2xl rounded-md text-dblue hidden md:block hover:bg-lblue hover:text-white'>
+              {/* <button className='border p-3 text-md lg:text-2xl rounded-md text-dblue hidden md:block hover:bg-lblue hover:text-white'>
                 <Link to='/post-job'>Post Job</Link>
-              </button>
+              </button> */}
               <BiLogIn
                 onClick={() => setOpenLogin(true)}
                 className='text-3xl text-dblue md:hidden'

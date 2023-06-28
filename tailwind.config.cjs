@@ -3,6 +3,9 @@ module.exports = {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     screens: {
+      'xs': '400px',
+      // => @media (min-width: 500px) { ... }
+
       'sm': '640px',
       // => @media (min-width: 640px) { ... }
 
@@ -36,7 +39,7 @@ module.exports = {
       lred:"rgba(255, 0, 0, 0.071)",
       dgray: '#808080',
       mgray: '#b2b2b2',
-      lgray: '#e5e5e5',
+      lgray: 'rgb(227, 234, 238)',
       green:"green",
       lgreen:"rgba(0, 128, 0, 0.072)",
     },

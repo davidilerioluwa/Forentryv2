@@ -57,17 +57,8 @@ export default function Hero() {
   // });
   return (
     // <main className="bg-[url('/images/hero.jpg')] bg-cover bg-no-repeat bg h-[500px] p-12 flex w-full">
-    <main className=' flex w-full bg-white drop-shadow-lg border-white border-b'>
-      <div className='flex flex-col w-full text-dblue  opacity-100 z-2 m-auto'>
-        <div className='text-center lg:w-2/3 m-auto'>
-          <h1 className=' text-xl xl:text-3xl font-bold mt-6 mb-0'>
-            Bringing you the platform to search for entry level jobs and
-            Internships
-          </h1>
-        </div>
-        <Search/>
-        <Slider {...settings}>{categories.category}</Slider>
-      </div>
+    <main className=' flex w-full bg-white drop-shadow-lg border-white border-b md:p-6 '>
+      <Search/>
     </main>
   );
 }

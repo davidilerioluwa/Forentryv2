@@ -1,6 +1,64 @@
-import React from 'react';
+import React,{useState} from 'react';
 import Select from 'react-select';
-function PostJob() {
+import ReactQuill from 'react-quill';
+import 'react-quill/dist/quill.snow.css';
+import state from '../store/state';
+import { useSnapshot } from 'valtio';
+import { useNavigate } from 'react-router-dom';
+import JobPostPreview from '../components/JobPostPreview';
+
+
+function PostJob(props) {
+  const snap=useSnapshot(state)
+  const navigate=useNavigate()
+ 
+  const [displayPreview,setDisplayPreview]=useState("hide")
+  const [email,setEmail]=useState("")
+  const [jobTitle,setJobTitle]=useState("")
+  const [location,setLocation]=useState("")
+  const [remotePosition,setRemotePosition]=useState(false)
+  const [employmentType, setEmploymentType]=useState("fullTime")
+  const [jobDescription,setJobDescription]=useState("")
+  const [benefits, setBenefits]=useState({
+    medicalInsurance:false,
+    visionInsurance:false,
+    dentalInsurance:false,
+    fourZeroOneK:false,
+    lifeInsurance:false,
+    none:true,
+  })
+  console.log(jobDescription);
+  const [salary,setSalary]=useState({
+    payType:"",
+    minimumPay:0,
+    maximumpay:0,
+    Currency:"usd",
+    paymentFrequency:"daily"
+  })
+
+  const [companyDetails,setCompanyDetails]=useState({
+    companyName:"",
+    companyWebsite:"",
+    companyTagline:"",
+    companyLogo:"",
+    companyPhone:""
+  })
+
+  const jobForm={
+    email: email,
+    jobTitle: jobTitle,
+    location: location,
+    remotePosition: remotePosition,
+    employmentType: employmentType,
+    jobDescription: jobDescription,
+    benefits: benefits,
+    salary:salary,
+    companyDetails:companyDetails
+  }
+  console.log(jobForm);
+
+  const [value, setValue] = useState('');
+
   const jobType = [
     { value: 'freelance', label: 'Freelance' },
     { value: 'fullTime', label: 'Full Time' },
@@ -8,239 +66,255 @@ function PostJob() {
     { value: 'internship', label: 'Internship' },
     { value: 'contract', label: 'Contract' },
   ];
-  const gender = [
-    { value: '', label: '-' },
-    { value: 'male', label: 'Male' },
-    { value: 'female', label: 'Female' },
-  ];
-  const qualification = [
-    { value: 'associate', label: 'Associate Degree' },
-    { value: 'bachelor', label: 'Bachelor Degree' },
-    { value: 'certificate', label: 'Certificate' },
-    { value: 'diploma', label: 'Diploma' },
-  ];
-  const size = [
-    { value: '-', label: '-' },
-    { value: '1-50', label: '1-50' },
-    { value: '51-100', label: '50-100' },
-    { value: '101-200', label: '101-200' },
-    { value: 'above', label: '>200' },
-  ];
+
+  const Currency=[
+    {value:"USD",label:"USD"},
+    {value:"GBP",label:"GBP"},
+    {value:"AUD",label:"AUD"},
+    {value:"EUR",label:"EUR"},
+    {value:"YEN",label:"YEN"},
+  ]
+
+  const paymentFrequency=[
+    {value:"yearly",label:"Yearly"},
+    {value:"monthly",label:"Monthly"},
+    {value:"weekly",label:"Weekly"},
+    {value:"daily",label:"Daily"},
+    {value:"hourly",label:"Hourly"},
+  ]
+
+  const openPreview=(e)=>{
+      e.preventDefault()
+      state.jobPostPreview=jobForm
+    //  navigate("/post-job/preview")
+    setDisplayPreview("show")
+      console.log(snap.jobPostPreview);
+  
+  }
+
   return (
-    <section className='p-6 bg-lgray text-dgray'>
-      <div className='flex h-48 bg-mgray'>
-        <h1 className='m-auto text-lblue text-2xl font-bold'> Post a job</h1>
+    <section className='bg-vlblue md:p-10  w-full'>
+      <div className={`${displayPreview==="show"?"":"hidden"} `}>
+        <JobPostPreview/>
+        <div className='p-10 md:px-16 flex gap-4 md:py-0 bg-white md:bg-vlblue'>
+          <button
+          className='bg-dblue text-white rounded-md py-5 px-10'
+          onClick={()=>setDisplayPreview("hidden")}
+          >Edit</button>
+          <button
+          className='text-dblue border-2 border-dblue rounded-md py-5 px-10'
+          // onClick={()=>setDisplayPreview("hidden")}
+          >Save</button>
+        </div>
       </div>
-      <form action='' className='flex flex-col gap-3'>
-        <div className='flex flex-col'>
-          <label htmlFor=''>Email</label>
-          <input
-            type='email'
-            className='border-2 rounded-sm p-1 outline-none'
-            placeholder='you@yourdomain.com'
-          />
-        </div>
-        <div className='flex flex-col'>
-          <label htmlFor=''>Job title</label>
-          <input type='text' className='border-2 rounded-sm p-1 outline-none' />
-        </div>
-        <div className='flex flex-col'>
-          <label htmlFor=''>Location</label>
-          <input
-            type='text'
-            className='border-2 rounded-sm p-1 outline-none'
-            placeholder='e.g. "Lon Angeles" '
-          />
-        </div>
-        <div className='flex flex-row gap-2 items-center'>
-          <label htmlFor=''>Remote Position</label>
-          <input type='checkbox' />
-        </div>
-        <div className='flex flex-col sm:flex-row gap-2 flex-wrap sm:justify-between'>
+      
+      <div className={`p-6 max-w-4xl m-auto bg-white rounded-md shadow-2xl ${displayPreview==="show"?"hidden":"block"}` }>
+        <h1 className='text-2xl w-full text-cente font-bold '>Job Details</h1>
+        
+        <form action='' className='flex flex-col gap-3 p-4' onSubmit={(e)=>openPreview(e)}>
+          
           <div className='flex flex-col'>
-            <label htmlFor=''>Job type</label>
+            <label htmlFor=''>Email</label>
+            <input
+              type='email'
+              className='border border-lgray rounded-md p-2 outline-none'
+              placeholder='you@yourdomain.com'
+              name="email"
+              onChange={(e)=>setEmail(e.target.value)}
+            />
+          </div>
+          <div className='flex flex-col'>
+            <label htmlFor=''>*Job title</label>
+            <input 
+              type='text' 
+              placeholder='job title'
+              className='border border-lgray rounded-md p-2 outline-none'
+              onChange={(e)=>setJobTitle(e.target.value)}
+              name="jobTitle"
+              required
+             />
+          </div>
+          <div className='flex flex-col'>
+            <label htmlFor=''>*Location</label>
+            <input
+              type='text'
+              className='border border-lgray rounded-md p-2 outline-none'
+              placeholder='e.g. "Los Angeles" '
+              name='location'
+              onChange={(e)=>setLocation(e.target.value)}
+              required
+            />
+          </div>
+          <div className='flex flex-row gap-2 items-center'>
+            <label htmlFor=''>Remote Position</label>
+            <input type='checkbox' />
+          </div>
+            <div className='flex flex-col w-full'>
+              <label htmlFor=''>*Employment type</label>
 
-            <Select
-              defaultValue={''}
-              onChange={''}
-              options={jobType}
-              className='border-2 rounded-sm p-1 outline-none'
-            />
+              <Select
+                defaultValue={'fullTime'}
+                name='employmentType'
+                onChange={(e)=>{setEmploymentType(e.value)}}
+                options={jobType}
+                className=' rounded-md p-2 outline-none'
+                required
+              />
+            </div>
+           
+
+          <div className='mb-16 h-fit'>
+            <label htmlFor=''>*Job Description</label>
+            <ReactQuill theme="snow" name="jobDescription" value={jobDescription} onChange={setJobDescription} style={{height:"300px"}} />
           </div>
           <div className='flex flex-col'>
-            <label htmlFor=''>Job salary</label>
-            <input
-              type='text'
-              className='border-2 rounded-sm p-1 outline-none'
-              placeholder='input salary'
-            />
+            <p>*Benefits</p>
+            <div className='text-xs md:text-md grid grid-cols-1 xs:grid-cols-2   md:flex justify-start bg-vvlblue p-2 rounded-md gap-4  truncate '>
+                <div className='flex gap-2 items-center justify-start'>
+                  <label>Medical Insurance</label>
+                  <input type='checkbox' name='medicalInsurance' checked={benefits.medicalInsurance} onChange={(e)=>{setBenefits({...benefits,medicalInsurance:e.target.checked, none:false})}}/>
+                </div>
+                <div className='flex gap-2 items-center justify-start'>
+                  <label>Dental Insurance</label>
+                  <input type='checkbox' name='DentalInsurance' checked={benefits.dentalInsurance}  onChange={(e)=>{setBenefits({...benefits,dentalInsurance:e.target.checked, none:false})}}/>
+                </div>
+                <div className='flex gap-2 items-center justify-start'>
+                  <label>Vision Insurance</label>
+                  <input type='checkbox' name='visionInsurance' checked={benefits.visionInsurance}  onChange={(e)=>{setBenefits({...benefits,visionInsurance:e.target.checked, none:false})}}/>
+                </div>
+                <div className='flex gap-2 items-center justify-start'>
+                  <label>401K</label>
+                  <input type='checkbox' name='401k' checked={benefits.fourZeroOneK}  onChange={(e)=>{setBenefits({...benefits,fourZeroOneK:e.target.checked, none:false})}}/>
+                </div>
+                <div className='flex gap-2 items-center justify-start'>
+                  <label>Life Insurance</label>
+                  <input type='checkbox' name='lifeInsurance' checked={benefits.lifeInsurance}  onChange={(e)=>{setBenefits({...benefits,lifeInsurance:e.target.checked, none:false})}}/>
+                </div>
+                <div className='flex gap-2 items-center justify-start'>
+                  <label>None</label>
+                  <input type='checkbox' name=' none' checked={benefits.none}  onChange={(e)=>{setBenefits({  
+                                          medicalInsurance:false,
+                                          visionInsurance:false,
+                                          dentalInsurance:false,
+                                          fourZeroOneK:false,
+                                          lifeInsurance:false,
+                                          none:e.target.checked})}}/>
+                </div>
+            </div>
           </div>
 
-          <div className='flex flex-col'>
-            <label htmlFor=''>Expericence</label>
-            <input
-              type='text'
-              className='border-2 rounded-sm p-1 outline-none'
-              placeholder='Choose experience year'
-            />
+          <div>
+            <p className='font-bold'>Salary</p>
+            <div className='text-xs md:text-md grid grid-cols-1 xs:grid-cols-2   md:flex justify-start bg-vvlblue p-2 rounded-md gap-4  '>
+              <div className='flex flex-col gap-2'>
+                <label>Pay Type</label>
+                <Select
+                  options={jobType} 
+                  onChange={(e)=>{setSalary({...salary,payType:e.value})}}
+                  required
+                />
+              </div>
+              <div className='flex flex-col gap-2'>
+                <label>Minimum Pay</label>
+                <input
+                  type='number'
+                  placeholder='minimum pay'
+                  className='border border-lgray p-2 rounded-md'
+                  onChange={(e)=>{setSalary({...salary,minimumPay:e.target.value})}}
+                  required
+                />
+              </div>
+              <div className='flex flex-col gap-2'>
+                <label>Maximum Pay</label>
+                <input
+                  type='number'
+                  placeholder='maximum pay'
+                  className='border border-lgray p-2 rounded-md'
+                  onChange={(e)=>{setSalary({...salary,maximumPay:e.target.value})}}
+                />
+              </div>
+              <div className='flex flex-col gap-2'>
+                <label>Currency</label>
+                <Select
+                  options={Currency} 
+                  onChange={(e)=>{setSalary({...salary,currency:e.value})}}
+                  required
+                />
+              </div>
+              <div className='flex flex-col gap-2'>
+                <label>Payment Frequency</label>
+                <Select
+                  onChange={(e)=>{setSalary({...salary,paymentFrequency:e.value})}}
+                  options={paymentFrequency} 
+                  required
+                />
+              </div>
+            </div>
           </div>
-          <div className='flex flex-col'>
-            <label htmlFor=''>Gender</label>
-            <Select
-              options={gender}
-              className='border-2 rounded-sm p-1 outline-none'
-              placeholder='Choose a gender'
-            />
-          </div>
-          <div className='flex flex-col'>
-            <label htmlFor=''>Job Industry</label>
-            <input
-              type='text'
-              className='border-2 rounded-sm p-1 outline-none'
-              placeholder='Choose industry'
-            />
-          </div>
-          <div className='flex flex-col'>
-            <label htmlFor=''>Job qualification</label>
-            <Select
-              options={qualification}
-              className='border-2 rounded-sm p-1 outline-none'
-              placeholder='Choose a job qualification'
-            />
-          </div>
-        </div>
+ 
+          <div className='flex flex-col gap-4 mt-4'>
+            <h1 className='text-xl font-bold'>Company Details</h1>
+            <div className='flex flex-col'>
+              <label htmlFor=''>*Company name</label>
+              <input
+                type='text'
+                className='border border-lgray rounded-md p-2 outline-none'
+                placeholder='Enter the name of the company'
+                name="companyName"
+                onChange={(e)=>setCompanyDetails({...companyDetails,companyName:e.target.value})}
+              />
+            </div>
+              {/* <div className='flex flex-col'>
+                <label htmlFor=''>Website</label>
+                <input
+                  type='url'
+                  className='border border-lgray rounded-md p-2 outline-none'
+                  placeholder='https://'
+                  name='website'
+                  onChange={(e)=>setCompanyDetails({...companyDetails,companyWebsite:e.target.value})}
+                />
+              </div> */}
+              {/* <div className='flex flex-col'>
+                <label htmlFor=''>Tagline</label>
+                <input
+                  type='text'
+                  className='border border-lgray rounded-md p-2 outline-none'
+                  placeholder='Briefly describe your company'
+                  name='tagline'
+                  onChange={(e)=>setCompanyDetails({...companyDetails,companyTagline:e.target.value})}
+                />
+              </div> */}
+           
+            <div className='flex flex-col'>
+              <label htmlFor=''>Logo</label>
+              <input type='file'
+               className='border   border-lgray rounded-md p-2 outline-none'
+               onChange={(e)=>setCompanyDetails({...companyDetails,companyLogo:URL.createObjectURL(e.target.files[0])})}
+               />
+            </div>
+              <div className='flex flex-col gap-2'>
+                <label htmlFor=''>Phone </label>
+                <input
+                  type='number'
+                  className='border border-lgray rounded-md p-2 outline-none w-full'
+                  placeholder='Phone number'
+                  name='phoneNumber'
+                  onChange={(e)=>setCompanyDetails({...companyDetails,companyPhone:e.target.value})}
+                />
+              </div>
+          
 
-        <div className='flex flex-col'>
-          <label htmlFor=''>Description</label>
-          <textarea
-            name=''
-            id=''
-            cols='30'
-            rows='10'
-            className='border-2 rounded-sm p-1 outline-none'
-          ></textarea>
-        </div>
-        <div className='flex flex-col'>
-          <label htmlFor=''>Application email/URL</label>
-          <input type='text' className='border-2 rounded-sm p-1 outline-none' />
-        </div>
-
-        <h1 className='text-xl'>Company Details</h1>
-        <div className='flex flex-col'>
-          <label htmlFor=''>Company name</label>
-          <input
-            type='text'
-            className='border-2 rounded-sm p-1 outline-none'
-            placeholder='Enter the name of the company'
-          />
-        </div>
-        <div className='flex flex-col sm:flex-row gap-2 flex-wrap sm:justify-between'>
-          <div className='flex flex-col'>
-            <label htmlFor=''>Website</label>
-            <input
-              type='url'
-              className='border-2 rounded-sm p-1 outline-none'
-              placeholder='https://'
-            />
-          </div>
-          <div className='flex flex-col'>
-            <label htmlFor=''>Tagline</label>
-            <input
-              type='text'
-              className='border-2 rounded-sm p-1 outline-none'
-              placeholder='Briefly describe your company'
-            />
-          </div>
-          <div className='flex flex-col'>
-            <label htmlFor=''>Twitter link</label>
-            <input
-              type='url'
-              className='border-2 rounded-sm p-1 outline-none'
-              placeholder='Twitter url'
-            />
+          <div className='flex flex-row gap-6'>
+           
+            <button className='py-2 px-6 bg-dblue text-white rounded-md'>Save</button>
           </div>
         </div>
-        <div className='flex flex-col'>
-          <label htmlFor=''>Logo</label>
-          <input type='file' className='border-2 rounded-sm p-1 outline-none' />
-        </div>
-        <div className='flex flex-col'>
-          <label htmlFor=''>Description</label>
-          <textarea
-            name=''
-            id=''
-            cols='30'
-            rows='10'
-            className='border-2 rounded-sm p-1 outline-none'
-          ></textarea>
-        </div>
-        <div className='flex flex-col sm:flex-row gap-2 flex-wrap sm:justify-between'>
-          <div className='flex flex-col'>
-            <label htmlFor=''>Team size</label>
-            <Select
-              options={size}
-              className='border-2 rounded-sm p-1 outline-none w-full'
-            />
-          </div>
-          <div className='flex flex-col'>
-            <label htmlFor=''>Category</label>
-            <input
-              type='text'
-              className='border-2 rounded-sm p-1 outline-none w-full'
-              placeholder='Choose a category'
-            />
-          </div>
-          <div className='flex flex-col'>
-            <label htmlFor=''>Location</label>
-            <input
-              type='text'
-              className='border-2 rounded-sm p-1 outline-none w-full'
-              placeholder='e.g "Nigeria"'
-            />
-          </div>
-          <div className='flex flex-col'>
-            <label htmlFor=''>Phone </label>
-            <input
-              type='text'
-              className='border-2 rounded-sm p-1 outline-none w-full'
-              placeholder='Phone number'
-            />
-          </div>
-          <div className='flex flex-col'>
-            <label htmlFor=''>Facebook</label>
-            <input
-              type='url'
-              className='border-2 rounded-sm p-1 outline-none w-full'
-              placeholder='Facebook url'
-            />
-          </div>
-          <div className='flex flex-col'>
-            <label htmlFor=''>Google</label>
-            <input
-              type='url'
-              className='border-2 rounded-sm p-1 outline-none w-full'
-              placeholder='Goodle url'
-            />
-          </div>
-          <div className='flex flex-col'>
-            <label htmlFor=''>LinkedIn</label>
-            <input
-              type='url'
-              className='border-2 rounded-sm p-1 outline-none w-full'
-              placeholder='LinkedIn url'
-            />
-          </div>
-        </div>
-
-        <div className='flex flex-col'>
-          <label htmlFor=''>Since</label>
-          <input type='text' className='border-2 rounded-sm p-1 outline-none' />
-        </div>
-        <div className='flex flex-row gap-3'>
-          <button className='p-2 bg-mgray rounded-md'>Preview</button>
-          <button className='p-2 bg-mgray rounded-md'>Save</button>
-        </div>
-      </form>
+         
+        </form>
+        
+        
+      </div>
+      
     </section>
   );
 }
