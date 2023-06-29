@@ -10,6 +10,7 @@ import Tabs from './pages/Tabs';
 import Dashboard from './pages/Tabs/Dashboard';
 import React from 'react';
 import JobsSection from './components/JobsSection';
+import CompanyProfile from './pages/Tabs/CompanyProfile';
 // import JobPostPreview from './components/JobPostPreview';
 
 function App() {
@@ -25,6 +26,7 @@ function App() {
         <Route path='jobs/single-job' element={<SingleJob />} />
         <Route path='tabs' element={<Tabs/>}>       
           <Route path="dashboard" element={<Dashboard/>}/>
+          <Route path="companyProfile" element={<CompanyProfile/>}/>
         </Route>      
       </Routes>
       <Footer />
