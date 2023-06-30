@@ -31,7 +31,7 @@ function DropDown({position,setOpenDropdown}) {
           <span onClick={()=>setOpenDropdown(false)}><Link to="/tabs/dashboard">My Dashboard</Link></span> <AiOutlineHome />
         </li>
         <li className={`flex items-center justify-start gap-3   text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer ${tab==="companyProfile"?"bg-dblue text-white":""}`}>
-          <span><Link to="/tabs/companyProfile">Company Profile</Link></span> <AiOutlineProfile />
+          <span onClick={()=>setOpenDropdown(false)}><Link to="/tabs/companyProfile">Company Profile</Link></span> <AiOutlineProfile />
         </li>
         <li className={`flex items-center justify-start gap-3 my-1 md:my-3  text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer ${activeResumeStyle}`}>
           <span>Saved Resume</span> <AiOutlineFileAdd />
