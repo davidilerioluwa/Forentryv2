@@ -1,4 +1,5 @@
 import React from 'react'
+import {AiOutlineUser} from "react-icons/ai"
 
 const LastApplied = () => {
   return (
@@ -6,7 +7,7 @@ const LastApplied = () => {
         <h3 className='font-bold mb-3 '>Last Applied</h3>
         <div>
             <div className='flex gap-3'>
-                <div className='w-20 h-20 bg-vlblue rounded-md'></div>
+                <div className='w-20 h-20 bg-vlblue rounded-md flex items-center justify-center text-4xl text-dblue'><AiOutlineUser/></div>
                 <div>
                     <h3 className='font-bold'>John Doe</h3>
                     <p>24 years old</p>

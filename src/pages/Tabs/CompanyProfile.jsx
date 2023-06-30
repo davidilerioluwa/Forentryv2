@@ -11,7 +11,7 @@ const CompanyProfile = () => {
   return (
     <div className='p-3 xs:p-4 '>
         <div className='w-full flex gap-2 sm:gap-4 bg-white border-b-4 border-dblue rounded-md p-2 md:p-8 text-sm sm:text-md'>
-            <div className='w-20 h-20 bg-vlblue text-center rounded-md'>Company Logo</div>
+            <div className='w-20 h-20 bg-vlblue text-center rounded-md flex justify-center items-center text-dblue'><span>Logo</span></div>
             <div>
                 <h2 className='font-bold text-lg md:text-2xl'>CasaSur (Palermo)</h2>
                 <p className='flex flex-col md:flex-row md:gap-2'>
