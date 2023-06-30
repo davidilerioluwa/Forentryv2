@@ -34,19 +34,19 @@ function DropDown({position,setOpenDropdown}) {
           <span><Link to="/tabs/companyProfile">Company Profile</Link></span> <AiOutlineProfile />
         </li>
         <li className={`flex items-center justify-start gap-3 my-1 md:my-3  text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer ${activeResumeStyle}`}>
-          <span>My Resume</span> <AiOutlineFileAdd />
+          <span>Saved Resume</span> <AiOutlineFileAdd />
         </li>
         <li className={`flex items-center justify-start gap-3 my-1 md:my-3  text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer ${activeAppliedJobsStyle}`}>
-          <span>Applied jobs</span> <MdOutlineAssuredWorkload />
+          <span>Company jobs</span> <MdOutlineAssuredWorkload />
         </li>
         <li className='flex items-center justify-start gap-3 my-1 md:my-3  text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer'>
-          <span>Shortlisted jobs</span> <MdOutlineWorkspacePremium />
+          <span>Applications</span> <MdOutlineWorkspacePremium />
         </li>
         <li className='flex items-center justify-start gap-3 my-1 md:my-3 text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer'>
           <span>Messages</span> <MdOutlineMessage />
         </li>
         <li className='flex items-center justify-start  my-1 md:my-3  text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer'>
-          <span>Change password</span> <RiLockPasswordLine />
+          <span>Settings</span> <RiLockPasswordLine />
         </li>
         <li className='flex items-center justify-start gap-3 my-1 md:my-3  text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer'
           onClick={()=>{
@@ -57,9 +57,9 @@ function DropDown({position,setOpenDropdown}) {
         >
           <span>Logout</span> <BiLogOut />
         </li>
-        <li className='flex items-center justify-start gap-3 my-3 text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer'>
+        {/* <li className='flex items-center justify-start gap-3 my-3 text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer'>
           <span>Delete Account</span> <AiOutlineDelete />
-        </li>
+        </li> */}
       </ul>
     </div>
   );

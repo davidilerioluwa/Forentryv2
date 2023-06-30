@@ -21,6 +21,44 @@ const CompanyProfile = () => {
                 </p>
             </div>
         </div>
+        <div className=' lg:grid grid-cols-3 gap-3 mt-3'>
+            <div className=' col-span-2 flex gap-2 flex-col'>
+                <div className='bg-white p-4 rounded-md  border-4 border-dblue'> 
+                    <h2 className='font-bold text-lg'>Company description</h2>
+                    <p className='p-4'>
+                        We are a 21st century industry leading company with the aim of bringing cutting edge technology to the world, giving you a peek in to the future.
+                    </p>
+                </div>
+                <div className='bg-white p-4 rounded-md  border-4 border-dblue'>
+                    <h2 className='font-bold text-lg'>Contact Details</h2>
+                    <div className='p-4'>
+                        <div>
+                            <strong className='mr-2'>Email: </strong>
+                            <span>company@companydomain.com</span>
+                        </div>
+                        <div>
+                            <strong>Phone: </strong>
+                            <span>+156365366</span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div className='bg-white mt-2 lg:m-0 p-4 rounded-md  border-4 border-dblue' >
+                <h2 className='font-bold text-lg'>Company Details</h2>
+                <div className='p-4 flex flex-col gap-2'>
+                            <div>
+                            <strong className=''>Team Size </strong>
+                            <p className=''>20</p>
+                            </div>
+                            <div>
+                            <strong className=''>Location </strong>
+                            <p className='m-0'>New Zealand</p>
+                            </div>
+                </div>
+            </div>
+
+        </div>
 
     </div>
   )
