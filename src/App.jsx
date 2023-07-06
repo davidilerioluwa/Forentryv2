@@ -11,7 +11,8 @@ import Dashboard from './pages/Tabs/Dashboard';
 import React from 'react';
 import JobsSection from './components/JobsSection';
 import CompanyProfile from './pages/Tabs/CompanyProfile';
-// import JobPostPreview from './components/JobPostPreview';
+import SavedResume from './pages/Tabs/SavedResume';
+import CompanyJobs from './pages/Tabs/CompanyJobs';
 
 function App() {
   return (
@@ -27,6 +28,8 @@ function App() {
         <Route path='tabs' element={<Tabs/>}>       
           <Route path="dashboard" element={<Dashboard/>}/>
           <Route path="companyProfile" element={<CompanyProfile/>}/>
+          <Route path="saved-resume" element={<SavedResume/>}/>
+          <Route path='company-jobs' element={<CompanyJobs/>}/>
         </Route>      
       </Routes>
       <Footer />
