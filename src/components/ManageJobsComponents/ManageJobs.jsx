@@ -11,7 +11,7 @@ const ManageJobs = () => {
             <span className=''>California, USA</span>
         </div>
     </div>
-    <span className='w-2/12 xs:w-3/12 sm:2/12  text-center'>25 <span className='hidden xs:inline'>applicants</span></span>
+    <span className='w-2/12 xs:w-3/12 sm:2/12  text-center'>25 <span className='hidden sm:inline'>applicants</span></span>
     <span className=' w-3/12 sm:w-2/12 text-center'> <span className='bg-lgreen p-2 text-green rounded-md'>active</span></span>
     <span className='w-4/12 sm:3/12  text-center flex justify-center gap-2'>
        
