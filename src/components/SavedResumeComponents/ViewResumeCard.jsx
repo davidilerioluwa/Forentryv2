@@ -4,12 +4,10 @@ import {BsTrash3,BsEye} from "react-icons/bs"
 
 const ViewResumeCard = () => {
   return (
-<div className='flex items-center border border-vlblue p-3 w-full  gap-4 rounded-md'>
-    <div className='w-20 h-20 rounded-md bg-vlblue'>
-
-    </div>
+<div className='flex items-center border-2 border-dblue p-3 w-full  gap-4 rounded-md'>
+    <img className='w-20 h-20 rounded-md' src='/images/john-doe.jpg'/>
     <div className='flex flex-col'>
-        <h2 className='font-bold'>David Godswill</h2>
+        <h2 className='font-bold'>David Promise</h2>
         <span className='flex gap-2 items-center text-sm'><BiBriefcase/> <span>Full-Stack Developer</span></span>
         <span className='flex gap-2 items-center text-sm'><BiCurrentLocation/><span>Lagos, Nigeria</span></span>
         <span className='flex gap-4  my-1 w-fit '>
