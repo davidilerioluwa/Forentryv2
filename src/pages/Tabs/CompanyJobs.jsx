@@ -12,9 +12,9 @@ const CompanyJobs = () => {
   return (
     <div className='md:p-4 drop-shadow-2xl'>
         <div className='bg-white p-4 rounded-md'>
-            <div className='p-10 py-4 flex justify-between text-vdblue'>
-              <h2 className='text-2xl font-bold '>Job Listings</h2>
-              <span className='text-lg'>5 Job Listings</span>
+            <div className='p-4 gap-4 md:p-10 py-4 flex justify-between text-vdblue'>
+              <h2 className='md:text-2xl font-bold '>Job Listings</h2>
+              <span className='md:text-lg'>6 Job Listings</span>
             </div>
             <div className='bg-vdblue flex py-4 md:p-4 rounded-md text-center text-white text-xs sm:text-lg'>
                 <span className='w-3/12 sm:w-5/12 font-bold'> Title</span>
