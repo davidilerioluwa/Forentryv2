@@ -13,6 +13,7 @@ import JobsSection from './components/JobsSection';
 import CompanyProfile from './pages/Tabs/CompanyProfile';
 import SavedResume from './pages/Tabs/SavedResume';
 import CompanyJobs from './pages/Tabs/CompanyJobs';
+import Messages from './pages/Tabs/Messages';
 
 function App() {
   return (
@@ -30,6 +31,7 @@ function App() {
           <Route path="companyProfile" element={<CompanyProfile/>}/>
           <Route path="saved-resume" element={<SavedResume/>}/>
           <Route path='company-jobs' element={<CompanyJobs/>}/>
+          <Route path='messages' element={<Messages/>}/>
         </Route>      
       </Routes>
       <Footer />

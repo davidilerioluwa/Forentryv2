@@ -3,6 +3,7 @@ module.exports = {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     screens: {
+      'xxs': '300px',
       'xs': '400px',
       // => @media (min-width: 500px) { ... }
 

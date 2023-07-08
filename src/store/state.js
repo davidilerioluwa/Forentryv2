@@ -1,4 +1,5 @@
 import { proxy } from "valtio";
+import chats from "./chats";
 
 const state=proxy({
   tab:"",
@@ -8,5 +9,63 @@ const state=proxy({
     salary:{},
     benefits:{}
   },
+  activeChat:1,
+  chats:[
+    {
+        name:"John Doe",
+        id:1,
+        messages:[
+            {sender:"me", message:"hello",time:"2 mins"},
+            {sender:"me", message:"We would like to offer you the CTO position"},
+            {sender:"them", message:"wow... I'll love to work with your company in making the future right here in the present"},
+            {sender:"me", message:"Cool"},
+        ],
+        image:"/images/person1.jpg"
+    },
+    {
+        name:"James Bond",
+        id:2,
+        messages:[
+            {sender:"me", message:"hello",time:"20 mins"},
+            {sender:"them", message:"How are you"},
+            {sender:"me", message:"I'm doing good"},
+            {sender:"me", message:"How many years of experience do you have using react?"},
+        ],
+        image:"/images/person2.jpg"
+    },
+    {
+        name:"Elliot Anderson",
+        id:3,
+        messages:[
+            {sender:"me", message:"hello",time:"22 mins"},
+            {sender:"them", message:"How are you"},
+            {sender:"me", message:"I'm doing good"},
+            {sender:"me", message:"How many years of experience do you have using react?"},
+        ],
+        image:"/images/person3.jpg"
+    },
+    {
+        name:"Will Smith",
+        id:4,
+        messages:[
+            {sender:"me", message:"hello",time:"2 hours"},
+            {sender:"them", message:"How are you"},
+            {sender:"me", message:"I'm doing good"},
+            {sender:"me", message:"How many years of experience do you have using react?"},
+        ],
+        image:"/images/person4.jpg"
+    },
+    {
+        name:"Jessica Jones",
+        id:5,
+        messages:[
+            {sender:"me", message:"hello",time:"3 days"},
+            {sender:"them", message:"How are you"},
+            {sender:"me", message:"I'm doing good"},
+            {sender:"me", message:"How many years of experience do you have using react?"},
+        ],
+        image:"/images/person5.jpg"
+    },
+]
 })
 export default state

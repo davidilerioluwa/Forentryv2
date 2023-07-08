@@ -7,7 +7,7 @@ const Tabs = () => {
       <div className='hidden lg:block px-4 '>
         <DropDown position={"fixed mt-[16px] "}/>
       </div>
-      <div style={{minHeight:"80vh"}} className='lg:ml-64 lg:pl-5'>
+      <div style={{minHeight:"60vh"}} className='lg:ml-64 lg:pl-5'>
         <Outlet/>
       </div>
     </div>
