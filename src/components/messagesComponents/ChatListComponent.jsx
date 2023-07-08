@@ -20,7 +20,7 @@ const ChatListComponent = ({border,setDisplay,chatDetails}) => {
                         <p className='text-sm inline xxs:hidden'>{border==="border"?lastMessage.message.slice(0,15)+"...":""}</p>
                     </div>
                     </div>
-                <span className='text-dgray w-12 text-xs'>{border==="border"?{chatDetails.time}:""}</span>
+                <span className='text-dgray w-12 text-xs'>{border==="border"?chatDetails.time:""}</span>
             </div>
   )
 }
