@@ -6,6 +6,7 @@ const ChatListComponent = ({border,setDisplay,chatDetails}) => {
     const snap=useSnapshot(state)
     const chatLength=chatDetails.messages.length
     const lastMessage =chatDetails.messages[chatLength-1]
+    console.log(lastMessage.time);
   return (
             <div onClick={()=>{
                 setDisplay?setDisplay("chat"):"";
@@ -20,7 +21,7 @@ const ChatListComponent = ({border,setDisplay,chatDetails}) => {
                         <p className='text-sm inline xxs:hidden'>{border==="border"?lastMessage.message.slice(0,15)+"...":""}</p>
                     </div>
                     </div>
-                <span className='text-dgray w-12 text-xs'>{border==="border"?{chatDetails.time}:""}</span>
+                <span className='text-dgray w-12 text-xs'>{border==="border"?lastMessage.time:""}</span>
             </div>
   )
 }
