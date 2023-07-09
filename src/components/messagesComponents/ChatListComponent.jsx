@@ -12,7 +12,7 @@ const ChatListComponent = ({border,setDisplay,chatDetails}) => {
                 setDisplay?setDisplay("chat"):"";
                 state.activeChat=chatDetails.id
             
-            }} className={`flex justify-between ${border==="border"?"border":""} border-vlblue p-3 rounded-md items-center relative cursor-pointer`}>
+            }} className={`flex justify-between ${border==="border"?" bg-white drop-shadow-lg":""} border-vlblue p-3 rounded-md items-center relative cursor-pointer drop-shadow-2xl`}>
                 <div className='flex gap-2 xs:gap-4  '>
                     <span><img className='h-12 w-12 xs:w-16 xs:h-16 bg-vlblue rounded-full object-cover' src={chatDetails.image}/></span>
                     <div className='flex flex-col justify-center'>
