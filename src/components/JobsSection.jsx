@@ -7,21 +7,26 @@ import jobsArr from '../store/jobsArr'
 
 const JobsSection = () => {
     const [jobId,setJobId]=useState("")
+
+    // the id is gotten from the params
     const {id}=useParams()
-    const viewportWidth=window.innerWidth
 
     useEffect(()=>{
+      // when no id is provided from the params then the first entry from the jobsArray is set 
         setJobId(jobsArr[0].jobId)
+        
+        // but if there is an id from the params that id is set as the curren id and is passed down
         {id && setJobId(id)}
       
     },[id])
    
   return (
     <div className=' bg-vvlblue'>
-        {/* this displays the search only if there is an id in the jobs url */}
-        {/* {id&& <div className='hidden md:block'><Search/></div>} */}
-        <div  
-        // this page become a grid with two columns on a job details page 
+      <section className=' flex w-full bg-white drop-shadow-lg border-white border-b md:p-6 '>
+        <Search/>
+      </section>
+      <div  
+        // this page become a grid with two columns on a job details page since only job details page contains an id
         className={`grid ${id?"":"md:grid-cols-2"} gap-5 lg:gap-10 p-2  lg:px-10 lg:py-5 m-auto`}
         >
         <JobsList setJobId={setJobId} id={id}/>

@@ -33,6 +33,9 @@ function LoginDetails({ setOpenSignUp,setOpenLogin,setOpen}) {
         Login to <span className='text-dblue text-2xl'>forEntry</span>
       </h1>
       <form action='' className='flex flex-col gap-6'>
+        <div>
+          choose btw candaidate
+        </div>
         <div className='flex flex-col gap-2'>
           <label htmlFor='' className=' font-bold'>
             Email

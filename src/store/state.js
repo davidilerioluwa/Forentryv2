@@ -4,6 +4,7 @@ import chats from "./chats";
 const state=proxy({
   tab:"",
   loggedIn:false,
+  accountType:"none",
   jobPostPreview:{
     companyDetails:{},
     salary:{},

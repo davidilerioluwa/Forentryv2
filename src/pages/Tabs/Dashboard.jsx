@@ -28,9 +28,9 @@ const Dashboard = () => {
       </div>
        <div className=' flex flex-col xl:grid  xl:grid-cols-3 gap-2  p-4'>
           <Linechart/>
-          <LastApplied/>
+          {/* <LastApplied/> */}
           {/* <Notifications/> */}
-          {/* <JobsApplied/> */}
+          <JobsApplied/>
        </div>
        
     </div>
