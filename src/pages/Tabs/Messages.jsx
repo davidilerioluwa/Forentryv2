@@ -1,8 +1,16 @@
-import React, { useState } from 'react'
+import React, { useState,useEffect } from 'react'
 import Chat from '../../components/messagesComponents/Chat'
 import ChatList from '../../components/messagesComponents/ChatList'
 
+import { useSnapshot } from 'valtio'
+import state from '../../store/state'
+
 const Messages = () => {
+  const snap=useSnapshot(state)
+  useEffect(()=>{
+    state.tab="messages"
+    return(()=>{state.tab=""})
+  },[])
   const [display,setDisplay]=useState("chatList")
   return (
     <div >

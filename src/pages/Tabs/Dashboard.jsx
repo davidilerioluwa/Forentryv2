@@ -28,9 +28,9 @@ const Dashboard = () => {
       </div>
        <div className=' flex flex-col xl:grid  xl:grid-cols-3 gap-2  p-4'>
           <Linechart/>
-          {/* <LastApplied/> */}
+          {snap.accountType==="employer" && <LastApplied/>}
           {/* <Notifications/> */}
-          <JobsApplied/>
+          {snap.accountType==="candidate" && <JobsApplied/>}
        </div>
        
     </div>
