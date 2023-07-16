@@ -1,6 +1,8 @@
 import React from 'react';
 
 function SignUp() {
+  const [accountType, setAccountType] = useState('employer');
+
   return (
     <section
       className='fixed flex top-0 bottom-0 left-0 right-0  p-12 w-full h-full '
@@ -31,6 +33,19 @@ function SignUp() {
               type='password'
               className='bg-lgray h-12 rounded-md outline-none p-2'
             />
+          </div>
+          <div className='flex flex-col gap-2 mt-4'>
+            <label htmlFor='' className='font-bold'>
+              Account Type
+            </label>
+            <select
+              value={accountType}
+              onChange={(e) => setAccountType(e.target.value)}
+              className='bg-vlblue rounded outline-one p-4'
+            >
+              <option value='employer'>Employer</option>
+              <option value='candidate'>Candidate</option>
+            </select>
           </div>
           <button className='bg-dblue font-bold hover:bg-lblue h-12 rounded-md text-lgray'>
             Register
