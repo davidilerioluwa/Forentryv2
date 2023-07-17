@@ -16,6 +16,9 @@ import CompanyJobs from './pages/Tabs/CompanyJobs';
 import Messages from './pages/Tabs/Messages';
 import Applications from './pages/Tabs/Applications';
 import Settings from './pages/Tabs/Settings';
+import MyApplications from "./pages/Tabs/MyApplications"
+import MyResume from "./pages/Tabs/MyResume"
+import MyProfile from "./pages/Tabs/MyProfile"
 
 function App() {
   return (
@@ -36,6 +39,9 @@ function App() {
           <Route path='messages' element={<Messages/>}/>
           <Route path='applications'  element={<Applications/>}/>
           <Route path='settings' element={<Settings/>}/>
+          <Route path='my-applications' element={<MyApplications/>}/>
+          <Route path='my-resume' element={<MyResume/>}/>
+          <Route path='my-profile' element={<MyProfile/>}/>
         </Route>      
       </Routes>
       <Footer />

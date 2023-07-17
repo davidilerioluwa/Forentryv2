@@ -1,7 +1,10 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import state from "../../store/state"
+import { useSnapshot } from 'valtio'
 
 const Completeness = () => {
+    const snap=useSnapshot(state)
   return (
     <Link to="/tabs/companyProfile" className='col-span-1 flex flex-col justify-between bg-vdblue w-full p-6 h-40 rounded-md text-white cursor-pointer'>
         <div className='flex gap-4'>
@@ -9,8 +12,8 @@ const Completeness = () => {
                 <span>Logo</span>
             </div>
             <div className='flex flex-col '>
-                <h2 className='font-bold text-lg truncate'>CasaSur (Palermo)</h2>
-                <span>20 Jobs</span>
+                <h2 className='font-bold text-lg truncate'>{snap.accountType==="employer"?"CasaSur (Palermo)":"John Doe"}</h2>
+                <span>{snap.accountType==="employer"?"20 Jobs":"22 years old"}</span>
             </div>
         </div>
         <div className='flex flex-col gap-2'>
