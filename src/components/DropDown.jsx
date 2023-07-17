@@ -85,9 +85,10 @@ const EmployerDropdown=({tab})=>{
           </li>
           <li className='flex items-center justify-start gap-3 my-1 md:my-3  text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer'
             onClick={()=>{
+              alert("sucessfully logged out")
+              navigate("/")
               state.loggedIn=false
               setOpenDropdown(false)
-              alert("sucessfully logged out")
             }}
           >
             <span>Logout</span> <BiLogOut />
