@@ -23,13 +23,13 @@ function Aside({ open, setOpen, setOpenLogin }) {
         <hr className='text-dblue   w-full' />
         <div className='flex flex-col text-xl text-black  h-full py-4  px-4'>
           <Link to='/' onClick={() => setOpen(false)}>
-            <h1 className='p-3 hover:bg-lgray hover:text-dgray'>Home</h1>
+            <a className='p-3 hover:bg-lgray hover:text-dgray'>Home</a>
           </Link>
-          <h1 className='p-3 hover:bg-lgray hover:text-dgray'>About</h1>
+          <a className='p-3 hover:bg-lgray hover:text-dgray'>About</a>
           <Link to='/jobs' onClick={() => setOpen(false)}>
-            <h1 className='p-3 hover:bg-lgray hover:text-dgray'>Jobs</h1>
+            <a className='p-3 hover:bg-lgray hover:text-dgray'>Jobs</a>
           </Link>
-          <h1 className='p-3 hover:bg-lgray hover:text-dgray'>Companies</h1>
+          <a className='p-3 hover:bg-lgray hover:text-dgray'>Companies</a>
           <Link to='/post-job' onClick={() => setOpen(false)}>
             <button className='bg-dblue hover:bg-lblue p-3 my-4 text-md lg:text-2xl rounded-md text-white w-full'>
               Post Job

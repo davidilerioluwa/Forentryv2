@@ -40,9 +40,9 @@ function LoginDetails({ setOpenSignUp, setOpenLogin, setOpen }) {
       <h1 className="text-center text-black font-bold pb-4 text-xl">
         Login to <span className="text-dblue text-2xl">forEntry</span>
       </h1>
-      <form action="" className="flex flex-col gap-6">
-        <div className="flex flex-col gap-2">
-          <label htmlFor="" className=" font-bold">
+      <form action='' className='flex flex-col gap-6'>
+        <div className='flex flex-col gap-2'>
+          <label htmlFor='' className=' font-bold'>
             Email
           </label>
           <input

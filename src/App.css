@@ -2,7 +2,65 @@ body{
    /* color: rgb(227, 234, 238); */
    
 }
+/* width */
+::-webkit-scrollbar {
+   width: 10px;
+   /* border-radius: 20px; */
+   /* margin: 0px; */
+
+   }
+   
+   /* Track */
+   ::-webkit-scrollbar-track {
+   background: #f1f1f1;
+   border-radius: 10px;
+   margin: 2px;
+   }
+   
+   /* Handle */
+   ::-webkit-scrollbar-thumb {
+   background: #a5a4a4;
+   border-radius: 10px;
+   }
+.tabs{
+   min-height: 80vh;
+}
+
 h1{
    font-size: 60px;
    font-weight: bolder;
+}
+.chatList{
+   height:80vh;
+}
+.chat{
+   height: 80vh;
+   
+}
+
+
+@media screen and (max-width:850px) {
+   .chatList{
+      height: 100%;
+      width: 100% ;
+      max-width: 500px;
+   }
+   .chat{
+      position: fixed;
+      top:80px;
+      height: 100%;
+   }
+   .chat-messages{
+      padding: 10px;
+      padding-bottom: 80px;
+   }
+   .chat-input{
+      position: fixed;
+      bottom: 80px;
+      width: 100%;
+   }
+   .tabs{
+      min-height: 70vh;
+   }
+   
 }

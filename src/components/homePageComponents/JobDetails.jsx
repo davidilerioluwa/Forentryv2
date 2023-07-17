@@ -3,10 +3,6 @@ import jobDetails from "../../store/jobDetails"
 import { BiCurrentLocation,BiBriefcase,BiMoney } from 'react-icons/bi'
 import ReactQuill from 'react-quill'
 
-// const ReactMarkdown = require("react-markdown/with-html")
-import ReactMarkdown from "react-markdown"
-import rehypeRaw from 'rehype-raw'
-
 const JobDetails = ({jobId,id,jobPreviewDetails}) => {
 
    function detailsFunction(){

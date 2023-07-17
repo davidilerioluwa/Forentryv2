@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AiOutlineLogin, AiOutlineMenu, AiFillCaretDown } from 'react-icons/ai';
+import { AiOutlineUser, AiOutlineMenu, AiFillCaretDown } from 'react-icons/ai';
 import { BiLogIn } from 'react-icons/bi';
-import image from "../hero.jpg"
 import Login from './Login';
 
 import { useSnapshot } from 'valtio';
@@ -43,11 +42,7 @@ function Navbar() {
               onClick={() => setOpenDropdown(!openDropdown)}
               className='flex items-center'
             >
-              <img
-                src='/images/hero.jpg'
-                className='h-16 w-16 rounded-full'
-                alt=''
-              />
+            <div className='w-16 h-16 bg-vlblue rounded-full flex items-center justify-center text-4xl text-dblue'><AiOutlineUser/></div>
               <AiFillCaretDown />
             </div>
           ) : (

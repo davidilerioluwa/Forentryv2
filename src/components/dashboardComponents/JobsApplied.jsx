@@ -3,7 +3,7 @@ import {BiBriefcase,BiCurrentLocation,BiTime,BiMoney} from "react-icons/bi"
 
 const JobsApplied = () => {
     const Jobs=()=>{
-        const jobs=[1,2,3,4]
+        const jobs=[1]
         return(
             <div className='grid grid-cols-1  gap-5'>
                 {jobs.map((job,index)=>(
@@ -32,7 +32,7 @@ const JobsApplied = () => {
         )
     }
   return (
-    <div className='bg-white relative mt-4 pt-16 px-6'>
+    <div className='bg-white relative pt-16 pb-2 px-6 rounded-md'>
         <h3 className='absolute top-6 left-6 font-bold'>Recent Applications</h3>
         <div>
             {Jobs()}

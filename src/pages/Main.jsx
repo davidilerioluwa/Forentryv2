@@ -11,9 +11,7 @@ const snap=useSnapshot(state)
 console.log(snap);
   return (
     <div className=''>
-      <Hero />
       <JobsSection/>
-      {/* <Category /> */}
     </div>
   );
 }
