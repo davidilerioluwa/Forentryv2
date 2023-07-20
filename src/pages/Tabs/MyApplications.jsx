@@ -13,7 +13,7 @@ const Jobs=()=>{
               <div className='flex flex-col p-5 border border-lgray rounded-md gap-4' key={index}>
                   <div className='flex gap-4'>
                       {/* <div className='bg-black basis-[50px] h-[50px] rounded-full'></div> */}
-                          <img className='bg-black basis-[50px] h-[50px] rounded-full' src='/images/netflix.jfif'/>
+                          <img className='bg-black basis-[50px] h-[50px] rounded-full' src='/images/netflix.jfif' alt=""/>
                           <div className='grow flex flex-col gap-2'>
                               <h2 className='font-bold'>UI/UX designer</h2>
                               <div className='flex flex-col justify-between sm:flex-row lg:flex-col text-dgray'>
