@@ -27,7 +27,7 @@ function App() {
       <Routes>
         <Route path='' element={<Main />} />
         <Route path='post-job' element={<PostJob />}/>
-        {/* <Route path='post-job/preview' element={<JobPostPreview/>}/> */}
+        {/* <Route path='postjob/preview' element={<JobPostPreview/>}/> */}
         <Route path='jobs' element={<JobsSection />} />
         <Route path='jobs/:id' element={<JobsSection />} />
         <Route path='jobs/single-job' element={<SingleJob />} />
