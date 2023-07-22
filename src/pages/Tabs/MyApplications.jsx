@@ -12,7 +12,10 @@ const Jobs=()=>{
           {jobs.map((job,index)=>(
               <div className='flex flex-col p-5 border border-lgray rounded-md gap-4 w-full' key={index}>
                   <div className='flex gap-4'>
+
                           <img className='bg-black basis-[50px] h-[50px] rounded-full' src='/images/netflix.jfif'/>
+
+
                           <div className='grow flex flex-col gap-2'>
                               <h2 className='font-bold'>UI/UX designer</h2>
                               <div className='flex flex-col justify-between  text-dgray'>
