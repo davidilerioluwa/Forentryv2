@@ -6,17 +6,16 @@ import {BiBriefcase,BiCurrentLocation,BiTime,BiMoney} from "react-icons/bi"
 
 
 const Jobs=()=>{
-  const jobs=[1]
+  const jobs=[1,2,3,4]
   return(
-      <div className='grid grid-cols-1  gap-5'>
+      <div className='flex flex-wrap items-center w-full  justify-center gap-5 sm:grid grid-cols-2'>
           {jobs.map((job,index)=>(
-              <div className='flex flex-col p-5 border border-lgray rounded-md gap-4' key={index}>
+              <div className='flex flex-col p-5 border border-lgray rounded-md gap-4 w-full' key={index}>
                   <div className='flex gap-4'>
-                      {/* <div className='bg-black basis-[50px] h-[50px] rounded-full'></div> */}
                           <img className='bg-black basis-[50px] h-[50px] rounded-full' src='/images/netflix.jfif'/>
                           <div className='grow flex flex-col gap-2'>
                               <h2 className='font-bold'>UI/UX designer</h2>
-                              <div className='flex flex-col justify-between sm:flex-row lg:flex-col text-dgray'>
+                              <div className='flex flex-col justify-between  text-dgray'>
                                   <span className='flex items-center gap-1'><BiBriefcase/><span>Netflix</span></span>
                                   <span className='flex items-center gap-1'><BiCurrentLocation/><span>California, USA</span></span>
                                   <span className='flex items-center gap-1'><BiTime/><span>2 days ago</span></span>
@@ -42,13 +41,10 @@ const MyApplications = () => {
       return(()=>{state.tab=""})
     },[])
   return (
-    <div className='p-4'>
+    <div className='xxs:p-4'>
       <h1 className='text-vdblue my-3 font-bold'>MyApplications</h1>
-      <div className='bg-white p-4 rounded-md flex flex-wrap justify-between items-center'>
-        <JobsApplied/>
-        <JobsApplied/>
-        <JobsApplied/>
-        <JobsApplied/>
+      <div className='bg-white p-2 xxs:p-4 rounded-md flex justify-center items-center'>
+       <Jobs/>
       </div>
     </div>
   )
