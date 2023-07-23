@@ -2,9 +2,11 @@ import React, { useState } from "react";
 import { GrClose } from "react-icons/gr";
 import { useSnapshot } from "valtio";
 import state from "../store/state";
+import { useNavigate } from "react-router-dom";
 
 function Login({ setOpenLogin, setOpen }) {
   const [openSignUp, setOpenSignUp] = useState(false);
+ 
   return (
     <section
       className="fixed flex top-0 bottom-0 left-0 right-0  p-4 w-full h-full z-50"
@@ -34,6 +36,7 @@ function Login({ setOpenLogin, setOpen }) {
 
 function LoginDetails({ setOpenSignUp, setOpenLogin, setOpen }) {
   const snap = useSnapshot(state);
+  const navigate=useNavigate()
   const [accountType, setAccountType] = useState("employer");
   return (
     <>
@@ -41,6 +44,20 @@ function LoginDetails({ setOpenSignUp, setOpenLogin, setOpen }) {
         Login to <span className="text-dblue text-2xl">forEntry</span>
       </h1>
       <form action='' className='flex flex-col gap-6'>
+      <div className="flex flex-col gap-2 mt-4">
+          <label htmlFor="" className="font-bold">
+            Account Type
+          </label>
+          <select
+            value={accountType}
+            onChange={(e) => setAccountType(e.target.value)}
+            className="bg-vlblue rounded outline-none p-4"
+          >
+            <option value="employer">Employer</option>
+            <option value="candidate">Candidate</option>
+          </select>
+        </div>
+          
         <div className='flex flex-col gap-2'>
           <label htmlFor='' className=' font-bold'>
             Email
@@ -72,28 +89,17 @@ function LoginDetails({ setOpenSignUp, setOpenLogin, setOpen }) {
             forgot password?
           </p>
         </div>
-        <div className="flex flex-col gap-2 mt-4">
-          <label htmlFor="" className="font-bold">
-            Account Type
-          </label>
-          <select
-            value={accountType}
-            onChange={(e) => setAccountType(e.target.value)}
-            className="bg-vlblue rounded outline-none p-4"
-          >
-            <option value="employer">Employer</option>
-            <option value="candidate">Candidate</option>
-          </select>
-        </div>
+      
 
         <button
           className="bg-dblue font-bold hover:bg-lblue h-12 rounded-md text-lgray"
           onClick={(e) => {
             e.preventDefault();
             state.loggedIn = true;
+            state.accountType=accountType
             setOpenLogin(false);
             setOpen(false);
-            console.log(snap);
+            navigate("/tabs/dashboard")
           }}
         >
           LOGIN
