@@ -19,13 +19,13 @@ const CreatedJobs=()=>{
 }
 const CandidatesApplied=()=>{
   return(
-    <Link to="/tabs/company-jobs" className='flex bg-white rounded-md p-5 justify-between items-center cursor-pointer border-b-4 border-dblue md:w-60 lg:w-56 xl:w-60' >
-    <span className=' bg-vlblue p-4 rounded-md'>
-      <BiBriefcase className='text-dblue text-5xl font-bold'/>
+    <Link to="/tabs/applications" className='flex bg-white rounded-md p-5 justify-between items-center cursor-pointer border-b-4 border-red md:w-60 lg:w-56 xl:w-60' >
+    <span className=' bg-lred p-4 rounded-md'>
+      <BiBriefcase className='text-red text-5xl font-bold'/>
     </span>
     <span className='flex flex-col gap-5'>
-      <span className='text-dblue text-5xl font-bold'>22</span>
-      <span>Created Jobs </span>
+      <span className='text-red text-5xl font-bold'>22</span>
+      <span>Candidates Applied </span>
     </span>
   </Link>
   )
