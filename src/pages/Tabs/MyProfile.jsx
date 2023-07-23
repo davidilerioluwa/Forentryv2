@@ -58,7 +58,7 @@ const MyProfile = () => {
                     type="text"
                     placeholder="UI Designer"
                     id="job-title"
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 color-dgray"
+                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                   />
                 </div>
                 <div className="flex flex-col gap-2">
@@ -69,7 +69,7 @@ const MyProfile = () => {
                     type="text"
                     placeholder="0 123 456 7890"
                     id="contact"
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 color-dgray"
+                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                   />
                 </div>
                 <div className="flex flex-col gap-2">
@@ -80,7 +80,7 @@ const MyProfile = () => {
                     type="email"
                     placeholder="creativelayers@gmail.com"
                     id="email"
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 color-dgray"
+                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                   />
                 </div>
                 <div className="flex flex-col gap-2">
@@ -91,7 +91,7 @@ const MyProfile = () => {
                     type="text"
                     placeholder="www.vera.com"
                     id="website"
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 color-dgray"
+                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
@@ -103,7 +103,7 @@ const MyProfile = () => {
                       type="text"
                       placeholder="40-70k"
                       id="current-salary"
-                      className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 color-dgray"
+                      className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                     />
                   </div>
                   <div className="flex flex-col gap-2">
@@ -114,7 +114,7 @@ const MyProfile = () => {
                       type="text"
                       placeholder="40 - 70k"
                       id="expected-salary"
-                      className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 color-dgray"
+                      className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                     />
                   </div>
                 </div>
@@ -126,7 +126,7 @@ const MyProfile = () => {
                     type="text"
                     placeholder="5 - 10 Years"
                     id="experience"
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 color-dgray"
+                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                   />
                 </div>
                 <div className="flex flex-col gap-2">
@@ -137,7 +137,7 @@ const MyProfile = () => {
                     type="text"
                     placeholder="2 -27 Years"
                     id="age"
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 color-dgray"
+                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                   />
                 </div>
                 <div className="flex flex-col gap-2">
@@ -148,7 +148,7 @@ const MyProfile = () => {
                     type="text"
                     placeholder="Certificate"
                     id="educational-levels"
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 color-dgray"
+                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                   />
                 </div>
                 <div className="flex flex-col gap-2">
@@ -159,7 +159,7 @@ const MyProfile = () => {
                     type="text"
                     placeholder="English, Turkish"
                     id="languages"
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 color-dgray"
+                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                   />
                 </div>
                 <div className="flex flex-col gap-2">
@@ -169,7 +169,7 @@ const MyProfile = () => {
                   <select
                     name=""
                     id="categories"
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 color-dgray"
+                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                   >
                     <option value="">Digital & Creative</option>
                     <option value="">Software Engineering</option>
@@ -182,7 +182,7 @@ const MyProfile = () => {
                   <select
                     name=""
                     id="searh-and-listing"
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 color-dgray"
+                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                   >
                     <option value="Yes">Yes</option>
                     <option value="No">No</option>
@@ -241,7 +241,7 @@ const MyProfile = () => {
                   type="text"
                   placeholder="https://twitter.com/creativeslayer123"
                   id="twitter"
-                  className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 color-dgray"
+                  className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                 />
               </div>
               <div className="flex flex-col gap-2">
@@ -252,7 +252,7 @@ const MyProfile = () => {
                   type="text"
                   placeholder="https://www.facebook.com/creativeslayerofficial"
                   id="linkedin"
-                  className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 color-dgray"
+                  className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                 />
               </div>
               <div className="flex flex-col gap-2">
@@ -263,7 +263,7 @@ const MyProfile = () => {
                   type="text"
                   placeholder="https://www.instagram.com/creativeslayer_official"
                   id="instagram"
-                  className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 color-dgray"
+                  className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                 />
               </div>
             </div>
@@ -291,7 +291,7 @@ const MyProfile = () => {
                   <select
                     name=""
                     id="country"
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 color-dgray"
+                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                   >
                     <option value="">Australia</option>
                     <option value="">Nigeria</option>
@@ -304,7 +304,7 @@ const MyProfile = () => {
                   <select
                     name=""
                     id="city"
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 color-dgray"
+                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                   >
                     <option value="">Melbourne</option>
                     <option value="">Lagos</option>
@@ -319,7 +319,7 @@ const MyProfile = () => {
                   type="text"
                   placeholder="329 Queensberry Street, North Melbourne VIC 3051, Australia."
                   id="address"
-                  className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 color-dgray"
+                  className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                 />
               </div>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -331,7 +331,7 @@ const MyProfile = () => {
                     type="text"
                     placeholder="329 Queensberry Street, North Melbourne VIC 3051, Australia."
                     id="map-address"
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 color-dgray"
+                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                   />
                 </div>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -343,7 +343,7 @@ const MyProfile = () => {
                       type="text"
                       placeholder="Melbourne"
                       id="map-latitude"
-                      className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 color-dgray"
+                      className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                     />
                   </div>
                   <div className="flex flex-col gap-2">
@@ -354,19 +354,19 @@ const MyProfile = () => {
                       type="text"
                       placeholder="Melbourne"
                       id="map-longitude"
-                      className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 color-dgray"
+                      className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                     />
                   </div>
                 </div>
               </div>
+              <div>
+                <input
+                  type="search"
+                  className="rounded-md bg-lgray text-dgray focus:outline-dblue focus:bg-transparent p-2 placeholder:text-dblue"
+                  placeholder="Search Location" 
+                />
+              </div>
             </div>
-
-            <button
-              type="submit"
-              className="rounded-md bg-lgray text-dblue p-2 w-40 h-12 mt-8"
-            >
-              Search Location
-            </button>
           </form>
         </section>
         {/* contact information section ends here */}
