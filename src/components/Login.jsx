@@ -43,19 +43,12 @@ function LoginDetails({ setOpenSignUp, setOpenLogin, setOpen }) {
       <h1 className="text-center text-black font-bold pb-4 text-xl">
         Login to <span className="text-dblue text-2xl">forEntry</span>
       </h1>
-      <form action='' className='flex flex-col gap-6'>
-      <div className="flex flex-col gap-2 mt-4">
-          <label htmlFor="" className="font-bold">
-            Account Type
-          </label>
-          <select
-            value={accountType}
-            onChange={(e) => setAccountType(e.target.value)}
-            className="bg-vlblue rounded outline-none p-4"
-          >
-            <option value="employer">Employer</option>
-            <option value="candidate">Candidate</option>
-          </select>
+      <form action='' className='flex flex-col gap-4'>
+        <div className="w-full flex justify-center text-vdblue">
+          <div className=" bg-vlblue p-2 rounded-md flex gap-2 justify-center">
+            <span className={`${accountType==="employer"?"bg-white":""} p-2 rounded-md cursor-pointer`} onClick={()=>setAccountType("employer")}>Employer</span>
+            <span className={`${accountType==="candidate"?"bg-white":""} p-2 rounded-md cursor-pointer`}  onClick={()=> setAccountType("candidate")}> Candidate</span>
+          </div>
         </div>
           
         <div className='flex flex-col gap-2'>
@@ -116,12 +109,12 @@ function LoginDetails({ setOpenSignUp, setOpenLogin, setOpen }) {
         </span>
       </p>
       <h1 className="text-center font-bold my-2"> OR</h1>
-      <button
+      {/* <button
         type="submit"
         className=" w-full  hover:bg-dblue p-4 rounded-md text-dblue hover:text-lgray border border-dblue"
       >
         LogIn with Facebook
-      </button>
+      </button> */}
       <button
         type="submit"
         className=" w-full  p-4 mt-4 rounded-md text-red border border-red hover:bg-red hover:text-white"
@@ -132,26 +125,22 @@ function LoginDetails({ setOpenSignUp, setOpenLogin, setOpen }) {
   );
 }
 
-function SignUpDetails({ setOpenSignUp, setAccountType, accountType }) {
+function SignUpDetails({ setOpenSignUp }) {
+    const [accountType, setAccountType] = useState("employer");
   return (
     <>
       <h1 className="text-center text-black font-bold pb-4 text-xl">
         Create a new <span className="text-dblue text-2xl">forEntry</span>{" "}
         account
       </h1>
-      <form action="" className="flex flex-col gap-6">
+      <form action="" className="flex flex-col gap-4">
         <div className="flex flex-col gap-2">
-          <label htmlFor="" className="font-bold">
-            Account Type
-          </label>
-          <select
-            value={accountType}
-            onChange={(e) => setAccountType(e.target.value)}
-            className="bg-vlblue rounded-md outline-none p-4"
-          >
-            <option value="employer">Employer</option>
-            <option value="candiate">Candidate</option>
-          </select>
+        <div className="w-full flex justify-center text-vdblue">
+          <div className=" bg-vlblue p-2 rounded-md flex gap-2 justify-center">
+            <span className={`${accountType==="employer"?"bg-white":""} p-2 rounded-md cursor-pointer`} onClick={()=>setAccountType("employer")}>Employer</span>
+            <span className={`${accountType==="candidate"?"bg-white":""} p-2 rounded-md cursor-pointer`}  onClick={()=> setAccountType("candidate")}> Candidate</span>
+          </div>
+        </div>
           <label htmlFor="" className="font-bold">
             Email
           </label>
@@ -187,12 +176,12 @@ function SignUpDetails({ setOpenSignUp, setAccountType, accountType }) {
         </span>
       </p>
       <h1 className="text-center font-bold my-2"> OR</h1>
-      <button
+      {/* <button
         type="submit"
         className=" w-full  hover:bg-dblue p-4 rounded-md text-dblue hover:text-lgray border border-dblue"
       >
         LogIn with Facebook
-      </button>
+      </button> */}
       <button
         type="submit"
         className=" w-full  p-4 mt-4 rounded-md text-red border border-red hover:bg-red hover:text-white"

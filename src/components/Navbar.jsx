@@ -35,7 +35,7 @@ function Navbar() {
             <button className='hover:text-dgray text-dblue'>
               <Link to='/jobs'>Jobs</Link>
             </button>
-            <button className='hover:text-dgray text-dblue'>Companies</button>
+            {/* <button className='hover:text-dgray text-dblue'>Companies</button> */}
           </div>
           {snap.loggedIn ? (
             <div

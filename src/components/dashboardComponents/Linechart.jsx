@@ -1,4 +1,6 @@
 import React from 'react'
+import state from '../../store/state';
+import { useSnapshot } from 'valtio';
 import {
     LineChart,
     Line,
@@ -12,54 +14,41 @@ import {
   const data = [
     {
       name: "January",
-      uv: 4000,
-      pv: 2400,
-      amt: 2400
+      views: 4000,
     },
     {
-      name: "Page B",
-      uv: 3000,
-      pv: 1398,
-      amt: 2210
+      name: "February",
+      views: 3000,
     },
     {
-      name: "Page C",
-      uv: 2000,
-      pv: 9800,
-      amt: 2290
+      name: "March",
+      views: 2000,
     },
     {
-      name: "Page D",
-      uv: 2780,
-      pv: 3908,
-      amt: 2000
+      name: "April",
+      views: 2780,
     },
     {
-      name: "Page E",
-      uv: 1890,
-      pv: 4800,
-      amt: 2181
+      name: "May",
+      views: 1890,
     },
     {
-      name: "Page F",
-      uv: 2390,
-      pv: 3800,
-      amt: 2500
+      name: "June",
+      views: 2390,
     },
     {
-      name: "Page G",
-      uv: 3490,
-      pv: 4300,
-      amt: 2100
+      name: "July",
+      views: 3490,
     }
   ];
 
 const Linechart = () => {
+  const snap=useSnapshot(state)
  
   return (
     <div className='relative bg-white rounded-md py-12 md:px-5 xl:col-span-2 '>
       
-    <h4 className='absolute left-3 top-3 font-bold'>Created Jobs</h4>
+    <h4 className='absolute left-3 top-3 font-bold'>{snap.accountType==="employer"?"Created Jobs":"Profile Views"}</h4>
     <div className='overflow-x-auto'>
       <LineChart
         width={600}
@@ -77,13 +66,7 @@ const Linechart = () => {
         <YAxis />
         <Tooltip />
         <Legend />
-        {/* <Line
-          type="monotone"
-          dataKey="pv"
-          stroke="#8884d8"
-          activeDot={{ r: 8 }}
-        /> */}
-        <Line type="monotone" dataKey="uv" stroke="#82ca9d" />
+        <Line type="monotone" dataKey="views" stroke="#82ca9d" />
       </LineChart>
     </div>
         <label className='cursor-pointer absolute top-2 right-2'>
