@@ -191,7 +191,7 @@ const MyProfile = () => {
               </div>
               <div className="mt-8">
                 <p className="font-semibold">Description</p>
-                <div className="bg-lgray rounded-md p-5 mt-4">
+                <div className="bg-lgray rounded-md p-5 mt-4 text-dgray">
                   <p>
                     spent several years working lon the sheep on Wall street.
                     Had moderate sucess investing in Yugo's on Wall Street.
