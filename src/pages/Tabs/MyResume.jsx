@@ -103,7 +103,7 @@ const MyResume = () => {
                       <h3 className="font-semibold">Computer Science</h3>
                       <span className="text-dred">Havard Unversity</span>
                     </div>
-                    <div className="flex gap">
+                    <div className="flex gap-8">
                       <span className="rounded-full bg-vlred h-6 px-4 text-dred">2008 - 2012</span>
                       <div>
                       <button className="mr-4 rounded-full bg-vlblue text-dblue h-8 w-8">
