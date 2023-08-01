@@ -24,11 +24,11 @@ const MyProfile = () => {
           <section className="card">
             <p className="text-xl font-semibold mb-4">My Profile</p>
             <div className="flex gap-4">
-              <div className="border border-dgray border-dashed border-2 w-60 h-40 rounded-md flex flex-col justify-center align-center">
+              <div className="hover:border-dgray border border-lgray border-dashed border-2 w-60 h-40 rounded-md flex flex-col justify-center align-center">
                 <div>
                   <BsArrowUp className="mx-auto text-xl mb-2 text-dgray "/>
                 </div>
-                <p className="text-center">Browse Logo</p>
+                <p className="text-center text-dgray">Browse Logo</p>
               </div>
               <p className="text-dgray my-auto">
                 Max file size is 1MB, Minimum dimension: 330x300. And suitable
@@ -192,7 +192,7 @@ const MyProfile = () => {
               <div className="mt-8">
                 <p className="font-semibold">Description</p>
                 <div className="bg-lgray rounded-md p-5 mt-4 text-dgray">
-                  <p>
+                  <p className="leading-8">
                     spent several years working lon the sheep on Wall street.
                     Had moderate sucess investing in Yugo's on Wall Street.
                     Managed a small buying and selling Pogo sticks for farmers.
