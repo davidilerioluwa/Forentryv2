@@ -7,10 +7,11 @@
     z-index: 1;
     padding-bottom: 60px;
 }
+
 .inner::before {
     position: absolute;
     left: 14px;
-    top: 5px;
+    top: 40px;
     bottom: 0;
     z-index: -1;
     border-left: 2px dashed rgba(217, 48, 37, 0.15);
@@ -32,11 +33,6 @@
     font-size: 12px;
     text-align: center;
     border-radius: 50%;
-    background: #f9e0df;
-    color: #d93025;
     z-index: 2;
-}
-
-
-  
+  }
   
