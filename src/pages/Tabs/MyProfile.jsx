@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { BsArrowUp } from "react-icons/bs";
 import state from "../../store/state";
 import { useSnapshot } from "valtio";
@@ -11,6 +11,49 @@ const MyProfile = () => {
       state.tab = "";
     };
   }, []);
+
+  const [nameValue, setNameValue] = useState("");
+  const [emailValue, setEmailValue] = useState("");
+  const [nameErrorMessage, setNameErrorMessage] = useState("");
+  const [emailErrorMessage, setEmailErrorMessage] = useState("");
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (nameValue.trim() === "") {
+      setNameErrorMessage("Please enter your full name!");
+    } else {
+      setNameErrorMessage("");
+    }
+
+    if (emailValue.trim() === "") {
+      setEmailErrorMessage("Please enter your email address");
+    } else {
+      setEmailErrorMessage("");
+    }
+  };
+
+  const handleSocialSubmit = (e) => {
+    e.preventDefault();
+    // Add your social network saving logic here
+  };
+  
+
+  const handleNameChange = (e) => {
+    setNameValue(e.target.value);
+    if (e.target.value.trim() !== "") {
+      setNameErrorMessage("");
+    }
+  };
+  
+  const handleEmailChange = (e) => {
+    setEmailValue(e.target.value);
+    if (e.target.value.trim() !== "") {
+      setEmailErrorMessage("");
+    }
+  };
+  
+
   return (
     <section className="flex justify-center align-center pt-5">
       <div className="w-11/12 mx-auto">
@@ -26,7 +69,7 @@ const MyProfile = () => {
             <div className="flex gap-4">
               <div className="hover:border-dgray border border-lgray border-dashed border-2 w-60 h-40 rounded-md flex flex-col justify-center align-center">
                 <div>
-                  <BsArrowUp className="mx-auto text-xl mb-2 text-dgray "/>
+                  <BsArrowUp className="mx-auto text-xl mb-2 text-dgray " />
                 </div>
                 <p className="text-center text-dgray">Browse Logo</p>
               </div>
@@ -37,7 +80,7 @@ const MyProfile = () => {
             </div>
             <hr className="text-lgray mt-8" />
 
-            <form action="" className="mt-8">
+            <form className="mt-8" onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div className="flex flex-col gap-2">
                   <label htmlFor="name" className="font-semibold">
@@ -48,7 +91,17 @@ const MyProfile = () => {
                     placeholder="Vera"
                     id="name"
                     className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
+                    aria-label="full-name"
+                    autoComplete="off"
+                    onChange={handleNameChange}
+                    maxLength="100"
+                    value={nameValue}
                   />
+                  {nameErrorMessage && (
+                    <small className="text-red">
+                      {nameErrorMessage}
+                    </small>
+                  )}
                 </div>
                 <div className="flex flex-col gap-2">
                   <label htmlFor="job-title" className="font-semibold">
@@ -80,9 +133,13 @@ const MyProfile = () => {
                     type="email"
                     placeholder="creativelayers@gmail.com"
                     id="email"
+                    value={emailValue}
+                    onChange={handleEmailChange}
                     className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                   />
+                   {emailErrorMessage && <small className="text-red">{emailErrorMessage}</small>}
                 </div>
+
                 <div className="flex flex-col gap-2">
                   <label htmlFor="website" className="font-semibold">
                     Website
@@ -106,6 +163,7 @@ const MyProfile = () => {
                       className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                     />
                   </div>
+
                   <div className="flex flex-col gap-2">
                     <label htmlFor="expected-salary" className="font-semibold">
                       Expected Salary($)
@@ -118,6 +176,7 @@ const MyProfile = () => {
                     />
                   </div>
                 </div>
+
                 <div className="flex flex-col gap-2">
                   <label htmlFor="experience" className="font-semibold">
                     Experience
@@ -129,6 +188,7 @@ const MyProfile = () => {
                     className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                   />
                 </div>
+
                 <div className="flex flex-col gap-2">
                   <label htmlFor="age" className="font-semibold">
                     Age
@@ -140,6 +200,7 @@ const MyProfile = () => {
                     className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                   />
                 </div>
+
                 <div className="flex flex-col gap-2">
                   <label htmlFor="educational-levels" className="font-semibold">
                     Educational Levels
@@ -151,6 +212,7 @@ const MyProfile = () => {
                     className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                   />
                 </div>
+
                 <div className="flex flex-col gap-2">
                   <label htmlFor="languages" className="font-semibold">
                     Languages
@@ -162,6 +224,7 @@ const MyProfile = () => {
                     className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                   />
                 </div>
+
                 <div className="flex flex-col gap-2">
                   <label htmlFor="categories" className="font-semibold">
                     Categories($)
@@ -171,8 +234,8 @@ const MyProfile = () => {
                     id="categories"
                     className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                   >
-                    <option value="">Digital & Creative</option>
-                    <option value="">Software Engineering</option>
+                    <option value="digital">Digital & Creative</option>
+                    <option value="software">Software Engineering</option>
                   </select>
                 </div>
                 <div className="flex flex-col gap-2">
@@ -220,7 +283,7 @@ const MyProfile = () => {
         <section className="card mt-8">
           <p className="text-xl font-semibold mb-4">Social Network</p>
 
-          <form action="" className="mt-8">
+          <form action="" className="mt-8" onSubmit={handleSocialSubmit}>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <div className="flex flex-col gap-2">
                 <label htmlFor="facebook" className="font-semibold">
@@ -363,7 +426,7 @@ const MyProfile = () => {
                 <input
                   type="search"
                   className="rounded-md bg-lgray text-dgray focus:outline-dblue focus:bg-transparent p-2 placeholder:text-dblue"
-                  placeholder="Search Location" 
+                  placeholder="Search Location"
                 />
               </div>
             </div>
