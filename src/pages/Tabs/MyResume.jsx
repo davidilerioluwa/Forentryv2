@@ -13,8 +13,8 @@ const MyResume = () => {
     };
   }, []);
   return (
-    <section className="ml-4 mr-6 flex justify-center align-center pt-5 pb-8">
-      <div>
+    <section className="flex justify-center align-center pt-5 pb-8">
+      <div className="mx-2 sm:mx-0 sm:w-11/12 mx-auto">
         <div>
           <div>
             <h1 className="text-4xl font-semibold mb-4">My Resume!</h1>
@@ -53,7 +53,7 @@ const MyResume = () => {
               </div>
 
               <div className="relative mt-10">
-                <div className="relative flex justify-between align-center">
+                <div className="relative flex justify-between align-center sm:mb-5">
                   <h4 className="font-semibold mb-4">Education</h4>
                   <button className="text-dred flex justify-center align-center gap-2">
                     <span className="rounded-full flex justify-center aign-center bg-vlred font-bold w-6 h-6">
@@ -65,14 +65,14 @@ const MyResume = () => {
                 <div className={styles.resume__block}>
                   <div className={styles.inner}>
                     <span className={`${styles.name} bg-lred text-dred`}>M</span>
-                    <div className="flex gap-8">
+                    <div className="sm:flex sm:gap-8 sm:justify-between">
                       <div>
                         <h3 className="font-semibold">
                           Bachelors in Fine Arts
                         </h3>
                         <span className="text-dred">Modern College</span>
                       </div>
-                      <div className="flex gap-6">
+                      <div className="flex gap-6 mt-2 sm:mt-0 justify-between">
                         <span className="rounded-full bg-vlred h-6 px-4 text-dred">
                           2012 - 2014
                         </span>
@@ -101,12 +101,12 @@ const MyResume = () => {
                 <div className={styles.resume__block}>
                   <div>
                     <span className={`${styles.name} bg-lred text-dred`}>H</span>
-                    <div className="pl-14 flex gap-8">
+                    <div className="pl-14 sm:flex sm:gap-8 sm:justify-between">
                       <div>
                         <h3 className="font-semibold">Computer Science</h3>
                         <span className="text-dred">Havard Unversity</span>
                       </div>
-                      <div className="flex gap-8">
+                      <div className="flex gap-8 mt-2 sm:mt-0 justify-between">
                         <span className="rounded-full bg-vlred h-6 px-4 text-dred">
                           2008 - 2012
                         </span>
@@ -134,7 +134,7 @@ const MyResume = () => {
               </div>
 
               <div className="relative mt-14 work__experience">
-                <div className="relative flex justify-between align-center">
+                <div className="relative flex justify-between align-center sm:mb-5">
                   <h4 className="font-semibold mb-4">Work & Experience</h4>
                   <button className="text-dred flex justify-center align-center gap-2">
                     <span className="rounded-full flex justify-center aign-center bg-vlred font-bold w-6 h-6">
@@ -146,12 +146,12 @@ const MyResume = () => {
                 <div className={styles.resume__block}>
                   <div className={styles.inner}>
                     <span className={`${styles.name} bg-vlblue text-dblue`}>S</span>
-                    <div className="flex gap-8">
+                    <div className="sm:flex sm:gap-8 sm:justify-between">
                       <div>
                         <h3 className="font-semibold">Product Designer</h3>
                         <span className="text-dblue">Spotify Inc.</span>
                       </div>
-                      <div className="flex gap-6">
+                      <div className="flex gap-6 justify-between mt-2 sm:mt-0">
                         <span className="rounded-full bg-vlblue text-dblue h-6 px-4">
                           2012 - 2014
                         </span>
@@ -180,12 +180,12 @@ const MyResume = () => {
                 <div className={styles.resume__block}>
                   <div>
                     <span className={`${styles.name} bg-vlblue text-dblue`}>D</span>
-                    <div className="pl-14 flex gap-8">
+                    <div className="pl-14 sm:flex sm:gap-8 sm:justify-between">
                       <div>
                         <h3 className="font-semibold">Sr Ux Engineer</h3>
                         <span className="text-dblue ">Dropbox Inc.</span>
                       </div>
-                      <div className="flex gap-8">
+                      <div className="flex gap-8 mt-2 sm:mt-0 justify-between">
                         <span className="rounded-full bg-vlblue text-dblue h-6 px-4">
                           2008 - 2012
                         </span>
@@ -221,7 +221,7 @@ const MyResume = () => {
               </div>
 
               <div className="relative mt-14 mb-10">
-                <div className="relative flex justify-between align-center">
+                <div className="relative flex justify-between align-center sm:mb-5">
                   <h4 className="font-semibold mb-4">Awards</h4>
                   <button className="text-dred flex justify-center align-center gap-2">
                     <span className="rounded-full flex justify-center aign-center bg-vlred font-bold w-6 h-6">
@@ -233,12 +233,12 @@ const MyResume = () => {
                 <div className={styles.resume__block}>
                   <div className={styles.inner}>
                     <span className={`${styles.name} bg-vlyellow text-dyellow`}>P</span>
-                    <div className="flex gap-8">
+                    <div className="sm:flex sm:gap-8 sm:justify-between">
                       <div>
                         <h3 className="font-semibold">Perfect Attendance</h3>
                         <span className="text-dyellow">Programs</span>
                       </div>
-                      <div className="flex gap-6">
+                      <div className="flex gap-6 mt-2 sm:mt-0 justify-between">
                         <span className="rounded-full bg-vlyellow text-dyellow h-6 px-4">
                           2012 - 2014
                         </span>
@@ -267,12 +267,12 @@ const MyResume = () => {
                 <div className={styles.resume__block}>
                   <div>
                     <span className={`${styles.name} bg-vlyellow text-dyellow`}>T</span>
-                    <div className="pl-14 flex gap-8">
+                    <div className="pl-14 sm:flex sm:gap-8 sm:justify-between">
                       <div>
                         <h3 className="font-semibold">Top Performer</h3>
                         <span className="text-dyellow">Recognition</span>
                       </div>
-                      <div className="flex gap-8">
+                      <div className="flex gap-8 mt-2 sm:mt-0 justify-between">
                         <span className="rounded-full bg-vlyellow text-dyellow h-6 px-4">
                           2008 - 2012
                         </span>

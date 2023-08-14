@@ -12,8 +12,8 @@ const MyProfile = () => {
     };
   }, []);
   return (
-    <section className="ml-4 mr-6 flex justify-center align-center pt-5">
-      <div>
+    <section className="flex justify-center align-center pt-5">
+      <div className="w-11/12 mx-auto">
         <div>
           <div>
             <h1 className="text-4xl font-semibold mb-4">My Profile!</h1>
