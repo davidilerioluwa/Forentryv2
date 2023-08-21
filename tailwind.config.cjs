@@ -27,7 +27,7 @@ module.exports = {
       black: "#000000",
       transparent: "transparent",
       current: "currentColor",
-      dblue: "#4164cc",
+      dblue: "#1D5D9B",
       lblue: "#87D3F8",
       // vdblue:"#081c2d",
       vdblue: "#063a67",
