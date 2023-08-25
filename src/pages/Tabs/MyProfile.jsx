@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { BsArrowUp } from "react-icons/bs";
+import profileImage from "../../assets/profileimage.svg"
 import state from "../../store/state";
 import { useSnapshot } from "valtio";
 
@@ -59,38 +59,45 @@ const MyProfile = () => {
       <div className="w-11/12 mx-auto">
         <div>
           <div>
-            <h1 className="text-4xl font-semibold mb-4">My Profile!</h1>
-            <p className="mb-8">Ready to jump back in?</p>
+            <h1 className="text-4xl text-dblue font-semibold mb-4">My Profile!</h1>
+            <p className="mb-8">Update your Profile</p>
           </div>
 
-          {/* profile section starts here */}
-          <section className="card">
-            <p className="text-xl font-semibold mb-4">My Profile</p>
-            <div className="flex gap-4">
-              <div className="hover:border-dgray border border-lgray border-dashed border-2 w-60 h-40 rounded-md flex flex-col justify-center align-center">
-                <div>
-                  <BsArrowUp className="mx-auto text-xl mb-2 text-dgray " />
-                </div>
-                <p className="text-center text-dgray">Browse Logo</p>
+          {/* update profile section */}
+          <section>
+            <div className="bg-white border border-dblue rounded-xl px-6 py-4 flex justify-between xxs:flex-col sm:flex-row xxs:gap-4 sm:gap-0">
+              <div className="flex gap-8">
+                <img src={profileImage} alt="" />
+                <span>
+                  <p className="text-dblue">Petr Xander</p>
+                  <p className="text-dgray text-xs md:text-sm">Backend Developer</p>
+                </span>
               </div>
-              <p className="text-dgray my-auto">
-                Max file size is 1MB, Minimum dimension: 330x300. And suitable
-                files are .jpg & .png
-              </p>
+              <div className="my-auto">
+                <button className="mr-4 bg-dblue p-2 text-white rounded-md text-xs md:text-sm">Upload new picture</button>
+                <button className="bg-black p-2 text-white rounded-md text-xs md:text-sm">Remove</button>
+              </div>
             </div>
-            <hr className="text-lgray mt-8" />
-
+          </section>
+        </div>
+      
+        <section className="mt-8">
+          <div className="bg-white border border-dblue rounded-xl px-6 py-4">
+            <div>
+              <p className="text-dblue font-semibold">Personal Information</p>
+              <p>Update your personal experience information</p>
+            </div>
             <form className="mt-8" onSubmit={handleSubmit}>
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div className="flex flex-col gap-2">
                   <label htmlFor="name" className="font-semibold">
-                    Full Name
+                    First Name
                   </label>
                   <input
                     type="text"
-                    placeholder="Vera"
+                    placeholder="Petr"
                     id="name"
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
+                    className="border border-dgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2"
                     aria-label="full-name"
                     autoComplete="off"
                     onChange={handleNameChange}
@@ -104,26 +111,25 @@ const MyProfile = () => {
                   )}
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="job-title" className="font-semibold">
-                    Job Tittle
+                  <label htmlFor="name" className="font-semibold">
+                    Second Name
                   </label>
                   <input
                     type="text"
-                    placeholder="UI Designer"
-                    id="job-title"
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
+                    placeholder="Adeleke"
+                    id="name"
+                    className="border border-dgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2"
+                    aria-label="full-name"
+                    autoComplete="off"
+                    onChange={handleNameChange}
+                    maxLength="100"
+                    value={nameValue}
                   />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="contact" className="font-semibold">
-                    Phone
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="0 123 456 7890"
-                    id="contact"
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
-                  />
+                  {nameErrorMessage && (
+                    <small className="text-red">
+                      {nameErrorMessage}
+                    </small>
+                  )}
                 </div>
                 <div className="flex flex-col gap-2">
                   <label htmlFor="email" className="font-semibold">
@@ -135,11 +141,42 @@ const MyProfile = () => {
                     id="email"
                     value={emailValue}
                     onChange={handleEmailChange}
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
+                    className="border border-dgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2"
                   />
                    {emailErrorMessage && <small className="text-red">{emailErrorMessage}</small>}
                 </div>
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="contact" className="font-semibold">
+                    Phone
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="0 123 456 7890"
+                    id="contact"
+                    className="border border-dgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2"
+                  />
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
 
+        <form className="mt-8" onSubmit={handleSubmit}>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+               
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="job-title" className="font-semibold">
+                    Job Tittle
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="UI Designer"
+                    id="job-title"
+                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
+                  />
+                </div>
+                
+                
                 <div className="flex flex-col gap-2">
                   <label htmlFor="website" className="font-semibold">
                     Website
@@ -275,9 +312,6 @@ const MyProfile = () => {
                 Save
               </button>
             </form>
-          </section>
-        </div>
-        {/* profile section ends here */}
 
         {/* social network section starts here */}
         <section className="card mt-8">
