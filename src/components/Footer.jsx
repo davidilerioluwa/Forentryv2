@@ -2,7 +2,7 @@ import React from 'react';
 function Footer() {
   return (
     <footer>
-      <section className='bg-dblue text-white flex flex-col gap-5 px-8 py-6 text-center xxs:text-xs sm:text-sm md:text-base'>
+      <section className='bg-dblue border border-dblue text-white flex flex-col gap-5 px-8 py-6 text-center xxs:text-xs sm:text-sm md:text-base'>
       
         <div className='flex gap-4 justify-center'>
           <p>We value your privacy</p>
