@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { BsArrowUp } from "react-icons/bs";
+import profileImage from "../../assets/profileimage.svg";
 import state from "../../store/state";
 import { useSnapshot } from "valtio";
 
@@ -37,7 +37,6 @@ const MyProfile = () => {
     e.preventDefault();
     // Add your social network saving logic here
   };
-  
 
   const handleNameChange = (e) => {
     setNameValue(e.target.value);
@@ -45,52 +44,68 @@ const MyProfile = () => {
       setNameErrorMessage("");
     }
   };
-  
+
   const handleEmailChange = (e) => {
     setEmailValue(e.target.value);
     if (e.target.value.trim() !== "") {
       setEmailErrorMessage("");
     }
   };
-  
 
   return (
     <section className="flex justify-center align-center pt-5">
       <div className="w-11/12 mx-auto">
         <div>
           <div>
-            <h1 className="text-4xl font-semibold mb-4">My Profile!</h1>
-            <p className="mb-8">Ready to jump back in?</p>
+            <h1 className="text-4xl text-dblue font-semibold mb-4">
+              My Profile!
+            </h1>
+            <p className="mb-8">Update your Profile</p>
           </div>
 
-          {/* profile section starts here */}
-          <section className="card">
-            <p className="text-xl font-semibold mb-4">My Profile</p>
-            <div className="flex gap-4">
-              <div className="hover:border-dgray border border-lgray border-dashed border-2 w-60 h-40 rounded-md flex flex-col justify-center align-center">
-                <div>
-                  <BsArrowUp className="mx-auto text-xl mb-2 text-dgray " />
-                </div>
-                <p className="text-center text-dgray">Browse Logo</p>
+          {/* update profile section */}
+          <section>
+            <div className="bg-white border border-dblue rounded-xl px-6 py-4 flex justify-between xxs:flex-col sm:flex-row xxs:gap-4 sm:gap-0">
+              <div className="flex gap-8">
+                <img src={profileImage} alt="" />
+                <span>
+                  <p className="text-dblue">Petr Xander</p>
+                  <p className="text-dgray text-xs md:text-sm">
+                    Backend Developer
+                  </p>
+                </span>
               </div>
-              <p className="text-dgray my-auto">
-                Max file size is 1MB, Minimum dimension: 330x300. And suitable
-                files are .jpg & .png
-              </p>
+              <div className="my-auto">
+                <button className="mr-4 bg-dblue p-2 text-white rounded-md text-xs md:text-sm">
+                  Upload new picture
+                </button>
+                <button className="bg-black p-2 text-white rounded-md text-xs md:text-sm">
+                  Remove
+                </button>
+              </div>
             </div>
-            <hr className="text-lgray mt-8" />
+          </section>
+        </div>
 
+        <section className="mt-8">
+          <div className="bg-white border border-dblue rounded-xl px-6 py-4">
+            <div>
+              <p className="text-dblue font-semibold text-xl">
+                Personal Information
+              </p>
+              <p>Update your personal experience information</p>
+            </div>
             <form className="mt-8" onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div className="flex flex-col gap-2">
                   <label htmlFor="name" className="font-semibold">
-                    Full Name
+                    First Name
                   </label>
                   <input
                     type="text"
-                    placeholder="Vera"
+                    placeholder="Petr"
                     id="name"
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
+                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2"
                     aria-label="full-name"
                     autoComplete="off"
                     onChange={handleNameChange}
@@ -98,32 +113,27 @@ const MyProfile = () => {
                     value={nameValue}
                   />
                   {nameErrorMessage && (
-                    <small className="text-red">
-                      {nameErrorMessage}
-                    </small>
+                    <small className="text-red">{nameErrorMessage}</small>
                   )}
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="job-title" className="font-semibold">
-                    Job Tittle
+                  <label htmlFor="name" className="font-semibold">
+                    Second Name
                   </label>
                   <input
                     type="text"
-                    placeholder="UI Designer"
-                    id="job-title"
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
+                    placeholder="Adeleke"
+                    id="name"
+                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2"
+                    aria-label="full-name"
+                    autoComplete="off"
+                    onChange={handleNameChange}
+                    maxLength="100"
+                    value={nameValue}
                   />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="contact" className="font-semibold">
-                    Phone
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="0 123 456 7890"
-                    id="contact"
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
-                  />
+                  {nameErrorMessage && (
+                    <small className="text-red">{nameErrorMessage}</small>
+                  )}
                 </div>
                 <div className="flex flex-col gap-2">
                   <label htmlFor="email" className="font-semibold">
@@ -135,9 +145,77 @@ const MyProfile = () => {
                     id="email"
                     value={emailValue}
                     onChange={handleEmailChange}
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
+                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2"
                   />
-                   {emailErrorMessage && <small className="text-red">{emailErrorMessage}</small>}
+                  {emailErrorMessage && (
+                    <small className="text-red">{emailErrorMessage}</small>
+                  )}
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="contact" className="font-semibold">
+                    Phone
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="0 123 456 7890"
+                    id="contact"
+                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2"
+                  />
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        {/* profession information */}
+        <section className="mt-8">
+          <div className="bg-white border border-dblue rounded-xl px-6 py-4">
+            <div>
+              <p className="text-dblue font-semibold text-xl">
+                Profession Information
+              </p>
+              <p>Update your professional experience information</p>
+            </div>
+            <form className="mt-8" onSubmit={handleSubmit}>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="job-title" className="font-semibold">
+                    Job Tittle
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Backend Developer"
+                    id="job-title"
+                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="experience" className="font-semibold">
+                    Experience
+                  </label>
+                  <input
+                    type="number"
+                    placeholder="2"
+                    id="experience"
+                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="job-type" className="font-semibold">
+                    Job Type
+                  </label>
+                  <select
+                    name="jpb-type"
+                    id="job-type"
+                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2"
+                  >
+                    <option value="Remote">Remote</option>
+                    <option value="Hybrid">Hybrid</option>
+                    <option value="On-site">On-site</option>
+                  </select>
+                  <small>you can select more than one option</small>
                 </div>
 
                 <div className="flex flex-col gap-2">
@@ -148,68 +226,71 @@ const MyProfile = () => {
                     type="text"
                     placeholder="www.vera.com"
                     id="website"
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
-                  />
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="flex flex-col gap-2">
-                    <label htmlFor="current-salary" className="font-semibold">
-                      Current Salary($)
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="40-70k"
-                      id="current-salary"
-                      className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
-                    />
-                  </div>
-
-                  <div className="flex flex-col gap-2">
-                    <label htmlFor="expected-salary" className="font-semibold">
-                      Expected Salary($)
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="40 - 70k"
-                      id="expected-salary"
-                      className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
-                    />
-                  </div>
-                </div>
-
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="experience" className="font-semibold">
-                    Experience
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="5 - 10 Years"
-                    id="experience"
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
-                  />
-                </div>
-
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="age" className="font-semibold">
-                    Age
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="2 -27 Years"
-                    id="age"
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
+                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2"
                   />
                 </div>
 
                 <div className="flex flex-col gap-2">
                   <label htmlFor="educational-levels" className="font-semibold">
-                    Educational Levels
+                    Educational Level
+                  </label>
+                  <select
+                    name="educational-level"
+                    id="educational-level"
+                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2"
+                  >
+                    <option value="High School Diploma or Equivalent">
+                      High School Diploma or Equivalent
+                    </option>
+                    <option value="Associate's Degree">
+                      Associate's Degree
+                    </option>
+                    <option value="Bachelor's Degree">Bachelor's Degree</option>
+                    <option value="Master's Degree">Master's Degree</option>
+                    <option value="Doctoral Degree">Doctoral Degree</option>
+                    <option value="Professional Certification or License">
+                      Professional Certification or License
+                    </option>
+                    <option value="Vocational or Trade School Certificate">
+                      Vocational or Trade School Certificate
+                    </option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="course-of-study" className="font-semibold">
+                    Course of Study
                   </label>
                   <input
                     type="text"
-                    placeholder="Certificate"
-                    id="educational-levels"
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
+                    placeholder="Physical Science"
+                    id="course-of-study"
+                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="current-salary" className="font-semibold">
+                    Current Salary($)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="$200"
+                    id="current-salary"
+                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="expected-salary" className="font-semibold">
+                    Expected Salary($)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="$200"
+                    id="expected-salary"
+                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2"
                   />
                 </div>
 
@@ -221,50 +302,32 @@ const MyProfile = () => {
                     type="text"
                     placeholder="English, Turkish"
                     id="languages"
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
+                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2"
                   />
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="categories" className="font-semibold">
-                    Categories($)
-                  </label>
-                  <select
-                    name=""
-                    id="categories"
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
-                  >
-                    <option value="digital">Digital & Creative</option>
-                    <option value="software">Software Engineering</option>
-                  </select>
-                </div>
-                <div className="flex flex-col gap-2">
                   <label htmlFor="search-and-listing" className="font-semibold">
-                    Allow in Searh & Listing
+                    Profile Visibily
                   </label>
                   <select
                     name=""
                     id="searh-and-listing"
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
+                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                   >
                     <option value="Yes">Yes</option>
                     <option value="No">No</option>
                   </select>
+                  <small>show profile in search</small>
                 </div>
               </div>
+
               <div className="mt-8">
-                <p className="font-semibold">Description</p>
-                <div className="bg-lgray rounded-md p-5 mt-4 text-dgray">
+                <p className="font-semibold">Professional summary</p>
+                <div className="border border-lgray rounded-md p-5 mt-4 text-dgray h-40">
                   <p className="leading-8">
-                    spent several years working lon the sheep on Wall street.
-                    Had moderate sucess investing in Yugo's on Wall Street.
-                    Managed a small buying and selling Pogo sticks for farmers.
-                    Spent several years licensing licorice in West Palm Beach,
-                    FL. Developed several new methods for working it banjos in
-                    the aftermarket. Spent a weekend importing banjos in West
-                    Palm Beach, FL. In this position, the Software Engineer
-                    collaborates with Evention's Development team to
-                    continuously enhance our
+                    Describe yourself briefly (e.g. what interets your about
+                    your Job)
                   </p>
                 </div>
               </div>
@@ -275,13 +338,87 @@ const MyProfile = () => {
                 Save
               </button>
             </form>
-          </section>
-        </div>
-        {/* profile section ends here */}
+          </div>
+        </section>
+
+        {/* contact information section starts here */}
+        <section className="mt-8">
+          <div className="bg-white border border-dblue rounded-xl px-6 py-4">
+            <div>
+              <p className="text-dblue font-semibold text-xl">
+                Contact Information
+              </p>
+              <p>Update your contact information</p>
+            </div>
+
+            <form action="" className="mt-8">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="address" className="font-semibold">
+                    Home Address
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="329 Queensberry Street"
+                    id="address"
+                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="zip-code" className="font-semibold">
+                    Zip Code
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="500782"
+                    id="zip-code"
+                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="city" className="font-semibold">
+                    State
+                  </label>
+                  <select
+                    name="city"
+                    id="city"
+                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
+                  >
+                    <option value="">Melbourne</option>
+                    <option value="">Lagos</option>
+                  </select>
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="country" className="font-semibold">
+                    Country
+                  </label>
+                  <select
+                    name=""
+                    id="country"
+                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
+                  >
+                    <option value="">Australia</option>
+                    <option value="">Nigeria</option>
+                  </select>
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+        {/* contact information section ends here */}
 
         {/* social network section starts here */}
-        <section className="card mt-8">
-          <p className="text-xl font-semibold mb-4">Social Network</p>
+        <section className="mt-8 mb-8">
+          <div className="bg-white border border-dblue rounded-xl px-6 py-4">
+          <div>
+            <p className="text-dblue font-semibold text-xl">
+              Profession Information
+            </p>
+            <p>Update your professional experience information</p>
+          </div>
 
           <form action="" className="mt-8" onSubmit={handleSocialSubmit}>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -293,7 +430,7 @@ const MyProfile = () => {
                   type="text"
                   placeholder=" https://www.facebook.com/creativeslayerofficial"
                   id="facebook"
-                  className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
+                  className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                 />
               </div>
               <div className="flex flex-col gap-2">
@@ -304,7 +441,7 @@ const MyProfile = () => {
                   type="text"
                   placeholder="https://twitter.com/creativeslayer123"
                   id="twitter"
-                  className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
+                  className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                 />
               </div>
               <div className="flex flex-col gap-2">
@@ -315,7 +452,7 @@ const MyProfile = () => {
                   type="text"
                   placeholder="https://www.facebook.com/creativeslayerofficial"
                   id="linkedin"
-                  className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
+                  className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                 />
               </div>
               <div className="flex flex-col gap-2">
@@ -326,7 +463,7 @@ const MyProfile = () => {
                   type="text"
                   placeholder="https://www.instagram.com/creativeslayer_official"
                   id="instagram"
-                  className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
+                  className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                 />
               </div>
             </div>
@@ -337,102 +474,9 @@ const MyProfile = () => {
               Save
             </button>
           </form>
+          </div>
         </section>
         {/* social network section ends here */}
-
-        {/* contact information section starts here */}
-        <section className="card mt-8 mb-8">
-          <p className="text-xl font-semibold mb-4">Contact Information</p>
-
-          <form action="" className="mt-8">
-            <div className="grid grid-cols-1 gap-6">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="country" className="font-semibold">
-                    Country
-                  </label>
-                  <select
-                    name=""
-                    id="country"
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
-                  >
-                    <option value="">Australia</option>
-                    <option value="">Nigeria</option>
-                  </select>
-                </div>
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="city" className="font-semibold">
-                    City
-                  </label>
-                  <select
-                    name=""
-                    id="city"
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
-                  >
-                    <option value="">Melbourne</option>
-                    <option value="">Lagos</option>
-                  </select>
-                </div>
-              </div>
-              <div className="flex flex-col gap-2">
-                <label htmlFor="address" className="font-semibold">
-                  Complete Address
-                </label>
-                <input
-                  type="text"
-                  placeholder="329 Queensberry Street, North Melbourne VIC 3051, Australia."
-                  id="address"
-                  className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
-                />
-              </div>
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="map-address" className="font-semibold">
-                    Find on Map
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="329 Queensberry Street, North Melbourne VIC 3051, Australia."
-                    id="map-address"
-                    className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
-                  />
-                </div>
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                  <div className="flex flex-col gap-2">
-                    <label htmlFor="map-latitude" className="font-semibold">
-                      Latitude
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="Melbourne"
-                      id="map-latitude"
-                      className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
-                    />
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <label htmlFor="map-longitude" className="font-semibold">
-                      Latitude
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="Melbourne"
-                      id="map-longitude"
-                      className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
-                    />
-                  </div>
-                </div>
-              </div>
-              <div>
-                <input
-                  type="search"
-                  className="rounded-md bg-lgray text-dgray focus:outline-dblue focus:bg-transparent p-2 placeholder:text-dblue"
-                  placeholder="Search Location"
-                />
-              </div>
-            </div>
-          </form>
-        </section>
-        {/* contact information section ends here */}
       </div>
     </section>
   );
