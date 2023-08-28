@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-// import profileImage from "../../assets/profileimage.svg";
+import profileImage from "../../assets/profileImage.svg";
 import state from "../../store/state";
 import { useSnapshot } from "valtio";
 
@@ -67,7 +67,7 @@ const MyProfile = () => {
           <section>
             <div className="bg-white border border-dblue rounded-xl px-6 py-4 flex justify-between xxs:flex-col sm:flex-row xxs:gap-4 sm:gap-0">
               <div className="flex gap-8">
-                {/* <img src={profileImage} alt="" /> */}
+                <img src={profileImage} alt="" />
                 <span>
                   <p className="text-dblue">Petr Xander</p>
                   <p className="text-dgray text-xs md:text-sm">
