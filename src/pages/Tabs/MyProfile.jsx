@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import profileImage from "../../assets/profileimage.svg";
+import profileImage from "../../assets/profileImage.svg";
 import state from "../../store/state";
 import { useSnapshot } from "valtio";
 
