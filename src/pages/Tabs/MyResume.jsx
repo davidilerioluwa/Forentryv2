@@ -3,7 +3,7 @@ import state from "../../store/state";
 import { useSnapshot } from "valtio";
 import UpdateProfile from "../../components/UpdateProfile";
 import Doc from "../../assets/doc-round_svgrepo.com.svg";
-import { BsEye, BsThreeDotsVertical} from "react-icons/bs";
+import { BsEye, BsThreeDotsVertical } from "react-icons/bs";
 import { BiEditAlt } from "react-icons/bi";
 
 const MyResume = () => {
@@ -15,8 +15,37 @@ const MyResume = () => {
     };
   }, []);
 
+  // This is function renders skills for skill section
+  const Skills = () => {
+    return (
+      <div className="gap-4 mt-4 grid grid-cols-3 sm:grid-cols-4 md:flex">
+        <span className="border border-dblue px-4 md:px-6 py-2 rounded-md text-center">
+          Agile
+        </span>
+        <span className="border border-dblue px-4 md:px-6 py-2 rounded-md text-center">
+          C#
+        </span>
+        <span className="border border-dblue px-4 md:px-6 py-2 rounded-md text-center">
+          Java
+        </span>
+        <span className="border border-dblue px-4 md:px-6 py-2 rounded-md text-center">
+          HTML
+        </span>
+        <span className="border border-dblue px-4 md:px-6 py-2 rounded-md text-center">
+          UI/UX
+        </span>
+        <span className="border border-dblue px-4 md:px-6 py-2 rounded-md text-center">
+          Leadership
+        </span>
+        <span className="border border-dblue px-4 md:px-6 py-2 rounded-md text-center">
+          Python
+        </span>
+      </div>
+    );
+  };
+
   return (
-    <section className="flex justify-center align-center pt-5">
+    <section className="flex justify-center align-center pt-5 pb-8">
       <div className="w-11/12 mx-auto">
         <div>
           <div>
@@ -97,50 +126,98 @@ const MyResume = () => {
           <section className="mt-8">
             <div className="bg-white border border-dblue rounded-xl px-6 py-4">
               <div>
-                <p className="text-dblue font-semibold text-xl">Resume Highlights</p>
-                <p>Update Qualifications and Skills to match job and employers to find you</p>
+                <p className="text-dblue font-semibold text-xl">
+                  Resume Highlights
+                </p>
+                <p>
+                  Update Qualifications and Skills to match job and employers to
+                  find you
+                </p>
               </div>
-              
-             <div className="mt-8">
-              <div className="flex justify-between">
-                <p className="font-semibold">Education</p>
-                <small className="text-dblue font-semibold">Add Education</small>
-              </div>
-              <div className="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-2">
-                <div className="bg-lgray border border-dblue rounded-md p-4 flex justify-between">
-                  <span>
-                  <p className="font-semibold">Bachelor's Degree</p>
-                  <small>Computer Engineering</small>
-                  </span>
-                  <span className="my-auto">
-                    <BiEditAlt className="text-xl"/>
-                  </span>
-                </div>
-                <div className="bg-lgray border border-dblue rounded-md p-4 flex justify-between">
-                  <span>
-                  <p className="font-semibold">Master's Degree</p>
-                  <small>Computer Engineering</small>
-                  </span>
-                  <span className="my-auto">
-                    <BiEditAlt className="text-xl"/>
-                  </span>
-                </div>
-              </div>
-             </div>
-             <hr className="mt-4"/>
 
-             <div className="flex justify-between mt-4">
+              <div className="mt-8">
+                <div className="flex justify-between">
+                  <p className="font-semibold">Education</p>
+                  <small className="text-dblue font-semibold">
+                    Add Education
+                  </small>
+                </div>
+                <div className="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-2">
+                  <div className="bg-lgray border border-dblue rounded-md p-4 flex justify-between">
+                    <span>
+                      <p className="font-semibold text-sm">Bachelor's Degree</p>
+                      <small>Computer Engineering</small>
+                    </span>
+                    <span className="my-auto">
+                      <BiEditAlt />
+                    </span>
+                  </div>
+                  <div className="bg-lgray border border-dblue rounded-md p-4 flex justify-between">
+                    <span>
+                      <p className="font-semibold text-sm">Master's Degree</p>
+                      <small>Computer Engineering</small>
+                    </span>
+                    <span className="my-auto">
+                      <BiEditAlt />
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <hr className="mt-6 text-lgray" />
+
+              <div className="flex justify-between mt-8">
                 <p className="font-semibold">Skills</p>
                 <small className="text-dblue font-semibold">Add Skills</small>
               </div>
-              <div className="flex gap-4">
-                <span className="border border-dblue p-2 rounded-md">Agile</span>
-                <span className="border border-dblue p-2 rounded-md">C#</span>
-                <span className="border border-dblue p-2 rounded-md">Java</span>
-                <span className="border border-dblue p-2 rounded-md">HTML</span>
-                <span className="border border-dblue p-2 rounded-md">UI/UX</span>
-                <span className="border border-dblue p-2 rounded-md">Leadership</span>
-                <span className="border border-dblue p-2 rounded-md">Python</span>
+              <Skills />
+              <hr className="mt-6 text-lgray" />
+              <div className="mt-8">
+                <div className="flex justify-between">
+                  <p className="font-semibold">Work Experience</p>
+                  <small className="text-dblue font-semibold">
+                    Add Work Experience
+                  </small>
+                </div>
+                <div className="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-2">
+                  <div className="bg-lgray border border-dblue rounded-md p-4 flex justify-between">
+                    <span>
+                      <p className="font-semibold text-sm">Bachelor's Degree</p>
+                      <small>Computer Engineering</small>
+                    </span>
+                    <span className="my-auto">
+                      <BiEditAlt />
+                    </span>
+                  </div>
+                  <div className="bg-lgray border border-dblue rounded-md p-4 flex justify-between">
+                    <span>
+                      <p className="font-semibold text-sm">Master's Degree</p>
+                      <small>Computer Engineering</small>
+                    </span>
+                    <span className="my-auto">
+                      <BiEditAlt />
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <hr className="mt-6 text-lgray" />
+
+              <div className="mt-8">
+                <div className="flex justify-between">
+                  <p className="font-semibold">Certifications</p>
+                  <small className="text-dblue font-semibold">
+                    Add Certifications
+                  </small>
+                </div>
+              </div>
+              <hr className="mt-6 text-lgray" />
+
+              <div className="mt-8 mb-8">
+                <div className="flex justify-between">
+                  <p className="font-semibold">Languages</p>
+                  <small className="text-dblue font-semibold">
+                    Add Languages
+                  </small>
+                </div>
               </div>
             </div>
           </section>
