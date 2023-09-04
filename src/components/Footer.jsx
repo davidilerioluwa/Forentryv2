@@ -1,31 +1,23 @@
-import React from 'react';
-import { AiOutlineTwitter, AiOutlineLinkedin } from 'react-icons/ai';
-import {BsFacebook} from "react-icons/bs"
-import { Link } from 'react-router-dom';
+import React from "react";
 function Footer() {
   return (
-    <footer  className=' '>
-      <section className='flex  flex-col md:flex-row text-dblue  px-8 py-6 md:px-12 gap-2 md:gap-8 w-full md:items-center justify-between border-y border-lgray'>
-        <div>
-          <p>Best platform to search for your entry level jobs </p>
+    <footer>
+      <section className="bg-dblue border border-dblue text-white flex flex-col gap-5 px-8 py-6 text-center xxs:text-xs sm:text-sm md:text-base">
+        <div className="flex gap-4 justify-center">
+          <p>We value your privacy</p>
+          <a href="#" className="border-b">
+            Read Policy
+          </a>
         </div>
-
-        <div className='flex text-3xl gap-10 '>
-            <AiOutlineTwitter />
-            <AiOutlineLinkedin />
-            <BsFacebook/>
+        <div className="flex gap-4 justify-center">
+          <a href="#">Terms and Conditions</a>
+          <a href="#">contact Us</a>
+          <a href="#">Job Posting Policy</a>
+          <a href="#">Report a Problem</a>
         </div>
-        <div className='flex gap-2 md:items-center flex-col md:flex-row text-sm' >
-            <Link>Jobs</Link>
-            <span className='w-1 h-1 bg-dblue rounded-full hidden md:inline'></span>
-            <Link>Contact Us</Link>
-        </div>
+        <div>ForEntry 2023&copy;</div>
       </section>
-      {/* <footer className='py-2 md:h-12 flex text-dgray'>
-        <p className='m-auto'>2023 forEntry. All rights reserved</p>
-      </footer> */}
     </footer>
   );
 }
-
 export default Footer;
