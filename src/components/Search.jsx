@@ -1,45 +1,42 @@
-import React from 'react';
-import { FaSearch, FaSearchLocation } from 'react-icons/fa';
-import {AiOutlineSearch,AiOutlineSliders} from "react-icons/ai"
+import React from "react";
+import { BsSliders } from "react-icons/bs";
 
 function Search() {
   return (
-    <section className='w-full  bg-dblue drop-shadow-lg relative z-10 p-4 md:p-8 lg:p-8 rounded-md'>
+    <section className="w-full bg-dblue drop-shadow-lg relative z-10 p-4 rounded-md">
       <form
-        action=''
-        className='flex bg-white flex-row  gap-3 lg:w-4/5 mx-auto p-3 rounded-lg'
+        action=""
+        className="flex bg-white flex-row gap-3 lg:w-4/5 mx-auto p-3 rounded-lg"
       >
-        <div className='flex items-center w-full  bg-white rounded-md md:p-4 '>
-            <label className='text-3xl md:text-5xl text-dblue'> <AiOutlineSliders/> </label>
-            <input
-              type='text'
-              className='lg:p-2 lg:h-10 w-full outline-0  p-1 text-xs lg:text-xl '
-              placeholder='Job title, keywords, company, department'
-            />
+        <div className="flex items-center w-full bg-white rounded-md md:p2 ">
+          <div className="text-3xl bg-dblue p-2 md:text-5xl text-white">
+            {" "}
+            <BsSliders />{" "}
           </div>
-          <div className=' border-l-2 border-lgray hidden md:inline'>
-            
-          </div>
-          <div className='flex items-center w-full bg-white rounded-md md:p-4 hidden md:flex'>
-            <label
-              htmlFor=''
-              className='  md:text-2xl text-dblue  '
-            >
-              {/* <FaSearchLocation /> */}
-            </label>
-            <input
-              type='text'
-              className='lg:p-2 lg:h-10 w-full outline-0 p-1 text-xs lg:text-xl'
-              placeholder='Location'
-            />
-          </div>
+          <input
+            type="text"
+            className="ml-2 lg:p-2 lg:h-10 w-full outline-0  p-1 text-xs lg:text-sm"
+            placeholder="Enter Job title, keywords or company name"
+          />
+        </div>
+        <div className=" border-l-2 border-lgray hidden md:inline"></div>
+        <div className="flex items-center w-full bg-white rounded-md md:p-4 hidden md:flex">
+          <span className="md:text-2xl text-dblue">
+          
+          </span>
+          <input
+            type="text"
+            className="lg:p-2 lg:h-10 w-full outline-0 p-1 text-xs lg:text-xl"
+            placeholder="Location"
+          />
+        </div>
 
-          <button
-            type='submit'
-            className='bg-dblue hover:bg-lblue py-2.5 w-40 md:w-80 rounded-md text-sm md:text-md  text-white'
-          >
-            Find Jobs
-          </button>
+        <button
+          type="submit"
+          className="bg-dblue hover:bg-lblue py-2.5 w-40 md:w-80 rounded-md text-sm md:text-md  text-white"
+        >
+          Find Jobs
+        </button>
       </form>
     </section>
   );
