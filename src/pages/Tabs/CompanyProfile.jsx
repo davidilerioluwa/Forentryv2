@@ -80,7 +80,7 @@ const CompanyProfile = () => {
                     <p className="text-xs font-semibold">
                       People’s Culture since 2015
                     </p>
-                    <div class=" border-l-2 border-black mx-2 hidden md:inline"></div>
+                    <div className=" border-l-2 border-black mx-2 hidden md:inline"></div>
                     <span>
                       <IoLocationOutline />
                     </span>
@@ -159,20 +159,17 @@ const CompanyProfile = () => {
                 </div>
               </div>
               <div className="flex flex-col gap-2">
-                  <label htmlFor="contact" className="font-semibold">
-                    Company Description
-                  </label>
-                  <div className="border border-lgray rounded-md p-5 mt-4 text-dgray h-40">
-                  <p className="leading-8">
-                    People's culture since 2015
-                  </p>
+                <label htmlFor="contact" className="font-semibold">
+                  Company Description
+                </label>
+                <div className="border border-lgray rounded-md p-5 mt-4 text-dgray h-40">
+                  <p className="leading-8">People's culture since 2015</p>
                 </div>
-                </div>
+              </div>
             </form>
           </div>
         </section>
 
-      
         {/* contact information section starts here */}
         <section className="mt-8">
           <div className="bg-white border border-dblue rounded-xl px-6 py-4">
@@ -247,7 +244,7 @@ const CompanyProfile = () => {
           <div className="bg-white border border-dblue rounded-xl px-6 py-4">
             <div>
               <p className="text-dblue font-semibold text-xl">
-               Social Media Information
+                Social Media Information
               </p>
               <p>Update your Company's social media information</p>
             </div>
