@@ -1,35 +1,38 @@
 import React from 'react'
+// import petr from "images/person1.jpg"
 
 import {BiBriefcase,BiNotification,BiBookmark,BiMessageAltDetail} from "react-icons/bi";
 
 const Notifications = () => {
 
     const notifications=()=>{
-       const arr= [1,2,3,4,5,6]
-
-       const notis=arr.map((notification,index)=>(
-        <div key={index}>
-            <p className='flex gap-2 items-center'>
-                <span className='text-green bg-lgreen p-2 rounded-md'><BiBriefcase/> </span>
-                <span>
-                    <span className='font-bold'>John Doe</span>
-                    <span className='text-dgray'> applied for a job</span>
-                    <span className='text-green'> Front End Developer</span>
-                </span>
-            </p>
-        </div>
-        ))
         return(
-            <div className='flex flex-col gap-6'>
-                {notis}
+            <div className='text-xs flex flex-col gap-2 '>
+                <div className='p-2 bg-lgray rounded-md flex gap-2 items-center'>
+                    <div className=''><img className=' rounded-full w-8 h-8' src="/images/person1.jpg"/></div>
+                    <div className='flex flex-col'>
+                        <span>Petr Naskovich Applied sent an application</span>
+                        <span className='text-xs text-dgray'>Senior Front End Developer</span>
+                    </div>
+                </div>
+                <div className='p-2 bg-lgray rounded-md flex gap-2 items-center'>
+                    <div className='h-6 w-8 rounded-md bg-dblue'></div>
+                    <span>You have 20 unread messages</span>
+                </div>
+
             </div>
         )
 
     }
   return (
-    <div className='bg-white pt-16 px-6 relative'>
-        <h3 className='font-bold absolute top-6'>Notifications</h3>
-        {notifications()}
+    <div className='bg-white relative'>
+        <span className='flex justify-between'>
+            <h3 className='font-bold top-6'>Notifications</h3>
+            <span>See all</span>
+        </span>
+        <div className='p-2'>
+            {notifications()}
+        </div>
     </div>
   )
 }

@@ -1,12 +1,15 @@
 import React, { useEffect } from 'react'
 import { useSnapshot } from 'valtio'
 import TopTabs from '../../components/dashboardComponents/TopTabs';
+import Completeness from "../../components/dashboardComponents/Completeness"
 import Linechart from '../../components/dashboardComponents/Linechart';
 import Notifications from '../../components/dashboardComponents/Notifications';
-import JobsApplied from '../../components/dashboardComponents/JobsApplied';
+import ProfileVisits from '../../components/dashboardComponents/ProfileVisits';
 import state from '../../store/state'
-import Completeness from '../../components/dashboardComponents/Completeness';
-import LastApplied from '../../components/dashboardComponents/LastApplied';
+import CurrentJobs from '../../components/dashboardComponents/CurrentJobs';
+import ProfileViews from '../../components/dashboardComponents/ProfileViews';
+import MatchingProfile from '../../components/dashboardComponents/MatchingProfile';
+
 
 
 
@@ -20,17 +23,23 @@ const Dashboard = () => {
 
   return (
     <div
-    //  className='p-4 gap-5 lg:grid lg:grid-cols-2'
+     className='grid grid-cols-3 gap-3 p-4'
      >
-      <div className='flex flex-col xl:grid  xl:grid-cols-3 gap-2  p-4'>
+      <div className='col-span-2 flex flex-col gap-2'>
        <TopTabs/>
-       <Completeness/>
+       <div className=' bg-white p-4 rounded-md flex flex-col gap-3'>
+        <ProfileVisits/>
+        <CurrentJobs/>
+       </div>
       </div>
-       <div className=' flex flex-col xl:grid  xl:grid-cols-3 gap-2  p-4'>
-          <Linechart/>
+       <div className='bg-white h-full p-3 rounded-md flex flex-col gap-2'>
+        <Notifications/>
+        <Completeness/>
+        <ProfileViews/>
+        <MatchingProfile/>
+          {/* <Linechart/>
           {snap.accountType==="employer" && <LastApplied/>}
-          {/* <Notifications/> */}
-          {snap.accountType==="candidate" && <JobsApplied/>}
+          {snap.accountType==="candidate" && <JobsApplied/>} */}
        </div>
        
     </div>
