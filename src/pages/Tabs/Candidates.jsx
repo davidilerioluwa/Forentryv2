@@ -16,13 +16,53 @@ const candidates = () => {
               <button className='bg-dblue text-white px-2 xs:px-4 py-2 rounded-md text-xs md:text-md'>Search</button>
           </div>
       </div>
-      <div className=' p-4 rounded-md flex flex-wrap md:grid grid-cols-2 gap-4'>
-        <ApplicationsComponents/>
-        <ApplicationsComponents/>
-        <ApplicationsComponents/>
-        <ApplicationsComponents/>
-        <ApplicationsComponents/>
-        <ApplicationsComponents/>
+      <div className='w-full  p-4'>
+        <div className='bg-dblue mb-2 rounded-md text-white p-3 flex justify-between items-center'>
+          <h3 className='text-xs font-bold'>Role - Senior Front-End Developer</h3>
+          <div className='flex gap-3'>
+            <button  className='text-xs border border-white p-1 rounded-md'>View Applications</button>
+            <span>E</span>
+            <span>s</span>
+            <span>b</span>
+            <span>D</span>
+          </div>
+        </div>
+        <div className=' rounded-md flex flex-wrap md:grid grid-cols-2 gap-4'>
+          <ApplicationsComponents/>
+          <ApplicationsComponents/>
+        </div>
+      </div>
+      <div className='w-full  p-4'>
+        <div className='bg-dblue mb-2 rounded-md text-white p-3 flex justify-between items-center'>
+          <h3 className='text-xs font-bold'>Role - Senior Backend-End Developer</h3>
+          <div className='flex gap-3'>
+            <button  className='text-xs border border-white p-1 rounded-md'>View Applications</button>
+            <span>E</span>
+            <span>s</span>
+            <span>b</span>
+            <span>D</span>
+          </div>
+        </div>
+        <div className=' rounded-md flex flex-wrap md:grid grid-cols-2 gap-4'>
+          <ApplicationsComponents/>
+          <ApplicationsComponents/>
+        </div>
+      </div>
+      <div className='w-full  p-4'>
+        <div className='bg-dblue mb-2 rounded-md text-white p-3 flex justify-between items-center'>
+          <h3 className='text-xs font-bold'>Role - Senior Designer</h3>
+          <div className='flex gap-3'>
+            <button  className='text-xs border border-white p-1 rounded-md'>View Applications</button>
+            <span>E</span>
+            <span>s</span>
+            <span>b</span>
+            <span>D</span>
+          </div>
+        </div>
+        <div className=' rounded-md flex flex-wrap md:grid grid-cols-2 gap-4'>
+          <ApplicationsComponents/>
+          <ApplicationsComponents/>
+        </div>
       </div>
    </div>
 </div>
