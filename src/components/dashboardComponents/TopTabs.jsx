@@ -49,7 +49,7 @@ const Hired=()=>{
           <span className='font-bold text-xs'>Hired</span>
         </span>
       </div>
-      <span className='text-dblue text-xs flex p-1 items-center bg-yellow rounded-md'> See Details <BsArrowUpRight/></span>
+      <span className='text-dblue text-xs flex p-1 items-center bg-lyellow rounded-md'> See Details <BsArrowUpRight/></span>
     </Link>
   )
 }

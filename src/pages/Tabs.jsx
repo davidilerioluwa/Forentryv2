@@ -7,7 +7,7 @@ const Tabs = () => {
 
   },[])
   return (
-    <div className=' bg-vlblue '>
+    <div className=' bg-lgray '>
       <div className='hidden lg:block px-4 '>
         <DropDown position={"fixed mt-[16px] "}/>
       </div>
