@@ -1,6 +1,7 @@
 const chats=[
     {
         name:"John Doe",
+        role:"Backend Developer",
         id:1,
         messages:[
             {sender:"me", message:"hello",time:"2 mins"},
@@ -12,6 +13,7 @@ const chats=[
     },
     {
         name:"James Bond",
+        role:"Frontend Developer",
         id:2,
         messages:[
             {sender:"me", message:"hello",time:"20 mins"},
@@ -23,6 +25,7 @@ const chats=[
     },
     {
         name:"Elliot Anderson",
+        role:"Backend Developer",
         id:3,
         messages:[
             {sender:"me", message:"hello",time:"22 mins"},
@@ -34,6 +37,7 @@ const chats=[
     },
     {
         name:"Will Smith",
+        role:"UI/UX Designer",
         id:4,
         messages:[
             {sender:"me", message:"hello",time:"2 hours"},
@@ -45,6 +49,7 @@ const chats=[
     },
     {
         name:"Jessica Jones",
+        role:"Cloud Engineer",
         id:5,
         messages:[
             {sender:"me", message:"hello",time:"3 days"},
