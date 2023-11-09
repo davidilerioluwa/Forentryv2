@@ -4,7 +4,7 @@ import {BsTrash3,BsEye} from "react-icons/bs"
 
 const ApplicationsComponent = () => {
   return (
-    <div className='flex flex-col p-3 w-full  gap-4 rounded-md bg-white text-xs border border-dblue'>
+  <div className='flex flex-col p-3 w-full  gap-4 rounded-md bg-white text-xs border border-dblue'>
       <div className='flex gap-2'>
         <div className='bg-dblue w-10 h-10 rounded-full '></div>
         <div className='flex flex-col gap-1'>

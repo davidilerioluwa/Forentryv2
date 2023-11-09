@@ -7,15 +7,15 @@ import state from '../../store/state';
 
 const CreatedJobs=()=>{
   return(
-    <Link to="/tabs/company-jobs" className='flex flex-col bg-white rounded-md p-5 justify-between items-start cursor-pointer border-b-8 border-dblue md:w-60 lg:w-52' >
+    <Link to="/tabs/company-jobs" className='flex md:flex-col bg-white rounded-md p-4 md:p-1.5 xl:p-5 justify-between items-start cursor-pointer drop-shadow-lg md:border-b-8 border-dblue md:w-60 lg:w-52' >
     <span className='flex justify-between w-full items-center'>
       <span className=' bg-dblue rounded-full p-3 border border-white '>
-        <BiBriefcase className='text-white text-3xl font-bold'/>
+        <BiBriefcase className='text-white text-lg xl:text-3xl font-bold'/>
       </span>
-      <span className='text-dblue text-xs flex p-1 items-center'> See Details <BsArrowUpRight/></span>
+      <span className='text-dblue text-xs flex p-1 items-center hidden md:inline'> See Details <BsArrowUpRight/></span>
     </span>
     <span className='flex flex-col'>
-      <span className='text-dblue text-3xl text-left font-bold'>1501</span>
+      <span className='text-dblue text-lg xl:text-3xl text-right md:text-left font-bold'>1501</span>
       <span>Applicants </span>
     </span>
   </Link>
@@ -23,15 +23,15 @@ const CreatedJobs=()=>{
 }
 const Interviews=()=>{
   return(
-    <Link to="/tabs/company-jobs" className='flex flex-col bg-white rounded-md p-5 justify-between items-start cursor-pointer border-b-8 border-lblue md:w-60 lg:w-52' >
+    <Link to="/tabs/company-jobs" className='flex md:flex-col bg-white rounded-md p-4 md:p-1.5 xl:p-5 justify-between items-start cursor-pointer drop-shadow-lg md:border-b-8 border-lblue md:w-60 lg:w-52' >
     <span className='flex justify-between w-full items-center'>
       <span className=' bg-lblue rounded-full p-3 border border-white '>
-        <BiUser className='text-white text-3xl font-bold'/>
+        <BiUser className='text-white text-lg xl:text-3xl font-bold'/>
       </span>
-      <span className='text-dblue text-xs flex p-1 items-center'> See Details <BsArrowUpRight/></span>
+      <span className='text-dblue text-xs flex p-1 items-center hidden md:inline'> See Details <BsArrowUpRight/></span>
     </span>
     <span className='flex flex-col'>
-      <span className='text-lblue text-3xl text-left font-bold'>901</span>
+      <span className='text-lblue text-lg xl:text-3xl text-right md:text-left font-bold'>901</span>
       <span>Interviews </span>
     </span>
   </Link>
@@ -39,33 +39,33 @@ const Interviews=()=>{
 }
 const Hired=()=>{
   return(
-    <Link className='flex justify-between w-64 items-center bg-white p-4 rounded-md h-fit'>
-      <div className='flex items-center gap-2'>
-        <span className='bg-dblue text-white p-2 rounded-full w-8 h-8'>
-          <BiUser className='w-full h-full text-2xl'/>
+    <Link className='flex justify-between w-full md:w-48 xl:w-64 items-center bg-white p-4 md:p-2 rounded-md h-fit drop-shadow-lg'>
+      <div className='flex items-center justify-between md:justify-start gap-2 w-full md:w-fit'>
+        <span className='bg-dblue text-white p-2 rounded-full w-10 h-10'>
+          <BiUser className='w-full h-full text-10xl'/>
         </span>
-        <span className='flex flex-col text-left gap-2'>
+        <span className='flex flex-col text-right md:text-left gap-2'>
           <span className='text-dblue'>621</span>
           <span className='font-bold text-xs'>Hired</span>
         </span>
       </div>
-      <span className='text-dblue text-xs flex p-1 items-center bg-lyellow rounded-md'> See Details <BsArrowUpRight/></span>
+      <span className='text-dblue text-xs flex p-1 items-center bg-lyellow rounded-md hidden md:inline'> See Details <BsArrowUpRight/></span>
     </Link>
   )
 }
 const Messages=()=>{
   return(
-    <Link className='flex justify-between w-64 items-center bg-white p-4 rounded-md h-fit'>
-      <div className='flex items-center gap-2'>
-        <span className='bg-lgray text-lblue p-2 rounded-full w-8 h-8'>
-          <BiMessageAltDetail className='w-full h-full text-2xl'/>
+    <Link className='flex justify-between w-full md:w-48 xl:w-64 items-center bg-white p-4 md:p-2 rounded-md h-fit drop-shadow-lg'>
+      <div className='flex items-center justify-between md:justify-start gap-2 w-full md:w-fit'>
+        <span className='bg-lgray text-lblue p-2 rounded-full w-10 h-10'>
+          <BiMessageAltDetail className='w-full h-full text-10xl'/>
         </span>
-        <span className='flex flex-col text-left gap-2'>
+        <span className='flex flex-col text-right md:text-left gap-2'>
           <span className='text-lblue'>621</span>
           <span className='font-bold text-xs'>Messages</span>
         </span>
       </div>
-      <span className='text-dblue text-xs flex p-1 items-center bg-vlblue rounded-md'> See Details <BsArrowUpRight/></span>
+      <span className='text-dblue text-xs flex p-1 items-center bg-vlblue rounded-md hidden md:inline'> See Details <BsArrowUpRight/></span>
     </Link>
   )
 }
@@ -140,7 +140,7 @@ const TopTabs = () => {
   const snap=useSnapshot(state)
   return (
     <div  className='text-red-100 col-span-2'>
-     <div className='w-full flex flex-col md:flex-row justify-around   gap-5 text-right'>
+     <div className='w-full flex flex-col md:flex-row justify-around   gap-2 text-right'>
 
      {snap.accountType==="employer" && <CreatedJobs/>}
       {snap.accountType==="employer" && <Interviews/>}

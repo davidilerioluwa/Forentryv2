@@ -23,16 +23,15 @@ const Dashboard = () => {
 
   return (
     <div
-     className='grid grid-cols-3 gap-3 p-4'
-     >
-      <div className='col-span-2 flex flex-col gap-2'>
+     className='grid sm:grid-cols-2 md:grid-cols-12 xl:grid-cols-3 gap-3 p-4 bg-lgray'>
+      <div className='md:col-span-7 xl:col-span-2 flex flex-col gap-2'>
        <TopTabs/>
        <div className=' bg-white p-4 rounded-md flex flex-col gap-3'>
         <ProfileVisits/>
         <CurrentJobs/>
-       </div>
       </div>
-       <div className='bg-white h-full p-3 rounded-md flex flex-col gap-2'>
+      </div>
+       <div className='bg-white h-full p-3 rounded-md flex flex-col gap-2 md:col-span-5 xl:col-span-1'>
         <Notifications/>
         <Completeness/>
         <ProfileViews/>

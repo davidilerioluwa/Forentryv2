@@ -12,7 +12,7 @@ const SavedResume = () => {
       },[])
   return (
     <div className=' md:p-4'>
-        <div className='drop-shadow-xl  rounded-md '>
+      <div className='drop-shadow-xl  rounded-md '>
         <div className='p-2 gap-4 md:gap-20 lg:gap-32 xl:gap-40 md:p-2 py-4 flex flex-col md:flex-row justify-center md:justify-start items-center text-vdblue '>
           <div className='flex flex-col'>
             <h2 className='text-xl md:text-2xl font-bold  text-center md:text-left'>Candidates</h2>
@@ -25,16 +25,16 @@ const SavedResume = () => {
               </div>
               <button className='bg-dblue text-white px-2 xs:px-4 py-2 rounded-md text-xs md:text-md'>Search</button>
           </div>
+        </div>
+        <div className=' py-4 rounded-md flex flex-wrap md:grid grid-cols-2 gap-4'>
+            <ViewResumeCard/>
+            <ViewResumeCard/>
+            <ViewResumeCard/>
+            <ViewResumeCard/>
+            <ViewResumeCard/>
+            <ViewResumeCard/>
+        </div>
       </div>
-          <div className=' py-4 rounded-md flex flex-wrap md:grid grid-cols-2 gap-4'>
-            <ViewResumeCard/>
-            <ViewResumeCard/>
-            <ViewResumeCard/>
-            <ViewResumeCard/>
-            <ViewResumeCard/>
-            <ViewResumeCard/>
-          </div>
-       </div>
     </div>
   )
 }

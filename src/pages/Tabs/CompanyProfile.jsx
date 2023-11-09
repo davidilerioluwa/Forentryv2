@@ -6,7 +6,8 @@ import EditCompanyDescription from "../../components/companyProfile/EditCompanyD
 import EditCompanyDetails from "../../components/companyProfile/EditCompanyDetails"
 import {BsSearch} from "react-icons/bs"
 import CompanyInformation from '../../components/companyProfile/CompanyInformation'
-
+import ContactInformation from '../../components/companyProfile/ContactInformation'
+import SocialMediaInformation from '../../components/companyProfile/SocialMediaInformation'
 
 const CompanyProfile = () => {
     const [showEditContactDetails,setShowEditContactDetails]=useState(false)
@@ -43,7 +44,12 @@ const CompanyProfile = () => {
             </div>
         </div>
         <CompanyInformation/>
-
+        <ContactInformation/>
+        <SocialMediaInformation/>
+        <div className='w-full p-2 flex justify-between'>
+            <button className='bg-dblue text-white p-1 px-3 rounded-md '>Save</button>
+            <button className='border border-dblue text-dblue p-1 px-3 rounded-md'>Cancel</button>
+        </div>
     </div>
   )
 }

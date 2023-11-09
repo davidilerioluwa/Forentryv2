@@ -8,14 +8,14 @@ const Notifications = () => {
     const notifications=()=>{
         return(
             <div className='text-xs flex flex-col gap-2 '>
-                <div className='p-2 bg-lgray rounded-md flex gap-2 items-center'>
+                <div className='p-2 bg-white drop-shadow-md md:bg-lgray rounded-md flex gap-2 items-center'>
                     <div className=''><img className=' rounded-full w-8 h-8' src="/images/person1.jpg"/></div>
                     <div className='flex flex-col'>
                         <span>Petr Naskovich Applied sent an application</span>
                         <span className='text-xs text-dgray'>Senior Front End Developer</span>
                     </div>
                 </div>
-                <div className='p-2 bg-lgray rounded-md flex gap-2 items-center'>
+                <div className='p-2 bg-white drop-shadow-md md:bg-lgray rounded-md flex gap-2 items-center'>
                     <div className='h-6 w-8 rounded-md bg-dblue'></div>
                     <span>You have 20 unread messages</span>
                 </div>

@@ -11,7 +11,7 @@ const state=proxy({
     benefits:{}
   },
   activeChat:1,
-  
+  showFooter:true,
 
 })
 export default state

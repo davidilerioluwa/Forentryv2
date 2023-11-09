@@ -19,7 +19,7 @@ function Navbar() {
 
   return (
     <header className='h-20 bg-gradient-to-r from-white via-vlblue to-white'>
-      <nav className='flex w-full fixed top-0 h-20 bg-white border-b-1 border-dblue shadow-md z-20 bg-clip-padding backdrop-filter backdrop-blur- bg-opacity-50'>
+      <nav className='flex w-full fixed top-0 h-20 bg-white border-b-1 border-dblue shadow-md z-20 bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-20'>
         <div className='flex justify-between items-center w-5/6 mx-auto '>
           <AiOutlineMenu
             className='text-xl md:hidden text-dblue'
