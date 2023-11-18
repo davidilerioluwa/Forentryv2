@@ -1,5 +1,5 @@
 import React from 'react'
-// import petr from "images/person1.jpg"
+import { BsEnvelopeFill } from 'react-icons/bs';
 
 import {BiBriefcase,BiNotification,BiBookmark,BiMessageAltDetail} from "react-icons/bi";
 
@@ -16,7 +16,7 @@ const Notifications = () => {
                     </div>
                 </div>
                 <div className='p-2 bg-white drop-shadow-md md:bg-lgray rounded-md flex gap-2 items-center'>
-                    <div className='h-6 w-8 rounded-md bg-dblue'></div>
+                    <span className='text-dblue text-3xl'><BsEnvelopeFill /></span>
                     <span>You have 20 unread messages</span>
                 </div>
 

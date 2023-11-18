@@ -26,11 +26,11 @@ const Messages = () => {
               <button className='bg-dblue text-white px-2 xs:px-4 py-2 rounded-md text-xs md:text-md'>Search</button>
           </div>
         </div>
-        <div className=' flex  flex-col h-full md:grid grid-cols-12 gap-2 xl:gap-4 md:p-4 items-center justify-center hidden md:inline'>
+        <div className='hidden  sm:grid h-full   grid-cols-12 gap-2 xl:gap-4 sm:p-2 md:p-4 items-center justify-center'>
           <ChatList setDisplay={setDisplay}/>
           <Chat setDisplay={setDisplay}/>
         </div>
-        <div className=' flex  flex-col md:grid grid-cols-12 gap-2 xl:gap-4 md:p-4 items-center justify-center md:hidden'>
+        <div className='sm:hidden '>
           {display==="chatList" && <ChatList setDisplay={setDisplay}/>}
           {display==="chat" && <Chat setDisplay={setDisplay}/>}
         </div>
