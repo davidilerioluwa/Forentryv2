@@ -10,13 +10,17 @@ const Messages = () => {
   const snap=useSnapshot(state)
   useEffect(()=>{
     state.tab="messages"
-    return(()=>{state.tab=""})
+    state.showNavbar=false
+    return(()=>{
+      state.tab="",
+      state.showNavbar=true
+  })
   },[])
   const [display,setDisplay]=useState("chatList")
   return (
     // a custom class "messagesTab" was created here
     <div className='messagesTab h-screen  flex flex-col'>
-        <div className='bg-white rounded-md md:p-4 md:mx-4 mt-4 gap-4 md:gap-20 lg:gap-32 xl:gap-40 md:p-2 py-4 flex flex-col md:flex-row justify-center md:justify-start items-center text-vdblue '>
+        <div className={`bg-white rounded-md md:p-4 md:mx-4 md:mt-4 gap-4 md:gap-20 lg:gap-32 xl:gap-40 md:p-2 py-4 flex flex-col md:flex-row justify-center md:justify-start items-center text-vdblue ${display==="chat"?"hidden sm:flex":""} `}>
           <h2 className='text-xl md:text-2xl font-bold  text-center md:text-left'>Messages</h2>
           <div className='flex gap-2 bg-white border-2 border-dblue p-1  items-center text-2xl rounded-md text-dblue w-fit'>
               <div className='flex gap-2 items-center'>

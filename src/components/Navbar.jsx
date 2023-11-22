@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AiOutlineUser, AiOutlineMenu, AiFillCaretDown } from 'react-icons/ai';
 import { BiLogIn } from 'react-icons/bi';
@@ -17,8 +17,10 @@ function Navbar() {
 
   const snap=useSnapshot(state)
 
+ 
+
   return (
-    <header className='h-20 bg-gradient-to-r from-white via-vlblue to-white'>
+    <header className={`h-20 bg-gradient-to-r from-white via-vlblue to-white ${snap.showNavbar?"":"hidden"}`}>
       <nav className='flex w-full fixed top-0 h-20 bg-white border-b-1 border-dblue shadow-md z-20 bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-20'>
         <div className='flex justify-between items-center w-5/6 mx-auto '>
           <AiOutlineMenu
