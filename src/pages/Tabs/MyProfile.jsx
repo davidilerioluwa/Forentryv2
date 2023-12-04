@@ -137,12 +137,15 @@ const MyProfile = () => {
                   <label htmlFor="contact" className="font-semibold">
                     Phone
                   </label>
+                  <div className="flex items-center  border border-lgray  rounded-md">
+                  <label className="bg-lgray p-3">+234</label>
                   <input
                     type="text"
-                    placeholder="0 123 456 7890"
+                    placeholder="8029383838"
                     id="contact"
-                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2"
+                    className="p-3 focus:outline-dblue focus:bg-transparent w-full"
                   />
+                  </div>
                 </div>
               </div>
             </form>
@@ -244,7 +247,7 @@ const MyProfile = () => {
                   <label htmlFor="course-of-study" className="font-semibold">
                     Course of Study
                   </label>
-                  <input
+                 <input
                     type="text"
                     placeholder="Physical Science"
                     id="course-of-study"
@@ -256,24 +259,30 @@ const MyProfile = () => {
                   <label htmlFor="current-salary" className="font-semibold">
                     Current Salary($)
                   </label>
+                  <div className="flex items-center border border-lgray rounded-md">
+                    <span className="bg-lgray p-3">$</span>
                   <input
                     type="text"
-                    placeholder="$200"
+                    placeholder="200"
                     id="current-salary"
-                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2"
+                    className="focus:outline-dblue focus:bg-transparent p-3"
                   />
+                  </div>
                 </div>
 
                 <div className="flex flex-col gap-2">
                   <label htmlFor="expected-salary" className="font-semibold">
                     Expected Salary($)
                   </label>
+                  <div className="flex items-center border border-lgray rounded-md">
+                    <span className="bg-lgray p-3">$</span>
                   <input
                     type="text"
-                    placeholder="$200"
+                    placeholder="200"
                     id="expected-salary"
-                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2"
+                    className="focus:outline-dblue focus:bg-transparent p-3"
                   />
+                  </div>
                 </div>
 
                 <div className="flex flex-col gap-2">
@@ -346,17 +355,45 @@ const MyProfile = () => {
                     className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                   />
                 </div>
+                
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="apartment" className="font-semibold">
+                    Apartment Number
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Suite 2B"
+                    id="apartment"
+                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
+                  />
+                </div>
+                
+
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="street" className="font-semibold">
+                    Groove Street
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="329 Queensberry Street"
+                    id="street"
+                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
+                  />
+                </div>
 
                 <div className="flex flex-col gap-2">
                   <label htmlFor="zip-code" className="font-semibold">
                     Zip Code
                   </label>
+                  <div className="flex items-center border border-lgray rounded-md">
+                  <span className="bg-lgray p-3">CA</span>  
                   <input
                     type="text"
                     placeholder="500782"
                     id="zip-code"
-                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
+                    className="focus:outline-dblue focus:bg-transparent p-3 text-dgray"
                   />
+                  </div>
                 </div>
 
                 <div className="flex flex-col gap-2">
