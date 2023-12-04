@@ -486,7 +486,7 @@ const MyProfile = () => {
                 />
               </div>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-2">
             <button
               type="submit"
               className="rounded-md bg-dblue text-white p-2 w-40 h-12 mt-8"
@@ -495,7 +495,7 @@ const MyProfile = () => {
             </button>
             <button
               type="submit"
-              className="rounded-md border border-dblue  text-black p-2 w-40 h-12 mt-8"
+              className="rounded-md border border-dblue text-black p-2 w-40 h-12 mt-8"
             >
               Cancel
             </button>
