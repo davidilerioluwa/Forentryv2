@@ -34,11 +34,6 @@ const CompanyProfile = () => {
     }
   };
 
-  const handleSocialSubmit = (e) => {
-    e.preventDefault();
-    // Add your social network saving logic here
-  };
-
   const handleNameChange = (e) => {
     setNameValue(e.target.value);
     if (e.target.value.trim() !== "") {
@@ -56,6 +51,7 @@ const CompanyProfile = () => {
   return (
     <section className="flex justify-center align-center pt-5">
       <div className="w-11/12 mx-auto">
+        <form onSubmit={handleSubmit}>
         <div>
           <div>
             <h1 className="text-4xl text-dblue font-semibold mb-4">
@@ -108,7 +104,7 @@ const CompanyProfile = () => {
               </p>
               <p>Update Company information</p>
             </div>
-            <form className="mt-8 flex flex-col gap-6" onSubmit={handleSubmit}>
+            <div className="mt-8 flex flex-col gap-6">
               <div className="flex flex-col col-span-12 gap-2">
                 <label htmlFor="company-name" className="font-semibold">
                   Company Name
@@ -150,12 +146,15 @@ const CompanyProfile = () => {
                   <label htmlFor="contact" className="font-semibold">
                     Phone
                   </label>
-                  <input
-                    type="text"
-                    placeholder="0 123 456 7890"
-                    id="contact"
-                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2"
-                  />
+                  <div className="flex items-center border border-lgray rounded-md">
+                    <span className="bg-lgray p-3">+238</span>
+                    <input
+                      type="text"
+                      placeholder="8029383838"
+                      id="contact"
+                      className="focus:outline-dblue focus:bg-transparent p-3"
+                    />
+                  </div>
                 </div>
               </div>
               <div className="flex flex-col gap-2">
@@ -166,7 +165,7 @@ const CompanyProfile = () => {
                   <p className="leading-8">People's culture since 2015</p>
                 </div>
               </div>
-            </form>
+            </div>
           </div>
         </section>
 
@@ -180,7 +179,7 @@ const CompanyProfile = () => {
               <p>Update your company's contact information</p>
             </div>
 
-            <form action="" className="mt-8">
+            <div className="mt-8">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div className="flex flex-col gap-2">
                   <label htmlFor="address" className="font-semibold">
@@ -188,8 +187,35 @@ const CompanyProfile = () => {
                   </label>
                   <input
                     type="text"
-                    placeholder="329 Queensberry Street"
+                    name="address"
+                    placeholder="495 Groove Street"
                     id="address"
+                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="address" className="font-semibold">
+                    Apartment Number
+                  </label>
+                  <input
+                    type="text"
+                    name="address"
+                    placeholder="Suite 2B"
+                    id="address"
+                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="address" className="font-semibold">
+                    Street Name
+                  </label>
+                  <input
+                    type="text"
+                    name="street"
+                    placeholder="495 Queensberry Street"
+                    id="street"
                     className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                   />
                 </div>
@@ -198,49 +224,48 @@ const CompanyProfile = () => {
                   <label htmlFor="zip-code" className="font-semibold">
                     Zip Code
                   </label>
-                  <input
-                    type="text"
-                    placeholder="500782"
-                    id="zip-code"
-                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
-                  />
+                  <div className="flex items-center border border-lgray h-12 rounded-md">
+                    <span className="bg-lgray p-3">CA</span>
+                    <input
+                      type="text"
+                      placeholder="500782"
+                      id="zip-code"
+                      className="focus:outline-dblue focus:bg-transparent p-3 text-dgray"
+                    />
+                  </div>
                 </div>
 
                 <div className="flex flex-col gap-2">
                   <label htmlFor="city" className="font-semibold">
                     State
                   </label>
-                  <select
-                    name="city"
-                    id="city"
+                  <input
+                    name="state"
+                    id="state"
+                    placeholder="California"
                     className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
-                  >
-                    <option value="">Melbourne</option>
-                    <option value="">Lagos</option>
-                  </select>
+                  />
                 </div>
 
                 <div className="flex flex-col gap-2">
                   <label htmlFor="country" className="font-semibold">
                     Country
                   </label>
-                  <select
-                    name=""
+                  <input
+                    name="country"
                     id="country"
+                    placeholder="USA"
                     className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
-                  >
-                    <option value="">Australia</option>
-                    <option value="">Nigeria</option>
-                  </select>
+                  />
                 </div>
               </div>
-            </form>
+            </div>
           </div>
         </section>
         {/* contact information section ends here */}
 
         {/* social network section starts here */}
-        <section className="mt-8 mb-8">
+        <section className="mt-8">
           <div className="bg-white border border-dblue rounded-xl px-6 py-4">
             <div>
               <p className="text-dblue font-semibold text-xl">
@@ -249,7 +274,7 @@ const CompanyProfile = () => {
               <p>Update your Company's social media information</p>
             </div>
 
-            <form action="" className="mt-8" onSubmit={handleSocialSubmit}>
+            <div className="mt-8">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div className="flex flex-col gap-2">
                   <label htmlFor="linkedin" className="font-semibold">
@@ -296,24 +321,25 @@ const CompanyProfile = () => {
                   />
                 </div>
               </div>
-              <div className="flex justify-between">
-                <button
-                  type="submit"
-                  className="rounded-md bg-dblue text-white p-2 w-40 h-12 mt-8"
-                >
-                  Save
-                </button>
-                <button
-                  type="submit"
-                  className="rounded-md border border-dblue  text-black p-2 w-40 h-12 mt-8"
-                >
-                  Cancel
-                </button>
-              </div>
-            </form>
+            </div>
           </div>
         </section>
         {/* social network section ends here */}
+        <div className="flex justify-between mb-8">
+          <button
+            type="submit"
+            className="rounded-md bg-dblue text-white p-2 w-40 h-12 mt-8"
+          >
+            Save
+          </button>
+          <button
+            type="submit"
+            className="rounded-md border border-dblue  text-black p-2 w-40 h-12 mt-8"
+          >
+            Cancel
+          </button>
+        </div>
+        </form>
       </div>
     </section>
   );
