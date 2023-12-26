@@ -13,14 +13,6 @@ const Chat = ({setDisplay}) => {
     const [text,setText]=useState("")
     const [refresh,setRefresh]=useState(true)
     const chat=chats.find((chat)=>chat.id===snap.activeChat)
-    useEffect(()=>{
-      if(window.innerWidth<=640){
-        state.showNavbar=false
-      }
-      return(()=>{
-        state.showNavbar=true
-    })
-    },[])
     
     const Message=({chat})=>{
             return(

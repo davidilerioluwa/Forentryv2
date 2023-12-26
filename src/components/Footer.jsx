@@ -3,7 +3,6 @@ import { useSnapshot } from 'valtio';
 import state from '../store/state';
 function Footer() {
   const snap=useSnapshot(state)
-  console.log(snap.showFooter);
   return (
     <footer className={` ${snap.showFooter?"":"hidden"}`}>
       <section className='bg-dblue border border-dblue text-white flex flex-col gap-5 px-8 py-6 text-center xxs:text-xs sm:text-sm md:text-base'>

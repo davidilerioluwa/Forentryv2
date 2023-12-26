@@ -6,9 +6,7 @@ const ChatListComponent = ({border,setDisplay,chatDetails}) => {
     const snap=useSnapshot(state)
     const chatLength=chatDetails.messages.length
     const lastMessage =chatDetails.messages[chatLength-1]
-    console.log(lastMessage.time);
    const role=chatDetails.role
-   console.log(role);
   return (
             <div onClick={()=>{
                 setDisplay?setDisplay("chat"):"";
