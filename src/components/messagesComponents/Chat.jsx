@@ -13,12 +13,14 @@ const Chat = ({setDisplay}) => {
     const [text,setText]=useState("")
     const [refresh,setRefresh]=useState(true)
     const chat=chats.find((chat)=>chat.id===snap.activeChat)
-    // state.h[0].j="p"
-    // console.log(snap.h[0]);
-    // useEffect(() => {
-    //   state.chats[snap.activeChat]="j"
-    //   console.log(state.chats);
-    // }, [])
+    useEffect(()=>{
+      if(window.innerWidth<=640){
+        state.showNavbar=false
+      }
+      return(()=>{
+        state.showNavbar=true
+    })
+    },[])
     
     const Message=({chat})=>{
             return(
@@ -27,6 +29,7 @@ const Chat = ({setDisplay}) => {
                 </span>)
     }
   return ( 
+
     // a custom class "chat" was applied here,refer to the app.css file for full details
     <div  className='chat  flex flex-col justify-between w-full h-full col-span-6 xl:col-span-7   rounded-md drop-shadow-xl '>
         <div className='flex justify-between w-full items-center drop-shadow-xl h-20% bg-white rounded-md border-b border-vlblue p-2 xs:p-4'>

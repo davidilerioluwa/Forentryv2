@@ -8,6 +8,7 @@ import {BsSearch} from "react-icons/bs"
 import CompanyInformation from '../../components/companyProfile/CompanyInformation'
 import ContactInformation from '../../components/companyProfile/ContactInformation'
 import SocialMediaInformation from '../../components/companyProfile/SocialMediaInformation'
+import { CiMenuKebab } from "react-icons/ci"
 
 const CompanyProfile = () => {
     const [showEditContactDetails,setShowEditContactDetails]=useState(false)
@@ -19,26 +20,27 @@ const CompanyProfile = () => {
         return(()=>{state.tab=""})
       },[])
   return (
-    <div className='p-3 xs:p-4  flex flex-col gap-2'>
-        <div className=' p-4 gap-4 md:gap-20 lg:gap-32 xl:gap-40 md:p-2 py-4 flex flex-col md:flex-row justify-center md:justify-start items-center text-vdblue '>
-          <div className='flex flex-col'>
-            <h2 className='text-xl md:text-2xl font-bold  text-center md:text-left'>Company Profile</h2>
+    <div className='sm:p-4  flex flex-col gap-2'>
+      <div className=' p-4 gap-4 md:gap-20 lg:gap-32 xl:gap-40 md:p-2 py-4 flex flex-col md:flex-row justify-center md:justify-start items-center text-vdblue '>
+          <div className='flex flex-col text-left w-full'>
+            <h2 className='text-md sm:text-xl md:text-2xl font-bold md:text-left'>Company Profile</h2>
             <span>update profile</span>
           </div>
       </div>
-      <div className='flex justify-between items-center bg-white rounded-md p-2 border border-dblue'>
+      <div className='flex justify-between items-center bg-white rounded-md p-2 sm:border border-dblue'>
             <div className='flex gap-2'>
                 <div className='bg-black text-white rounded-full w-12 h-12 text-center flex items-center justify-center p-2'><span>dyson</span></div>
                 <div className='flex flex-col'>
                     <span className='text-dblue font-bold'>Dyson Outsourcing Limited</span>
-                    <div className='flex gap-2 text-xs'>
+                    <div className='flex sm:gap-2 text-xs flex-col sm:flex-row'>
                         <span>Peoples culture since 2015</span>
-                        <span>|</span>
+                        <span className='hidden sm:inline'>|</span>
                         <span>Los Angeles, USA</span>
                     </div>
                 </div>
             </div>
-            <div className='flex gap-2 text-xs'>
+            <div className='font-bold sm:hidden'><CiMenuKebab/></div>
+            <div className=' hidden sm:flex gap-2 text-xs '>
                 <span className='text-white bg-dblue p-2 rounded-md'>upload new picture</span>
                 <span className='text-white bg-black p-2 rounded-md'>Remove</span>
             </div>
