@@ -20,7 +20,7 @@ function Navbar({Show}) {
 //  console.log(dontShow);
 
   return (
-    <header className={`h-16 bg-gradient-to-r from-white via-vlblue to-white ${snap.showNavbar?"":"hidden"}`}>
+    <header className={`h-16 bg-gradient-to-r from-white via-vlblue to-white ${snap.showNavbar?"":"hidden sm:block"}`}>
       <nav className='flex w-full fixed top-0 h-16 bg-white border-b-1 border-dblue shadow-md z-20 bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-20'>
         <div className='flex justify-between items-center w-5/6 mx-auto '>
           <AiOutlineMenu

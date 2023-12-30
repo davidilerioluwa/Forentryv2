@@ -18,9 +18,9 @@ const JobDetails = ({jobId,id,jobPreviewDetails}) => {
     // console.log(details.salary);
   return (
     <div 
-    className={` h-fit bg-white rounded-md ${(id || jobPreviewDetails) ?"":"hidden"} border-lgray md:block sticky top-24 drop-shadow-lg `}>
+    className={` h-fit bg-white rounded-md ${(id || jobPreviewDetails) ?"":"hidden"} border-lgray md:block sticky top-16 drop-shadow-lg `}>
         {details && <div>
-            <div className='bosrder-b-2 border-lgray bg-white  p-8 drop-shadow-xl'>
+            <div className='bosrder-b-2 border-lgray bg-white  p-4 drop-shadow-xl'>
                 <div className='flex gap-2 items-center mb-3'>
                     <img className='w-16 h-16 rounded-full object-cover border border-vlblue' src={details.companyDetails.companyLogo}/>
                     <h2 className='text-2xl font-bold'>{details.jobTitle}</h2>
@@ -36,7 +36,7 @@ const JobDetails = ({jobId,id,jobPreviewDetails}) => {
             </div>
             <div 
             
-            className='md:overflow-y-auto p-5 md:h-[450px]'
+            className='md:overflow-y-auto p-5 md:h-[360px]'
             >
                <div>
                     <h2 className='font-bold text-xl'>Job Description</h2>
