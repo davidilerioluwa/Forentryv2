@@ -65,6 +65,9 @@ const EmployerDropdown=({tab})=>{
           <li onClick={()=>navigate("/tabs/dashboard")} className={`flex items-center justify-start gap-3 my-1 md:my-3 text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer ${tab==="dashboard"?"bg-dblue text-white":""}`}>
             <span onClick={()=>setOpenDropdown(false)}>Dashboard</span> <AiOutlineHome />
           </li>
+          <li onClick={()=>navigate("/tabs/candidates")} className={`flex items-center justify-start gap-3 my-1 md:my-3  text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer  ${tab==="candidates"?"bg-dblue text-white":""}`}>
+            <span>Candidates</span> <MdOutlineWorkspacePremium />
+          </li>
           <li onClick={()=>navigate("/tabs/companyProfile")} className={`flex items-center justify-start gap-3   text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer ${tab==="companyProfile"?"bg-dblue text-white":""}`}>
            <span onClick={()=>setOpenDropdown(false)}>Company Profile</span> <AiOutlineProfile />
           </li>
@@ -73,9 +76,6 @@ const EmployerDropdown=({tab})=>{
           </li>
           <li onClick={()=>navigate("/tabs/company-jobs")} className={`flex items-center justify-start gap-3 my-1 md:my-3  text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer ${tab==="companyJobs"?"bg-dblue text-white":""}`}>
             <span onClick={()=>setOpenDropdown(false)}>Company Jobs</span><MdOutlineAssuredWorkload />
-          </li>
-          <li onClick={()=>navigate("/tabs/applications")} className='flex items-center justify-start gap-3 my-1 md:my-3  text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer'>
-            <span>Applications</span> <MdOutlineWorkspacePremium />
           </li>
           <li onClick={()=>navigate("/tabs/messages")} className={` flex items-center justify-start gap-3 my-1 md:my-3 text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer ${tab==="messages"?"bg-dblue text-white":""}`}>
             <span>Messages</span> <MdOutlineMessage />
