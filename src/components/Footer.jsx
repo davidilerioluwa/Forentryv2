@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { useSnapshot } from 'valtio';
 import state from '../store/state';
@@ -9,22 +10,19 @@ function Footer() {
       
         <div className='flex gap-4 justify-center'>
           <p>We value your privacy</p>
-          <a href="#" className='border-b'>Read Policy</a>
+          <a href="#" className="border-b">
+            Read Policy
+          </a>
         </div>
-        <div className='flex gap-4 justify-center'>
+        <div className="flex gap-4 justify-center">
           <a href="#">Terms and Conditions</a>
           <a href="#">contact Us</a>
           <a href="#">Job Posting Policy</a>
           <a href="#">Report a Problem</a>
         </div>
-        <div>
-          forEntry 2023&copy;
-        </div>
-  
+        <div>ForEntry 2023&copy;</div>
       </section>
-    
     </footer>
   );
 }
-
 export default Footer;

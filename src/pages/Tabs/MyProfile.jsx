@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import profileImage from "../../assets/profileImage.svg";
+import UpdateProfile from "../../components/UpdateProfile";
 import state from "../../store/state";
 import { useSnapshot } from "valtio";
 
@@ -65,25 +66,7 @@ const MyProfile = () => {
 
           {/* update profile section */}
           <section>
-            <div className="bg-white border border-dblue rounded-xl px-6 py-4 flex justify-between xxs:flex-col sm:flex-row xxs:gap-4 sm:gap-0">
-              <div className="flex gap-8">
-                <img src={profileImage} alt="" />
-                <span>
-                  <p className="text-dblue">Petr Xander</p>
-                  <p className="text-dgray text-xs md:text-sm">
-                    Backend Developer
-                  </p>
-                </span>
-              </div>
-              <div className="my-auto">
-                <button className="mr-4 bg-dblue p-2 text-white rounded-md text-xs md:text-sm">
-                  Upload new picture
-                </button>
-                <button className="bg-black p-2 text-white rounded-md text-xs md:text-sm">
-                  Remove
-                </button>
-              </div>
-            </div>
+          <UpdateProfile />
           </section>
         </div>
 
@@ -155,12 +138,15 @@ const MyProfile = () => {
                   <label htmlFor="contact" className="font-semibold">
                     Phone
                   </label>
+                  <div className="flex items-center  border border-lgray  rounded-md">
+                  <label className="bg-lgray p-3">+234</label>
                   <input
                     type="text"
-                    placeholder="0 123 456 7890"
+                    placeholder="8029383838"
                     id="contact"
-                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2"
+                    className="p-3 focus:outline-dblue focus:bg-transparent w-full"
                   />
+                  </div>
                 </div>
               </div>
             </form>
@@ -262,7 +248,7 @@ const MyProfile = () => {
                   <label htmlFor="course-of-study" className="font-semibold">
                     Course of Study
                   </label>
-                  <input
+                 <input
                     type="text"
                     placeholder="Physical Science"
                     id="course-of-study"
@@ -274,24 +260,30 @@ const MyProfile = () => {
                   <label htmlFor="current-salary" className="font-semibold">
                     Current Salary($)
                   </label>
+                  <div className="flex items-center border border-lgray rounded-md">
+                    <span className="bg-lgray p-3">$</span>
                   <input
                     type="text"
-                    placeholder="$200"
+                    placeholder="200"
                     id="current-salary"
-                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2"
+                    className="focus:outline-dblue focus:bg-transparent p-3"
                   />
+                  </div>
                 </div>
 
                 <div className="flex flex-col gap-2">
                   <label htmlFor="expected-salary" className="font-semibold">
                     Expected Salary($)
                   </label>
+                  <div className="flex items-center border border-lgray rounded-md">
+                    <span className="bg-lgray p-3">$</span>
                   <input
                     type="text"
-                    placeholder="$200"
+                    placeholder="200"
                     id="expected-salary"
-                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2"
+                    className="focus:outline-dblue focus:bg-transparent p-3"
                   />
+                  </div>
                 </div>
 
                 <div className="flex flex-col gap-2">
@@ -364,17 +356,45 @@ const MyProfile = () => {
                     className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                   />
                 </div>
+                
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="apartment" className="font-semibold">
+                    Apartment Number
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Suite 2B"
+                    id="apartment"
+                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
+                  />
+                </div>
+                
+
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="street" className="font-semibold">
+                    Groove Street
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="329 Queensberry Street"
+                    id="street"
+                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
+                  />
+                </div>
 
                 <div className="flex flex-col gap-2">
                   <label htmlFor="zip-code" className="font-semibold">
                     Zip Code
                   </label>
+                  <div className="flex items-center border border-lgray rounded-md">
+                  <span className="bg-lgray p-3">CA</span>  
                   <input
                     type="text"
                     placeholder="500782"
                     id="zip-code"
-                    className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
+                    className="focus:outline-dblue focus:bg-transparent p-3 text-dgray"
                   />
+                  </div>
                 </div>
 
                 <div className="flex flex-col gap-2">
@@ -422,14 +442,14 @@ const MyProfile = () => {
 
           <form action="" className="mt-8" onSubmit={handleSocialSubmit}>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="flex flex-col gap-2">
-                <label htmlFor="facebook" className="font-semibold">
-                  Facebook
+            <div className="flex flex-col gap-2">
+                <label htmlFor="linkedin" className="font-semibold">
+                  Linkedin
                 </label>
                 <input
                   type="text"
-                  placeholder=" https://www.facebook.com/creativeslayerofficial"
-                  id="facebook"
+                  placeholder="https://www.linkedin.com/creativeslayerofficial"
+                  id="linkedin"
                   className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                 />
               </div>
@@ -445,13 +465,13 @@ const MyProfile = () => {
                 />
               </div>
               <div className="flex flex-col gap-2">
-                <label htmlFor="linkedin" className="font-semibold">
-                  Linkedin
+                <label htmlFor="facebook" className="font-semibold">
+                  Github
                 </label>
                 <input
                   type="text"
-                  placeholder="https://www.facebook.com/creativeslayerofficial"
-                  id="linkedin"
+                  placeholder=" https://www.github.com/creativeslayerofficial"
+                  id="facebook"
                   className="border border-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray"
                 />
               </div>
@@ -467,12 +487,20 @@ const MyProfile = () => {
                 />
               </div>
             </div>
+            <div className="flex justify-between gap-2">
             <button
               type="submit"
               className="rounded-md bg-dblue text-white p-2 w-40 h-12 mt-8"
             >
               Save
             </button>
+            <button
+              type="submit"
+              className="rounded-md border border-dblue text-black p-2 w-40 h-12 mt-8"
+            >
+              Cancel
+            </button>
+            </div>
           </form>
           </div>
         </section>

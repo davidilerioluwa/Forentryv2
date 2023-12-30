@@ -1,8 +1,10 @@
 import React, { useEffect } from "react";
 import state from "../../store/state";
 import { useSnapshot } from "valtio";
-import { BsPlusLg, BsTrash3, BsPencil, BsArrowUp } from "react-icons/bs";
-import styles from "./MyResume.module.css";
+import UpdateProfile from "../../components/UpdateProfile";
+import Doc from "../../assets/doc-round_svgrepo.com.svg";
+import { BsEye, BsThreeDotsVertical } from "react-icons/bs";
+import { BiEditAlt } from "react-icons/bi";
 
 const MyResume = () => {
   const snap = useSnapshot(state);
@@ -12,315 +14,213 @@ const MyResume = () => {
       state.tab = "";
     };
   }, []);
+
+  // This is function renders skills for skill section
+  const Skills = () => {
+    return (
+      <div className="gap-4 mt-4 grid grid-cols-3 sm:grid-cols-4 md:flex">
+        <span className="border border-dblue px-4 md:px-6 py-2 rounded-md text-center">
+          Agile
+        </span>
+        <span className="border border-dblue px-4 md:px-6 py-2 rounded-md text-center">
+          C#
+        </span>
+        <span className="border border-dblue px-4 md:px-6 py-2 rounded-md text-center">
+          Java
+        </span>
+        <span className="border border-dblue px-4 md:px-6 py-2 rounded-md text-center">
+          HTML
+        </span>
+        <span className="border border-dblue px-4 md:px-6 py-2 rounded-md text-center">
+          UI/UX
+        </span>
+        <span className="border border-dblue px-4 md:px-6 py-2 rounded-md text-center">
+          Leadership
+        </span>
+        <span className="border border-dblue px-4 md:px-6 py-2 rounded-md text-center">
+          Python
+        </span>
+      </div>
+    );
+  };
+
   return (
     <section className="flex justify-center align-center pt-5 pb-8">
-      <div className="mx-2 sm:mx-0 sm:w-11/12 mx-auto">
+      <div className="w-11/12 mx-auto">
         <div>
           <div>
-            <h1 className="text-4xl font-semibold mb-4">My Resume!</h1>
-            <p className="mb-8">Ready to jump back in?</p>
+            <h1 className="text-4xl text-dblue font-semibold mb-4">
+              My Resume
+            </h1>
+            <p className="mb-8">Add and Update your Resume</p>
           </div>
+          {/* update profile image section */}
 
-          <form className="card">
-            <p className="text-xl font-semibold mb-4">My Profile</p>
-            <div className="flex flex-col gap-2">
-              <label htmlFor="search-and-listing" className="font-semibold">
-                Select your CV
-              </label>
-              <select
-                name=""
-                id="searh-and-listing"
-                className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray lg:w-3/6"
-              >
-                <option value="Yes">CV</option>
-              </select>
+          <section>
+            <UpdateProfile />
+          </section>
+
+          <section className="mt-8">
+            <div className="bg-white border border-dblue rounded-xl px-6 py-4">
+              <div>
+                <p className="text-dblue font-semibold text-xl">Added Resume</p>
+                <p>Update your personal experience information</p>
+              </div>
+              <div className="mt-4">
+                <div className="py-1 px-4 border border-dblue rounded-md flex justify-between">
+                  <div className="flex gap-4">
+                    <span>
+                      <img src={Doc} alt="" />
+                    </span>
+                    <span className="my-auto">
+                      <p>Petr_Xander_resume1.pdf</p>
+                      <small className="text-dgray">
+                        Added 24 August, 2023
+                      </small>
+                    </span>
+                  </div>
+                  <div className="flex gap-4 my-auto">
+                    <span>
+                      <BsEye />
+                    </span>
+                    <span>
+                      <BsThreeDotsVertical />
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div className="mt-4">
+                <div className="py-1 px-4 border border-dblue rounded-md flex justify-between">
+                  <div className="flex gap-4">
+                    <span>
+                      <img src={Doc} alt="" />
+                    </span>
+                    <span className="my-auto">
+                      <p>Petr_Xander_resume2.pdf</p>
+                      <small className="text-dgray">
+                        Added 14 August, 2023
+                      </small>
+                    </span>
+                  </div>
+                  <div className="flex gap-4 my-auto">
+                    <span>
+                      <BsEye />
+                    </span>
+                    <span>
+                      <BsThreeDotsVertical />
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div className="mt-8 flex justify-center gap-8">
+                <button className="bg-dblue p-2 text-white rounded-md text-xs md:text-sm">
+                  Upload new picture
+                </button>
+                <button className="bg-black p-2 text-white rounded-md text-xs md:text-sm">
+                  Remove
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section className="mt-8">
+            <div className="bg-white border border-dblue rounded-xl px-6 py-4">
+              <div>
+                <p className="text-dblue font-semibold text-xl">
+                  Resume Highlights
+                </p>
+                <p>
+                  Update Qualifications and Skills to match job and employers to
+                  find you
+                </p>
+              </div>
 
               <div className="mt-8">
-                <p className="font-semibold">Description</p>
-                <div className="bg-lgray rounded-md p-5 mt-4 text-dgray leading-8">
-                  <p>
-                    spent several years working lon the sheep on Wall street.
-                    Had moderate sucess investing in Yugo's on Wall Street.
-                    Managed a small buying and selling Pogo sticks for farmers.
-                    Spent several years licensing licorice in West Palm Beach,
-                    FL. Developed several new methods for working it banjos in
-                    the aftermarket. Spent a weekend importing banjos in West
-                    Palm Beach, FL. In this position, the Software Engineer
-                    collaborates with Evention's Development team to
-                    continuously enhance our
-                  </p>
+                <div className="flex justify-between">
+                  <p className="font-semibold">Education</p>
+                  <small className="text-dblue font-semibold">
+                    Add Education
+                  </small>
                 </div>
-              </div>
-
-              <div className="relative mt-10">
-                <div className="relative flex justify-between align-center sm:mb-5">
-                  <h4 className="font-semibold mb-4">Education</h4>
-                  <button className="text-dred flex justify-center align-center gap-2">
-                    <span className="rounded-full flex justify-center aign-center bg-vlred font-bold w-6 h-6">
-                      <BsPlusLg className="m-auto" />
+                <div className="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-2">
+                  <div className="bg-lgray border border-dblue rounded-md p-4 flex justify-between">
+                    <span>
+                      <p className="font-semibold text-sm">Bachelor's Degree</p>
+                      <small>Computer Engineering</small>
                     </span>
-                    <small>Add Education</small>
-                  </button>
-                </div>
-                <div className={styles.resume__block}>
-                  <div className={styles.inner}>
-                    <span className={`${styles.name} bg-lred text-dred`}>M</span>
-                    <div className="sm:flex sm:gap-8 sm:justify-between">
-                      <div>
-                        <h3 className="font-semibold">
-                          Bachelors in Fine Arts
-                        </h3>
-                        <span className="text-dred">Modern College</span>
-                      </div>
-                      <div className="flex gap-6 mt-2 sm:mt-0 justify-between">
-                        <span className="rounded-full bg-vlred h-6 px-4 text-dred">
-                          2012 - 2014
-                        </span>
-                        <div>
-                          <button className="mr-4 rounded-full bg-vlblue text-dblue h-8 w-8">
-                            <BsPencil className="mx-auto" />
-                          </button>
-                          <button className="mr-4 rounded-full bg-vlblue text-dblue h-8 w-8">
-                            <BsTrash3 className="mx-auto" />
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="text-dgray pt-10">
-                      <p>
-                        Lorem ipsum dolor, sit amet consectetur adipisicing
-                        elit. Autem necessitatibus labore amet! Harum qui quasi
-                        nam praesentium exercitationem unde natus, minima
-                        quisquam animi, aperiam, accusantium odit quaerat et?
-                        Doloribus, vitae!
-                      </p>
-                    </div>
+                    <span className="my-auto">
+                      <BiEditAlt />
+                    </span>
                   </div>
-                </div>
-
-                <div className={styles.resume__block}>
-                  <div>
-                    <span className={`${styles.name} bg-lred text-dred`}>H</span>
-                    <div className="pl-14 sm:flex sm:gap-8 sm:justify-between">
-                      <div>
-                        <h3 className="font-semibold">Computer Science</h3>
-                        <span className="text-dred">Havard Unversity</span>
-                      </div>
-                      <div className="flex gap-8 mt-2 sm:mt-0 justify-between">
-                        <span className="rounded-full bg-vlred h-6 px-4 text-dred">
-                          2008 - 2012
-                        </span>
-                        <div>
-                          <button className="mr-4 rounded-full bg-vlblue text-dblue h-8 w-8">
-                            <BsPencil className="mx-auto" />
-                          </button>
-                          <button className="mr-4 rounded-full bg-vlblue text-dblue h-8 w-8">
-                            <BsTrash3 className="mx-auto" />
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="pl-14 text-dgray pt-10">
-                      <p>
-                        Lorem ipsum dolor, sit amet consectetur adipisicing
-                        elit. Autem necessitatibus labore amet! Harum qui quasi
-                        nam praesentium exercitationem unde natus, minima
-                        quisquam animi, aperiam, accusantium odit quaerat et?
-                        Doloribus, vitae!
-                      </p>
-                    </div>
+                  <div className="bg-lgray border border-dblue rounded-md p-4 flex justify-between">
+                    <span>
+                      <p className="font-semibold text-sm">Master's Degree</p>
+                      <small>Computer Engineering</small>
+                    </span>
+                    <span className="my-auto">
+                      <BiEditAlt />
+                    </span>
                   </div>
                 </div>
               </div>
+              <hr className="mt-6 text-lgray" />
 
-              <div className="relative mt-14 work__experience">
-                <div className="relative flex justify-between align-center sm:mb-5">
-                  <h4 className="font-semibold mb-4">Work & Experience</h4>
-                  <button className="text-dred flex justify-center align-center gap-2">
-                    <span className="rounded-full flex justify-center aign-center bg-vlred font-bold w-6 h-6">
-                      <BsPlusLg className="m-auto" />
+              <div className="flex justify-between mt-8">
+                <p className="font-semibold">Skills</p>
+                <small className="text-dblue font-semibold">Add Skills</small>
+              </div>
+              <Skills />
+              <hr className="mt-6 text-lgray" />
+              <div className="mt-8">
+                <div className="flex justify-between">
+                  <p className="font-semibold">Work Experience</p>
+                  <small className="text-dblue font-semibold">
+                    Add Work Experience
+                  </small>
+                </div>
+                <div className="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-2">
+                  <div className="bg-lgray border border-dblue rounded-md p-4 flex justify-between">
+                    <span>
+                      <p className="font-semibold text-sm">Bachelor's Degree</p>
+                      <small>Computer Engineering</small>
                     </span>
-                    <small>Add Work</small>
-                  </button>
-                </div>
-                <div className={styles.resume__block}>
-                  <div className={styles.inner}>
-                    <span className={`${styles.name} bg-vlblue text-dblue`}>S</span>
-                    <div className="sm:flex sm:gap-8 sm:justify-between">
-                      <div>
-                        <h3 className="font-semibold">Product Designer</h3>
-                        <span className="text-dblue">Spotify Inc.</span>
-                      </div>
-                      <div className="flex gap-6 justify-between mt-2 sm:mt-0">
-                        <span className="rounded-full bg-vlblue text-dblue h-6 px-4">
-                          2012 - 2014
-                        </span>
-                        <div>
-                          <button className="mr-4 rounded-full bg-vlblue text-dblue h-8 w-8">
-                            <BsPencil className="mx-auto" />
-                          </button>
-                          <button className="mr-4 rounded-full bg-vlblue text-dblue h-8 w-8">
-                            <BsTrash3 className="mx-auto" />
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="text-dgray pt-10">
-                      <p>
-                        Lorem ipsum dolor, sit amet consectetur adipisicing
-                        elit. Autem necessitatibus labore amet! Harum qui quasi
-                        nam praesentium exercitationem unde natus, minima
-                        quisquam animi, aperiam, accusantium odit quaerat et?
-                        Doloribus, vitae!
-                      </p>
-                    </div>
+                    <span className="my-auto">
+                      <BiEditAlt />
+                    </span>
                   </div>
-                </div>
-
-                <div className={styles.resume__block}>
-                  <div>
-                    <span className={`${styles.name} bg-vlblue text-dblue`}>D</span>
-                    <div className="pl-14 sm:flex sm:gap-8 sm:justify-between">
-                      <div>
-                        <h3 className="font-semibold">Sr Ux Engineer</h3>
-                        <span className="text-dblue ">Dropbox Inc.</span>
-                      </div>
-                      <div className="flex gap-8 mt-2 sm:mt-0 justify-between">
-                        <span className="rounded-full bg-vlblue text-dblue h-6 px-4">
-                          2008 - 2012
-                        </span>
-                        <div>
-                          <button className="mr-4 rounded-full bg-vlblue text-dblue h-8 w-8">
-                            <BsPencil className="mx-auto" />
-                          </button>
-                          <button className="mr-4 rounded-full bg-vlblue text-dblue h-8 w-8">
-                            <BsTrash3 className="mx-auto" />
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="pl-14 text-dgray pt-10">
-                      <p>
-                        Lorem ipsum dolor, sit amet consectetur adipisicing
-                        elit. Autem necessitatibus labore amet! Harum qui quasi
-                        nam praesentium exercitationem unde natus, minima
-                        quisquam animi, aperiam, accusantium odit quaerat et?
-                        Doloribus, vitae!
-                      </p>
-                    </div>
-
-                    <div className="hover:border-dgray mt-16 mb-6 border border-lgray border-dashed border-2 w-60 h-40 rounded-md flex flex-col justify-center align-center">
-                      <div>
-                        <BsArrowUp className="mx-auto text-xl mb-2 text-dgray " />
-                      </div>
-                      <p className="text-center text-dgray">Add Portfolio</p>
-                    </div>
-                    <hr className="text-lgray mt-14"/>
+                  <div className="bg-lgray border border-dblue rounded-md p-4 flex justify-between">
+                    <span>
+                      <p className="font-semibold text-sm">Master's Degree</p>
+                      <small>Computer Engineering</small>
+                    </span>
+                    <span className="my-auto">
+                      <BiEditAlt />
+                    </span>
                   </div>
                 </div>
               </div>
+              <hr className="mt-6 text-lgray" />
 
-              <div className="relative mt-14 mb-10">
-                <div className="relative flex justify-between align-center sm:mb-5">
-                  <h4 className="font-semibold mb-4">Awards</h4>
-                  <button className="text-dred flex justify-center align-center gap-2">
-                    <span className="rounded-full flex justify-center aign-center bg-vlred font-bold w-6 h-6">
-                      <BsPlusLg className="m-auto" />
-                    </span>
-                    <small>Adwards</small>
-                  </button>
+              <div className="mt-8">
+                <div className="flex justify-between">
+                  <p className="font-semibold">Certifications</p>
+                  <small className="text-dblue font-semibold">
+                    Add Certifications
+                  </small>
                 </div>
-                <div className={styles.resume__block}>
-                  <div className={styles.inner}>
-                    <span className={`${styles.name} bg-vlyellow text-dyellow`}>P</span>
-                    <div className="sm:flex sm:gap-8 sm:justify-between">
-                      <div>
-                        <h3 className="font-semibold">Perfect Attendance</h3>
-                        <span className="text-dyellow">Programs</span>
-                      </div>
-                      <div className="flex gap-6 mt-2 sm:mt-0 justify-between">
-                        <span className="rounded-full bg-vlyellow text-dyellow h-6 px-4">
-                          2012 - 2014
-                        </span>
-                        <div>
-                          <button className="mr-4 rounded-full bg-vlblue text-dblue h-8 w-8">
-                            <BsPencil className="mx-auto" />
-                          </button>
-                          <button className="mr-4 rounded-full bg-vlblue text-dblue h-8 w-8">
-                            <BsTrash3 className="mx-auto" />
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="text-dgray pt-10">
-                      <p>
-                        Lorem ipsum dolor, sit amet consectetur adipisicing
-                        elit. Autem necessitatibus labore amet! Harum qui quasi
-                        nam praesentium exercitationem unde natus, minima
-                        quisquam animi, aperiam, accusantium odit quaerat et?
-                        Doloribus, vitae!
-                      </p>
-                    </div>
-                  </div>
-                </div>
+              </div>
+              <hr className="mt-6 text-lgray" />
 
-                <div className={styles.resume__block}>
-                  <div>
-                    <span className={`${styles.name} bg-vlyellow text-dyellow`}>T</span>
-                    <div className="pl-14 sm:flex sm:gap-8 sm:justify-between">
-                      <div>
-                        <h3 className="font-semibold">Top Performer</h3>
-                        <span className="text-dyellow">Recognition</span>
-                      </div>
-                      <div className="flex gap-8 mt-2 sm:mt-0 justify-between">
-                        <span className="rounded-full bg-vlyellow text-dyellow h-6 px-4">
-                          2008 - 2012
-                        </span>
-                        <div>
-                          <button className="mr-4 rounded-full bg-vlblue text-dblue h-8 w-8">
-                            <BsPencil className="mx-auto" />
-                          </button>
-                          <button className="mr-4 rounded-full bg-vlblue text-dblue h-8 w-8">
-                            <BsTrash3 className="mx-auto" />
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="pl-14 text-dgray pt-10">
-                      <p>
-                        Lorem ipsum dolor, sit amet consectetur adipisicing
-                        elit. Autem necessitatibus labore amet! Harum qui quasi
-                        nam praesentium exercitationem unde natus, minima
-                        quisquam animi, aperiam, accusantium odit quaerat et?
-                        Doloribus, vitae!
-                      </p>
-                    </div>
-                  </div>
+              <div className="mt-8 mb-8">
+                <div className="flex justify-between">
+                  <p className="font-semibold">Languages</p>
+                  <small className="text-dblue font-semibold">
+                    Add Languages
+                  </small>
                 </div>
               </div>
             </div>
-
-          <div className="relative">
-          <div className="flex flex-col gap-2 mt-10">
-            <label htmlFor="search-and-listing" className="font-semibold">
-                Skills
-              </label>
-              <select
-                name=""
-                id="searh-and-listing"
-                className="bg-lgray h-12 rounded-md focus:outline-dblue focus:bg-transparent p-2 text-dgray lg:w-3/6"
-              >
-                <option value="Yes">Digital Marketing</option>
-              </select>
-            </div>
-            <button
-                type="submit"
-                className="mb-10 rounded-md bg-dblue text-white p-2 w-40 h-12 mt-8"
-              >
-                Save
-              </button>
-          </div>
-          </form>
+          </section>
         </div>
       </div>
     </section>
