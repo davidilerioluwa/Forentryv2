@@ -1,24 +1,32 @@
 import React from 'react'
-import {BsTrash3,BsEye} from "react-icons/bs"
+import {BsTrash3,BsEye, BsEyeFill, BsClock, BsClockFill, BsMap} from "react-icons/bs"
+import { FaEdit, FaListAlt, FaMapMarkerAlt} from "react-icons/fa"
 
 const ManageJobs = () => {
   return (
-<div className='flex text-left  border border-vlblue p-4 items-center rounded-md'>
-    <div className='w-3/12 sm:w-5/12  flex justify-center'> 
-        <img src='/images/google.jfif' className='w-20 h-20 bg-red rounded-md border border-vlblue hidden sm:inline' alt="facebook Logo"/>
-        <div className='m-auto flex flex-col'>
-            <span className='font-bold wrap sm:text-lg'>Full-Stack web Developer Android</span>
-            <span className=''>California, USA</span>
+<div className='flex flex-col p-3 w-full  gap-4 rounded-md bg-white text-xs border border-dblue'>
+      <div className='flex gap-2 justify-between items-center'>
+        <div className=' '>
+          <div className='text-dblue font-bold text-sm'>UI/UX Designer</div>
+          <div className='flex gap-2 '>
+            <span className='flex items-center gap-0.5'><FaMapMarkerAlt/> Lagos,NG</span>
+            <span className='flex items-center gap-0.5'><BsClockFill/> Part-Time</span>
+            <span>Remote</span>
+          </div>
+          <div><span className='font-bold'>Deadline:</span> December 17,2023</div>
         </div>
-    </div>
-    <span className='w-2/12 xs:w-3/12 sm:2/12  text-center'>25 <span className='hidden sm:inline'>applicants</span></span>
-    <span className=' w-3/12 sm:w-2/12 text-center'> <span className='bg-lgreen p-2 text-green rounded-md'>active</span></span>
-    <span className='w-4/12 sm:3/12  text-center flex justify-center gap-2'>
-       
-            <span className='bg-vlblue p-2 rounded-md text-dblue cursor-pointer'><BsEye/></span>
-            <span className='bg-vlblue p-2 rounded-md text-dblue cursor-pointer'><BsTrash3/></span> 
-    </span>
-</div>
+        <div className='bg-dblue p-2 rounded-lg text-white font-bold flex items-center gap-1'>
+          204 <BsEyeFill/> 
+        </div>
+      </div>
+      <div className='w-full gap-2 flex flex-col'>
+        <div className='w-full grid grid-cols-2 gap-2'>
+          <button className='border border-dblue py-2 rounded-md text-dblue flex items-center justify-center font-bold gap-1'><FaEdit/> Edit Job</button>
+          <button className='border border-dblue py-2 rounded-md text-dblue flex items-center justify-center font-bold gap-1'><FaListAlt/> View Applicants</button>
+        </div>
+        <button className='w-full text-center border border-dblue py-2 rounded-md text-dblue flex items-center justify-center font-bold gap-1'><BsTrash3/> Delete Job</button>
+      </div>
+  </div>
   )
 }
 
