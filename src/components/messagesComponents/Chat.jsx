@@ -20,6 +20,12 @@ const Chat = ({setDisplay}) => {
                     <span className={` rounded-md text-xs sm:text-sm w-fit max-w-[80%] p-2 ${chat.sender==="me"?"bg-dblue text-white":"bg-white text-black"}`}>{chat.message}</span>
                 </span>)
     }
+
+    useEffect(()=>{
+        state.showNavbar=false
+        return(()=>state.showNavbar=true)
+    },[])
+
   return ( 
 
     // a custom class "chat" was applied here,refer to the app.css file for full details

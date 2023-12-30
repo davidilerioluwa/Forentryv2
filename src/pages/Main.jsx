@@ -7,8 +7,6 @@ import { useSnapshot } from 'valtio';
 
 function Main() {
 const snap=useSnapshot(state)
-
-console.log(snap);
   return (
     <div className=''>
       <JobsSection/>
