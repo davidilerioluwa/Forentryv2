@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AiOutlineUser, AiOutlineMenu, AiFillCaretDown } from 'react-icons/ai';
 import { BiLogIn } from 'react-icons/bi';
@@ -9,7 +9,7 @@ import state from '../store/state';
 
 import DropDown from './DropDown';
 import Aside from './Aside';
-function Navbar() {
+function Navbar({Show}) {
   const [open, setOpen] = useState(false);
   const [openLogin, setOpenLogin] = useState(false);
   const [userLogin, setUserLogin] = useState(false);
@@ -17,9 +17,11 @@ function Navbar() {
 
   const snap=useSnapshot(state)
 
+//  console.log(dontShow);
+
   return (
-    <header className='h-20 bg-gradient-to-r from-white via-vlblue to-white'>
-      <nav className='flex w-full fixed top-0 h-20 bg-white border-b-1 border-dblue shadow-md z-20 bg-clip-padding backdrop-filter backdrop-blur-lg bg-opacity-20'>
+    <header className={`h-16 bg-gradient-to-r from-white via-vlblue to-white ${snap.showNavbar?"":"hidden"}`}>
+      <nav className='flex w-full fixed top-0 h-16 bg-white border-b-1 border-dblue shadow-md z-20 bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-20'>
         <div className='flex justify-between items-center w-5/6 mx-auto '>
           <AiOutlineMenu
             className='text-xl md:hidden text-dblue'
@@ -42,7 +44,7 @@ function Navbar() {
               onClick={() => setOpenDropdown(!openDropdown)}
               className='flex items-center'
             >
-            <div className='w-16 h-16 bg-vlblue rounded-full flex items-center justify-center text-4xl text-dblue'><AiOutlineUser/></div>
+            <div className='w-12 h-12 bg-vlblue rounded-full flex items-center justify-center text-xl text-dblue'><AiOutlineUser/></div>
               <AiFillCaretDown />
             </div>
           ) : (

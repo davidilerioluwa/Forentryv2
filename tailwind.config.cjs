@@ -13,7 +13,7 @@ module.exports = {
       md: "850px",
       // => @media (min-width: 768px) { ... }
 
-      lg: "1024px",
+      lg: "1023px",
       // => @media (min-width: 1024px) { ... }
 
       xl: "1280px",
@@ -28,14 +28,14 @@ module.exports = {
       transparent: "transparent",
       current: "currentColor",
       dblue: "#1D5D9B",
-      lblue: "#87D3F8",
+      lblue: "#75C2F6",
       // vdblue:"#081c2d",
       vdblue: "#063a67",
       vvdblue: "#060c22",
-      vlblue: "#ddeaf2",
+      vlblue: "#1D5D9B1A",
       vvlblue: "#dfe8ee",
       yellow: "#ffc000",
-      lyellow: "rgba(255, 255, 0, 0.088)",
+      lyellow:  "#F4D16080",
       vlyellow: "#fef2d9",
       dyellow: "#f9ab00",
       red: "red",
@@ -44,7 +44,7 @@ module.exports = {
       dred: "#d93025",
       dgray: "#808080",
       mgray: "#b2b2b2",
-      lgray: "rgb(227, 234, 238)",
+      lgray: "#f7f7f7",
       green: "green",
       lgreen: "rgba(0, 128, 0, 0.072)",
     },

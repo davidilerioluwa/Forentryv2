@@ -1,13 +1,16 @@
 import React, { useEffect } from 'react'
 import { Outlet } from 'react-router-dom';
 import DropDown from '../components/DropDown';
+import state from '../store/state';
+import { useSnapshot } from 'valtio';
 
 const Tabs = () => {
   useEffect(()=>{
-
+    state.showFooter=false
+    return(()=>{state.showFooter=true})
   },[])
   return (
-    <div className=' bg-vlblue'>
+    <div className=' bg-lgray '>
       <div className='hidden lg:block px-4 '>
         <DropDown position={"fixed mt-[16px] "}/>
       </div>
