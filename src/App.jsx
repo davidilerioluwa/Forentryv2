@@ -19,6 +19,8 @@ import Settings from './pages/Tabs/Settings';
 import MyApplications from "./pages/Tabs/MyApplications"
 import MyResume from "./pages/Tabs/MyResume"
 import MyProfile from "./pages/Tabs/MyProfile"
+import EditJob from './pages/EditJob';
+import ManageJob from './pages/ManageJob';
 
 function App() {
   return (
@@ -31,6 +33,8 @@ function App() {
         <Route path='jobs' element={<JobsSection />} />
         <Route path='jobs/:id' element={<JobsSection />} />
         <Route path='jobs/single-job' element={<SingleJob />} />
+        <Route path='editJob' element={<EditJob/>}/>
+        <Route path='manageJob' element={<ManageJob/>}/>
         <Route path='tabs' element={<Tabs/>}>       
           <Route path="dashboard" element={<Dashboard/>}/>
           <Route path="companyProfile" element={<CompanyProfile/>}/>

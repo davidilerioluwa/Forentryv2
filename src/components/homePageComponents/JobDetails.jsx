@@ -3,7 +3,7 @@ import jobDetails from "../../store/jobDetails"
 import { BiCurrentLocation,BiBriefcase,BiMoney } from 'react-icons/bi'
 import ReactQuill from 'react-quill'
 
-const JobDetails = ({jobId,id,jobPreviewDetails}) => {
+const JobDetails = ({jobId,id,jobPreviewDetails,hideTopbar}) => {
 
    function detailsFunction(){
         if(jobId){
@@ -20,7 +20,7 @@ const JobDetails = ({jobId,id,jobPreviewDetails}) => {
     <div 
     className={` h-fit bg-white rounded-md ${(id || jobPreviewDetails) ?"":"hidden"} border-lgray md:block sticky top-16 drop-shadow-lg `}>
         {details && <div>
-            <div className='bosrder-b-2 border-lgray bg-white  p-4 drop-shadow-xl'>
+            <div className={`bosrder-b-2 rounded-md border-lgray bg-white  p-4 drop-shadow-xl ${hideTopbar?"hidden":""}`} >
                 <div className='flex gap-2 items-center mb-3'>
                     <img className='w-16 h-16 rounded-full object-cover border border-vlblue' src={details.companyDetails.companyLogo}/>
                     <h2 className='text-2xl font-bold'>{details.jobTitle}</h2>

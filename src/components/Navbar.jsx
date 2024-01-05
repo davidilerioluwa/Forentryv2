@@ -50,14 +50,11 @@ function Navbar({Show}) {
           ) : (
             <div className='flex gap-4'>
               <button
-                className='bg-dblue p-3 text-md lg:text-2xl rounded-md text-white hidden md:block hover:bg-lblue'
+                className='hover:text-dgray text-dblue'
                 onClick={() => setOpenLogin(true)}
               >
                 Register/Login
               </button>
-              {/* <button className='border p-3 text-md lg:text-2xl rounded-md text-dblue hidden md:block hover:bg-lblue hover:text-white'>
-                <Link to='/post-job'>Post Job</Link>
-              </button> */}
               <BiLogIn
                 onClick={() => setOpenLogin(true)}
                 className='text-3xl text-dblue md:hidden'

@@ -1,10 +1,17 @@
-import React from 'react'
+import React,{useEffect} from 'react'
 import {AiOutlineSliders} from "react-icons/ai"
 import Roles from '../../components/applicationsComponents/Roles'
 import {BsSearch} from "react-icons/bs"
+import state from '../../store/state'
+import { useSnapshot } from 'valtio'
 
 const candidates = () => {
  const roles=["Backend","FrontEnd","Designer"]
+ const snap=useSnapshot(state)
+    useEffect(()=>{
+        state.tab="candidates"
+        return(()=>{state.tab=""})
+      },[])
   return (
 <div className=' md:p-4'>
   <div className='drop-shadow-xl bg-white rounded-md '>

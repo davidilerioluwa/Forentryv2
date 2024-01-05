@@ -16,7 +16,7 @@ const Tabs = () => {
   return (
     <div className=' bg-lgray ' onScroll={handleScroll}>
       <div className='hidden lg:block px-4 '>
-        <DropDown position={"fixed mt-[16px] "}/>
+        <DropDown position={"fixed rounded-none z-0 drop-shadow-md left-0 border-none h-full "}/>
       </div>
       <div  className='tabs lg:ml-64 lg:pl-5'>
         <Outlet/>

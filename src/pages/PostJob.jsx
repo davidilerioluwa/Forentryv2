@@ -8,12 +8,13 @@ import { useNavigate } from 'react-router-dom';
 import JobPostPreview from '../components/JobPostPreview';
 
 
-function PostJob(props) {
+function PostJob({customClasses}) {
   const snap=useSnapshot(state)
   const navigate=useNavigate()
  
   const [displayPreview,setDisplayPreview]=useState("hide")
   const [email,setEmail]=useState("")
+  const [jobLevel,setJobLevel]=useState("")
   const [jobTitle,setJobTitle]=useState("")
   const [location,setLocation]=useState("")
   const [remotePosition,setRemotePosition]=useState(false)
@@ -27,7 +28,6 @@ function PostJob(props) {
     lifeInsurance:false,
     none:true,
   })
-  console.log(jobDescription);
   const [salary,setSalary]=useState({
     payType:"",
     minimumPay:0,
@@ -66,7 +66,12 @@ function PostJob(props) {
     { value: 'internship', label: 'Internship' },
     { value: 'contract', label: 'Contract' },
   ];
-
+  const JobLevel = [
+    { value: 'internship', label: 'Internship' },
+    { value: 'junior', label: 'Junior' },
+    { value: 'mid-level', label: 'Mid-level' },
+    { value: 'senior', label: 'Senior' },
+  ];
   const Currency=[
     {value:"USD",label:"USD"},
     {value:"GBP",label:"GBP"},
@@ -93,7 +98,7 @@ function PostJob(props) {
   }
 
   return (
-    <section className='bg-vlblue md:p-10  w-full'>
+    <section className={`bg-lgray md:p-10  w-full text-sm ${customClasses}`}>
       <div className={`${displayPreview==="show"?"":"hidden"} `}>
         <JobPostPreview/>
         <div className='p-10 md:px-16 flex gap-4 md:py-0 bg-white md:bg-vlblue'>
@@ -108,27 +113,16 @@ function PostJob(props) {
         </div>
       </div>
       
-      <div className={`p-6 max-w-4xl m-auto bg-white rounded-md shadow-2xl ${displayPreview==="show"?"hidden":"block"}` }>
-        <h1 className='text-2xl w-full text-cente font-bold '>Job Details</h1>
+      <div className={`p-6 max-w-4xl m-auto bg-white rounded-md shadow-lg ${displayPreview==="show"?"hidden":"block"}` }>
+        <h1 className='text-2xl w-full  text-cente font-bold '>Job Details</h1>
         
         <form action='' className='flex flex-col gap-3 p-4' onSubmit={(e)=>openPreview(e)}>
-          
-          <div className='flex flex-col'>
-            <label htmlFor=''>Email</label>
-            <input
-              type='email'
-              className='border border-lgray rounded-md p-2 outline-none'
-              placeholder='you@yourdomain.com'
-              name="email"
-              onChange={(e)=>setEmail(e.target.value)}
-            />
-          </div>
           <div className='flex flex-col'>
             <label htmlFor=''>*Job title</label>
             <input 
               type='text' 
               placeholder='job title'
-              className='border border-lgray rounded-md p-2 outline-none'
+              className='border border-vlblue rounded-md p-2 outline-none'
               onChange={(e)=>setJobTitle(e.target.value)}
               name="jobTitle"
               required
@@ -138,7 +132,7 @@ function PostJob(props) {
             <label htmlFor=''>*Location</label>
             <input
               type='text'
-              className='border border-lgray rounded-md p-2 outline-none'
+              className='border border-vlblue rounded-md p-2 outline-none'
               placeholder='e.g. "Los Angeles" '
               name='location'
               onChange={(e)=>setLocation(e.target.value)}
@@ -147,9 +141,21 @@ function PostJob(props) {
           </div>
           <div className='flex flex-row gap-2 items-center'>
             <label htmlFor=''>Remote Position</label>
-            <input type='checkbox' />
+            <input type='checkbox' className='w-6 h-6 outline-4'/>
           </div>
-            <div className='flex flex-col w-full'>
+            <div className='flex flex-col w-full '>
+              <label htmlFor=''>*Job Level</label>
+
+              <Select
+                defaultValue={'internship'}
+                name='Job Level'
+                onChange={(e)=>{setJobLevel(e.value)}}
+                options={JobLevel}
+                className=' rounded-md p-2'
+                required
+              />
+            </div>
+            <div className='flex flex-col w-full '>
               <label htmlFor=''>*Employment type</label>
 
               <Select
@@ -161,7 +167,6 @@ function PostJob(props) {
                 required
               />
             </div>
-           
 
           <div className='mb-16 h-fit'>
             <label htmlFor=''>*Job Description</label>
@@ -207,19 +212,11 @@ function PostJob(props) {
             <p className='font-bold'>Salary</p>
             <div className='text-xs md:text-md grid grid-cols-1 xs:grid-cols-2   md:flex justify-start bg-vvlblue p-2 rounded-md gap-4  '>
               <div className='flex flex-col gap-2'>
-                <label>Pay Type</label>
-                <Select
-                  options={jobType} 
-                  onChange={(e)=>{setSalary({...salary,payType:e.value})}}
-                  required
-                />
-              </div>
-              <div className='flex flex-col gap-2'>
                 <label>Minimum Pay</label>
                 <input
                   type='number'
                   placeholder='minimum pay'
-                  className='border border-lgray p-2 rounded-md'
+                  className='border border-vlblue p-2 rounded-md'
                   onChange={(e)=>{setSalary({...salary,minimumPay:e.target.value})}}
                   required
                 />
@@ -229,7 +226,7 @@ function PostJob(props) {
                 <input
                   type='number'
                   placeholder='maximum pay'
-                  className='border border-lgray p-2 rounded-md'
+                  className='border border-vlblue p-2 rounded-md'
                   onChange={(e)=>{setSalary({...salary,maximumPay:e.target.value})}}
                 />
               </div>
@@ -258,7 +255,7 @@ function PostJob(props) {
               <label htmlFor=''>*Company name</label>
               <input
                 type='text'
-                className='border border-lgray rounded-md p-2 outline-none'
+                className='border border-vlblue rounded-md p-2 outline-none'
                 placeholder='Enter the name of the company'
                 name="companyName"
                 onChange={(e)=>setCompanyDetails({...companyDetails,companyName:e.target.value})}
@@ -268,7 +265,7 @@ function PostJob(props) {
                 <label htmlFor=''>Website</label>
                 <input
                   type='url'
-                  className='border border-lgray rounded-md p-2 outline-none'
+                  className='border border-vlblue rounded-md p-2 outline-none'
                   placeholder='https://'
                   name='website'
                   onChange={(e)=>setCompanyDetails({...companyDetails,companyWebsite:e.target.value})}
@@ -278,7 +275,7 @@ function PostJob(props) {
                 <label htmlFor=''>Tagline</label>
                 <input
                   type='text'
-                  className='border border-lgray rounded-md p-2 outline-none'
+                  className='border border-vlblue rounded-md p-2 outline-none'
                   placeholder='Briefly describe your company'
                   name='tagline'
                   onChange={(e)=>setCompanyDetails({...companyDetails,companyTagline:e.target.value})}
@@ -288,7 +285,7 @@ function PostJob(props) {
             <div className='flex flex-col'>
               <label htmlFor=''>Logo</label>
               <input type='file'
-               className='border   border-lgray rounded-md p-2 outline-none'
+               className='border   border-vlblue rounded-md p-2 outline-none'
                onChange={(e)=>setCompanyDetails({...companyDetails,companyLogo:URL.createObjectURL(e.target.files[0])})}
                />
             </div>
@@ -296,7 +293,7 @@ function PostJob(props) {
                 <label htmlFor=''>Phone </label>
                 <input
                   type='number'
-                  className='border border-lgray rounded-md p-2 outline-none w-full'
+                  className='border border-vlblue rounded-md p-2 outline-none w-full '
                   placeholder='Phone number'
                   name='phoneNumber'
                   onChange={(e)=>setCompanyDetails({...companyDetails,companyPhone:e.target.value})}
@@ -318,5 +315,7 @@ function PostJob(props) {
     </section>
   );
 }
+
+
 
 export default PostJob;

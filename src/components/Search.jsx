@@ -7,10 +7,10 @@ function Search() {
     <section className="w-full bg-dblue drop-shadow-lg relative z-10 py-4 px-4 lg:px-12 xl:px-20  rounded-md">
       <form
         action=""
-        className="flex gap-2 lg:gap-0 justify-around h-14 w-full"
+        className="flex gap-2 lg:gap-0 justify-around w-full"
       >
-        <div className="bg-white flex flex-row gap-1 sm:gap-3 w-4/5 p-1 sm:p-3 rounded-lg">
-          <div className="text-2xl bg-dblue p-2 text-white hidden sm:block">
+        <div className="bg-white flex flex-row items-center h-fit gap-1 sm:gap-3 w-4/5 p-1 sm:p-2 rounded-lg">
+          <div className="text-2xl bg-dblue rounded-md p-2 text-white hidden sm:block">
             <BsSliders />
           </div>
           <div className="flex items-center w-full md:w-1/2  bg-white rounded-md">
@@ -23,7 +23,7 @@ function Search() {
               placeholder="Enter Job title or keywords or company name"
             />
           </div>
-          <div className="border-l-2 border-dgray"></div>
+          <div className="border-l-2 h-10 border-dgray"></div>
           <div className="flex items-center text-dgray bg-white rounded-md md:p-4">
             <span className="md:text-2xl">
               <IoLocationOutline />

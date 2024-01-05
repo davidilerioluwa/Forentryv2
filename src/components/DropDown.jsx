@@ -63,25 +63,25 @@ const EmployerDropdown=({tab})=>{
     return(
       <ul className='flex flex-col items-start justify-center overflow-y-auto'>
           <li onClick={()=>navigate("/tabs/dashboard")} className={`flex items-center justify-start gap-3 my-1 md:my-3 text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer ${tab==="dashboard"?"bg-dblue text-white":""}`}>
-            <span onClick={()=>setOpenDropdown(false)}>Dashboard</span> <AiOutlineHome />
+            <AiOutlineHome /> <span>Dashboard</span> 
           </li>
           <li onClick={()=>navigate("/tabs/candidates")} className={`flex items-center justify-start gap-3 my-1 md:my-3  text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer  ${tab==="candidates"?"bg-dblue text-white":""}`}>
-            <span>Candidates</span> <MdOutlineWorkspacePremium />
+            <MdOutlineWorkspacePremium /> <span>Candidates</span> <MdOutlineWorkspacePremium />
           </li>
           <li onClick={()=>navigate("/tabs/companyProfile")} className={`flex items-center justify-start gap-3   text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer ${tab==="companyProfile"?"bg-dblue text-white":""}`}>
-           <span onClick={()=>setOpenDropdown(false)}>Company Profile</span> <AiOutlineProfile />
+            <AiOutlineProfile /> <span>Company Profile</span>
           </li>
           <li onClick={()=>navigate("/tabs/saved-resume")} className={`flex items-center justify-start gap-3 my-1 md:my-3  text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer ${tab==="savedResume"?"bg-dblue text-white":""}`}>
-            <span onClick={()=>setOpenDropdown(false)}>Saved Resume</span><AiOutlineFileAdd />
+            <AiOutlineFileAdd /> <span >Saved Resume</span>
           </li>
           <li onClick={()=>navigate("/tabs/company-jobs")} className={`flex items-center justify-start gap-3 my-1 md:my-3  text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer ${tab==="companyJobs"?"bg-dblue text-white":""}`}>
-            <span onClick={()=>setOpenDropdown(false)}>Company Jobs</span><MdOutlineAssuredWorkload />
+            <MdOutlineAssuredWorkload />  <span >Company Jobs</span>
           </li>
           <li onClick={()=>navigate("/tabs/messages")} className={` flex items-center justify-start gap-3 my-1 md:my-3 text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer ${tab==="messages"?"bg-dblue text-white":""}`}>
-            <span>Messages</span> <MdOutlineMessage />
+            <MdOutlineMessage /> <span>Messages</span> 
           </li>
           <li onClick={()=>navigate("/tabs/settings")} className={` flex items-center justify-start gap-3 my-1 md:my-3 text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer ${tab==="settings"?"bg-dblue text-white":""}`}>
-            <span>Settings</span> <RiLockPasswordLine />
+            <RiLockPasswordLine />  <span>Settings</span> 
           </li>
           <li className='flex items-center justify-start gap-3 my-1 md:my-3  text-lg hover:bg-dblue w-full p-2 rounded-md text-dgray hover:text-white cursor-pointer'
             onClick={()=>{
@@ -91,7 +91,7 @@ const EmployerDropdown=({tab})=>{
               setOpenDropdown(false)
             }}
           >
-            <span>Logout</span> <BiLogOut />
+            <BiLogOut /> <span>Logout</span> 
           </li>
         </ul>
     )

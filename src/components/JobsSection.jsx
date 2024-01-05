@@ -21,7 +21,7 @@ const JobsSection = () => {
     },[id])
    
   return (
-    <div className=' bg-vvlblue'>
+    <div className=' bg-lgray'>
       <section className=' flex w-full bg-white drop-shadow-lg border-white border-b md:p-6 '>
         <Search/>
       </section>
