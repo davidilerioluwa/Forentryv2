@@ -21,7 +21,7 @@ const Settings = () => {
           <h1 className='font-bold text-vdblue my:4'>Account Settings</h1>
           <p className='text-sm'>Edit and change account preferences</p>
         </div>
-        <div className='flex flex-col gap-4 py-4 md:p-4 border border-dblue rounded-lg bg-white'>
+        <div className='flex flex-col gap-4 py-4 p-2 md:p-4 border border-dblue rounded-lg bg-white'>
             <div>
               <h1 className='font-bold text-vdblue m-0 p-0'>Account Preference</h1>
               <p className='text-sm'>Change your account settings</p>
@@ -51,7 +51,7 @@ const Settings = () => {
               </Select>
             </div>
         </div>
-        <div className='flex flex-col gap-4 py-4 md:p-4 border border-dblue rounded-lg bg-white'>
+        <div className='flex flex-col gap-4 py-4 p-2 md:p-4 border border-dblue rounded-lg bg-white'>
           <div>
               <h1 className='font-bold text-vdblue m-0 p-0'>Account Security</h1>
               <p className='text-sm'>improve your account ownership</p>

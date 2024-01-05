@@ -2,8 +2,10 @@ import React from 'react'
 import jobDetails from "../../store/jobDetails"
 import { BiCurrentLocation,BiBriefcase,BiMoney } from 'react-icons/bi'
 import ReactQuill from 'react-quill'
+import { useNavigate } from 'react-router-dom'
 
 const JobDetails = ({jobId,id,jobPreviewDetails,hideTopbar}) => {
+    const Navigate=useNavigate();
 
    function detailsFunction(){
         if(jobId){
@@ -15,7 +17,7 @@ const JobDetails = ({jobId,id,jobPreviewDetails,hideTopbar}) => {
     }
    
     const details=detailsFunction()
-    // console.log(details.salary);
+    console.log(jobId);
   return (
     <div 
     className={` h-fit bg-white rounded-md ${(id || jobPreviewDetails) ?"":"hidden"} border-lgray md:block sticky top-16 drop-shadow-lg `}>
@@ -31,7 +33,7 @@ const JobDetails = ({jobId,id,jobPreviewDetails,hideTopbar}) => {
                         <p className='flex items-center gap-2 text-dgray'> <BiCurrentLocation/> <span>{details.location}</span></p>
                         <p className='flex items-center gap-2 text-dgray'> <BiMoney/> ${details.salary.minimumPay}-${details.salary.maximumPay}</p>
                     </div>
-                    <button className='text-white bg-dblue h-fit  py-3 px-2 md:px-5 rounded-md text-lg'>Apply Now</button>
+                    <button className='text-white bg-dblue h-fit  py-3 px-2 md:px-5 rounded-md text-lg' onClick={()=>Navigate(`/submitApplication/${jobId}`)}>Apply Now</button>
                 </div>
             </div>
             <div 
