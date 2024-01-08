@@ -8,7 +8,7 @@ import { useNavigate } from 'react-router-dom';
 import JobPostPreview from '../components/JobPostPreview';
 
 
-function PostJob({customClasses}) {
+function PostJob({customClasses,removeDropShadow}) {
   const snap=useSnapshot(state)
   const navigate=useNavigate()
  
@@ -113,7 +113,7 @@ function PostJob({customClasses}) {
         </div>
       </div>
       
-      <div className={`p-6 max-w-4xl m-auto bg-white rounded-md shadow-lg ${displayPreview==="show"?"hidden":"block"}` }>
+      <div className={`p-6 max-w-4xl m-auto bg-white rounded-md ${removeDropShadow?"":"shadow-2xl"} ${displayPreview==="show"?"hidden":"block"}` }>
         <h1 className='text-2xl w-full  text-cente font-bold '>Job Details</h1>
         
         <form action='' className='flex flex-col gap-3 p-4' onSubmit={(e)=>openPreview(e)}>

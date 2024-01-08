@@ -9,8 +9,8 @@ const SubmitApplication = () => {
 
     const jobId=useParams()
   return (
-    <div className='flex gap-2 md:gap-4 bg-lgray p-4 '>
-        <div className='w-1/2 bg-white rounded-md flex flex-col items-center gap-4 p-4'>
+    <div className='flex flex-col md:flex-row column-reverse gap-2 md:gap-4 bg-lgray p-4 '>
+        <div className='md:w-1/2 bg-white rounded-md flex flex-col items-center gap-4 p-4 drop-shadow-md'>
             <h1 className='font-bold'>Submit Application</h1>
             <div className='w-full flex flex-col items-center gap-2'>
                 <p>Select a resume</p>
@@ -68,7 +68,7 @@ const SubmitApplication = () => {
                 </form>
             </div>
         </div>
-        <div className='w-1/2'><JobDetails jobId={jobId.id}/></div>
+        <div className='md:w-1/2'><JobDetails jobId={jobId.id} hideApply={true}/></div>
     </div>
   )
 }
