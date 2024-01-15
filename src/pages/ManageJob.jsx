@@ -3,12 +3,14 @@ import JobDetails from '../components/homePageComponents/JobDetails'
 import { useSnapshot } from 'valtio'
 import jobDetails from '../store/jobDetails'
 import {BiBriefcase,BiCurrentLocation,BiTime,BiMoney} from "react-icons/bi"
+import {useNavigate} from "react-router-dom"
 const ManageJob = () => {
   const [activeTab,setActiveTab]= useState("viewJob")
+  const navigate=useNavigate()
   console.log ();
   return (
-    <div className='md:p-10 bg-lgray flex flex-col gap-2'>
-      <div className='w-full'><button className='text-white bg-dgray p-2 rounded-md ml-4 '>Back</button></div>
+    <div className='md:p-10 bg-lgray flex flex-col gap-2' >
+      <div className='w-full'><button className='text-white bg-dgray p-2 rounded-md ml-4 ' onClick={()=>navigate("/tabs/company-jobs")}>Back</button></div>
       <div className='w-full bg-white p-4 flex flex-col drop-shadow-md gap-2 items-center rounded-md'>
                 <h1 className='font-bold'>UI/UX Designer</h1>
                 <div>
@@ -25,7 +27,7 @@ const ManageJob = () => {
                         </div>
                 </div>
                 <div className='flex gap-6'>
-                    <button className='text-dblue bg-white drop-shadow-md rounded-md p-2'>Edit Job</button>
+                    <button className='text-dblue bg-white drop-shadow-md rounded-md p-2' onClick={()=>navigate("/editJob")}>Edit Job</button>
                     <button className='bg-dgray text-white p-2 rounded-md'>Delete Job</button>
                 </div>
             </div>

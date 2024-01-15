@@ -1,7 +1,7 @@
 import React,{useEffect} from 'react'
 import state from '../../store/state'
 import { useSnapshot } from 'valtio'
-import JobsApplied from "../../components/dashboardComponents/JobsApplied"
+import RecentJobs from "../../components/dashboardComponents/RecentJobs"
 import {BiBriefcase,BiCurrentLocation,BiTime,BiMoney} from "react-icons/bi"
 
 
@@ -10,7 +10,7 @@ const Jobs=()=>{
   return(
       <div className='flex flex-wrap items-center w-full  justify-center gap-5 sm:grid grid-cols-2'>
           {jobs.map((job,index)=>(
-              <div className='flex flex-col p-5 border border-lgray rounded-md gap-4 w-full' key={index}>
+              <div className='flex flex-col p-5 drop-shadow-md bg-white rounded-md gap-4 w-full' key={index}>
                   <div className='flex gap-4'>
 
                           <img className='bg-black basis-[50px] h-[50px] rounded-full' src='/images/netflix.jfif'/>
