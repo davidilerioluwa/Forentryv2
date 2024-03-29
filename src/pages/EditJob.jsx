@@ -5,7 +5,7 @@ import {BiBriefcase,BiCurrentLocation,BiTime,BiMoney} from "react-icons/bi"
 const EditJob = () => {
   return (
     <div className='bg-lgray flex justify-center'>
-        <div className='bg-white p-10 w-fit flex flex-col gap-4 '>
+        <div className='bg-white p-10 w-fit flex flex-col '>
             <div className='w-full bg-white p-4 flex flex-col drop-shadow-md gap-2 items-center rounded-md'>
                 <h1 className='font-bold'>UI/UX Designer</h1>
                 <div>
@@ -26,7 +26,7 @@ const EditJob = () => {
                     <button className='bg-dgray text-white p-2 rounded-md'>Delete Job</button>
                 </div>
             </div>
-            <PostJob customClasses={"bg-white md:p-0 drop-shadow-sm"}/>
+            <PostJob customClasses={"bg-white md:p-0"} removeDropShadow={true}/>
         </div>
     </div>
   )

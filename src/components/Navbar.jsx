@@ -50,7 +50,7 @@ function Navbar({Show}) {
           ) : (
             <div className='flex gap-4'>
               <button
-                className='hover:text-dgray text-dblue'
+                className='hover:text-dgray hidden md:inline text-dblue'
                 onClick={() => setOpenLogin(true)}
               >
                 Register/Login

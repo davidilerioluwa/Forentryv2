@@ -22,7 +22,7 @@ const JobsSection = () => {
    
   return (
     <div className=' bg-lgray'>
-      <section className=' flex w-full bg-white drop-shadow-lg border-white border-b md:p-6 '>
+      <section className=' flex w-full bg-white  border-white border-b md:p-6'>
         <Search/>
       </section>
       <div  

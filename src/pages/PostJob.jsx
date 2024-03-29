@@ -8,7 +8,7 @@ import { useNavigate } from 'react-router-dom';
 import JobPostPreview from '../components/JobPostPreview';
 
 
-function PostJob({customClasses}) {
+function PostJob({customClasses,removeDropShadow}) {
   const snap=useSnapshot(state)
   const navigate=useNavigate()
  
@@ -113,7 +113,7 @@ function PostJob({customClasses}) {
         </div>
       </div>
       
-      <div className={`p-6 max-w-4xl m-auto bg-white rounded-md shadow-lg ${displayPreview==="show"?"hidden":"block"}` }>
+      <div className={`p-6 max-w-4xl m-auto bg-white rounded-md ${removeDropShadow?"":"shadow-2xl"} ${displayPreview==="show"?"hidden":"block"}` }>
         <h1 className='text-2xl w-full  text-cente font-bold '>Job Details</h1>
         
         <form action='' className='flex flex-col gap-3 p-4' onSubmit={(e)=>openPreview(e)}>
@@ -172,40 +172,40 @@ function PostJob({customClasses}) {
             <label htmlFor=''>*Job Description</label>
             <ReactQuill theme="snow" name="jobDescription" value={jobDescription} onChange={setJobDescription} style={{height:"300px"}} />
           </div>
-          <div className='flex flex-col'>
-            <p>*Benefits</p>
-            <div className='text-xs md:text-md grid grid-cols-1 xs:grid-cols-2   md:flex justify-start bg-vvlblue p-2 rounded-md gap-4  truncate '>
-                <div className='flex gap-2 items-center justify-start'>
-                  <label>Medical Insurance</label>
-                  <input type='checkbox' name='medicalInsurance' checked={benefits.medicalInsurance} onChange={(e)=>{setBenefits({...benefits,medicalInsurance:e.target.checked, none:false})}}/>
-                </div>
-                <div className='flex gap-2 items-center justify-start'>
-                  <label>Dental Insurance</label>
-                  <input type='checkbox' name='DentalInsurance' checked={benefits.dentalInsurance}  onChange={(e)=>{setBenefits({...benefits,dentalInsurance:e.target.checked, none:false})}}/>
-                </div>
-                <div className='flex gap-2 items-center justify-start'>
-                  <label>Vision Insurance</label>
-                  <input type='checkbox' name='visionInsurance' checked={benefits.visionInsurance}  onChange={(e)=>{setBenefits({...benefits,visionInsurance:e.target.checked, none:false})}}/>
-                </div>
-                <div className='flex gap-2 items-center justify-start'>
-                  <label>401K</label>
-                  <input type='checkbox' name='401k' checked={benefits.fourZeroOneK}  onChange={(e)=>{setBenefits({...benefits,fourZeroOneK:e.target.checked, none:false})}}/>
-                </div>
-                <div className='flex gap-2 items-center justify-start'>
-                  <label>Life Insurance</label>
-                  <input type='checkbox' name='lifeInsurance' checked={benefits.lifeInsurance}  onChange={(e)=>{setBenefits({...benefits,lifeInsurance:e.target.checked, none:false})}}/>
-                </div>
-                <div className='flex gap-2 items-center justify-start'>
-                  <label>None</label>
-                  <input type='checkbox' name=' none' checked={benefits.none}  onChange={(e)=>{setBenefits({  
-                                          medicalInsurance:false,
-                                          visionInsurance:false,
-                                          dentalInsurance:false,
-                                          fourZeroOneK:false,
-                                          lifeInsurance:false,
-                                          none:e.target.checked})}}/>
-                </div>
-            </div>
+          <div>
+              <p>Job Benefits (skip if none)</p>
+              <div className='w-full flex flex-col sm:flex-row gap-2 justify-between text-sm'>
+                  <div className="bg-lgray border border-dblue rounded-md p-2 flex gap-2 items-center w-fit">
+                      <span>Medical Insurance</span>
+                      <div className='p-0.5 flex border border-dblue rounded-md w-fit' onClick={()=>{setBenefits({...benefits,medicalInsurance:!benefits.medicalInsurance})}}>
+                        <span className={`w-6 h-6 rounded-sm p-2 ${benefits.medicalInsurance===true?"bg-dblue":""}`}> </span>
+                      </div>
+                  </div>
+                  <div className="bg-lgray border border-dblue rounded-md p-2 flex gap-2 items-center w-fit">
+                      <span>Dental Insurance</span>
+                      <div className='p-0.5 flex border border-dblue rounded-md w-fit' onClick={()=>{setBenefits({...benefits,dentalInsurance:!benefits.dentalInsurance})}}>
+                        <span className={`w-6 h-6 rounded-sm p-2 ${benefits.dentalInsurance===true?"bg-dblue":""}`}> </span>
+                      </div>
+                  </div>
+                  <div className="bg-lgray border border-dblue rounded-md p-2 flex gap-2 items-center w-fit">
+                      <span>Vision Insurance</span>
+                      <div className='p-0.5 flex border border-dblue rounded-md w-fit' onClick={()=>{setBenefits({...benefits,visionInsurance:!benefits.visionInsurance})}}>
+                        <span className={`w-6 h-6 rounded-sm p-2 ${benefits.visionInsurance===true?"bg-dblue":""}`}> </span>
+                      </div>
+                  </div>
+                  <div className="bg-lgray border border-dblue rounded-md p-2 flex gap-2 items-center w-fit">
+                      <span>401K</span>
+                      <div className='p-0.5 flex border border-dblue rounded-md w-fit' onClick={()=>{setBenefits({...benefits,fourZeroOneK:!benefits.fourZeroOneK})}}>
+                        <span className={`w-6 h-6 rounded-sm p-2 ${benefits.fourZeroOneK===true?"bg-dblue":""}`}> </span>
+                      </div>
+                  </div>
+                  <div className="bg-lgray border border-dblue rounded-md p-2 flex gap-2 items-center w-fit">
+                      <span>Life Insurance</span>
+                      <div className='p-0.5 flex border border-dblue rounded-md w-fit' onClick={()=>{setBenefits({...benefits,lifeInsurance:!benefits.lifeInsurance})}}>
+                        <span className={`w-6 h-6 rounded-sm p-2 ${benefits.lifeInsurance===true?"bg-dblue":""}`}> </span>
+                      </div>
+                  </div>
+              </div>
           </div>
 
           <div>
