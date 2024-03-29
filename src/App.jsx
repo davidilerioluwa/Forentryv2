@@ -35,7 +35,7 @@ function App() {
         <Route path='jobs/:id' element={<JobsSection />} />
         <Route path='jobs/single-job' element={<SingleJob />} />
         <Route path='editJob' element={<EditJob/>}/>
-        <Route path='manageJob' element={<ManageJob/>}/>
+        <Route path='manageJob/:tab' element={<ManageJob/>}/>
         <Route path='submitApplication/:id' element={<SubmitApplication/>}/>
         <Route path='tabs' element={<Tabs/>}>       
           <Route path="dashboard" element={<Dashboard/>}/>
