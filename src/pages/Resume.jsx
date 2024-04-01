@@ -39,99 +39,84 @@ function PdfTemplate(props) {
     console.log(`Sum is = ${sum}`);
 
     return (
-        <>
-            <div className="container" ref={ref} >
-                <div className="container">
-                    <div className="row">
-                        <div >
-                            <div className="col-md-12">
-                                <div className="row">
-                                    <div className="col-md-4 brcode">
-                                        <Barcode value={`4n%${props.InvoiceNumber}+ut%`} width={1} height={50} displayValue={false} />
-                                    </div>
-                                    <div className="col-md-8 text-right bbc">
-                                        <h4 style={{ color: '#325aa8' }}><strong>Company</strong></h4>
-                                        <p>(+91) 1234567890</p>
-                                        <p>sample@gmail.com</p>
-                                    </div>
-                                </div>
-                                <br />
-                                <div className="row">
-                                    <div className="col-md-12 text-center">
-                                        <h2 style={{ color: '#325aa8' }} >INVOICE</h2>
-                                        <h5> Id: {props.InvoiceNumber}</h5>
-                                    </div>
-                                </div>
-                                <br />
-                                <div>
-                                    <table className="table">
-                                        <thead>
-                                            <tr>
-                                                <th><h5>Products</h5></th>
-                                                <th><h5>Amount</h5></th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            {
-                                                List.length?
-                                                List.map((items, index) => {
-                                                    return (
-                                                        <tr key={index} >
-                                                            <td className="col-md-9">{items.product}</td>
-                                                            <td className="col-md-3"><i className="fas fa-rupee-sign" area-hidden="true"></i> ₹ {items.amount}  </td>
-                                                        </tr>
-                                                    )
-                                                }):null
-                                            }
-                                            <tr>
-                                                <td className="text-right">
-                                                    <p>
-                                                        <strong>Total Amount: </strong>
-                                                    </p>
-                                                    {/* <p>
-                                                        <strong>Discount: </strong>
-                                                    </p> */}
-                                                    <p>
-                                                        <strong>Payable Amount: </strong>
-                                                    </p>
-                                                </td>
-                                                <td>
-                                                    <p>
-                                                        <strong><i className="fas fa-rupee-sign" area-hidden="true"></i> ₹ {sum}</strong>
-                                                    </p>
-                                                    {/* <p>
-                                                        <strong><i className="fas fa-rupee-sign" area-hidden="true"></i> ₹ {Discount} </strong>
-                                                    </p> */}
-                                                    <p>
-                                                        <strong><i className="fas fa-rupee-sign" area-hidden="true"></i> ₹ {sum}</strong>
-                                                    </p>
-                                                </td>
-                                            </tr>
-                                            <tr style={{ color: '#F81D2D' }}>
-                                                <td className="text-right"><h4><strong>Total:</strong></h4></td>
-                                                <td className="text-left"><h4><strong><i className="fas fa-rupee-sign" area-hidden="true"></i> ₹ {sum} </strong></h4></td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                                <div>
-                                    <div className="col-md-12">
-                                        <p><b>Date :</b> {props.date} </p>
-                                        <br />
-                                        <p><b>Name</b></p>
-                                        <p><b>Contact: (+91) 1234567890</b></p>
-                                    </div>
+        <div className='flex flex-col items-center justify-center bg-lgray h-full'>
+            <div ref={ref} className='bg-white px-8 pt-4 pb-12 m-2'>
+                <div className='flex justify-between pb-2 border-b border-dblue text-dblue' >
+                    <h1>View Resume</h1>
+                    <div className='flex gap-2 '>
+                        <button className='text-sm bg-white drop-shadow-md rounded-md p-1'>View Profile</button>
+                        <button className='text-sm bg-white drop-shadow-md rounded-md p-1'>Save Resume</button>
+                        <button className='text-sm bg-white drop-shadow-md rounded-md p-1'>Download</button>
+                    </div>
+                </div>
+                {/* the main pdf */}
+                <div className='mt-12 p-4 h-full'>
+                    {/* name section */}
+                    <div className='flex gap-4 w-full'>
+                        <div className='bg-dblue text-white w-24 h-20 text-4xl rounded-full flex justify-center items-center'><span>KE</span></div>
+                        <div className='flex flex-col w-full'>
+                            <div className='flex w-full justify-between gap-4'>
+                                <p className='font-bold text-4xl h-fit'>Adekunle Salako</p>
+                                <div className='flex flex-col'>
+                                    <span className='border-b border-dblue mb-2'>
+                                        <div className='h-2 w-12 bg-dblue'>.</div>
+                                    </span>
+                                    <span className='text-xs font-bold'>ADDRESS</span>
+                                    <span className='text-xs'>123 Anywhere st., Any city</span>
                                 </div>
                             </div>
+                            <span className=''>UI/UX Designer</span>
                         </div>
+                    </div>
+                    <div className='border-b-2 flex justify-between items-end mt-4 text-sm'>
+                        <div className='bg-dblue h-2 w-8'></div>
+                        <div><span className='font-bold'>PHONE:</span> 133-456-789</div>
+                        <div><span className='font-bold'>EMAIL:</span> hello@reallygreatsite.com</div>
+                    </div>
+                    <div className='flex gap-2 justify-between'>
+                        <div className=' w-8 flex flex-col gap-4 py-2' style={{width:"48%"}}>
+                              {/* about  */}
+                                <div className='flex flex-col gap-2'>
+                                    <h1 className='font-bold'>ABOUT</h1>
+                                    <div className='text-sm'>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eveniet alias quod iste voluptas! Enim corporis voluptatem sint, modi velit excepturi!</div>
+                                </div>
+                                {/* Experience */}
+                                <div className='flex flex-col gap-4'>
+                                    <h1 className='font-bold'>EXPERIENCE</h1>
+                                    <div className='flex flex-col gap-2'>
+                                        <div >
+                                            <p className='font-bold text-sm'>Rimberio Co.</p>
+                                            <span className='text-sm'>Sept 2018 - Oct 2022</span>
+                                        </div>
+                                        <div className='text-sm'>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nam in odit, laborum et distinctio nulla eveniet facere enim consectetur! Ab.</div>
+                                    </div>
+                                    <div className='flex flex-col gap-2'>
+                                        <div >
+                                            <p className='font-bold text-sm'>Fradel & Spice</p>
+                                            <span className='text-sm'>Sept 2013 - Oct 2015</span>
+                                        </div>
+                                        <div className='text-sm'>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nam in odit, laborum et distinctio nulla eveniet facere enim consectetur! Ab.</div>
+                                    </div>
+                                </div>
+                                {/* Awards and certification */}
+                                <div className='flex flex-col gap-4'>
+                                    <h1 className='font-bold'>AWARDS / CERTIFICATION</h1>
+                                    <div>
+                                        <h1 className='text-sm font-bold'>Employee Of The Year (Google)</h1>
+                                        <div className='text-sm'>This award is given to the most outstanding employee at google</div>
+                                    </div>
+                                </div>
+                        </div>
+                           
+                        <div className='bg-black w-0.5'></div>
+                        <div className=' w-8 flex flex-col gap-4 py-2' style={{width:"48%"}}>.</div>
                     </div>
                 </div>
             </div>
-
              <ReactPrint trigger={() => <button>Print</button>} content={() => ref.current} documentTitle={`INVOICE ${props.InvoiceNumber}`} />
 
             <button onClick={() => setAirPopup(true)} >Add Product</button>
-        </>
+        </div>
 
     );
 }
