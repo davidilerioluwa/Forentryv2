@@ -39,18 +39,18 @@ function PdfTemplate(props) {
     console.log(`Sum is = ${sum}`);
 
     return (
-        <div className='flex flex-col items-center justify-center bg-lgray h-full'>
-            <div ref={ref} className='bg-white px-8 pt-4 pb-12 m-2'>
+        <div className='flex flex-col items-center justify-center bg-lgray h-full '>
+            <div  className='bg-white px-8 pt-4 pb-12 m-2 w-[800px] m-auto'>
                 <div className='flex justify-between pb-2 border-b border-dblue text-dblue' >
                     <h1>View Resume</h1>
                     <div className='flex gap-2 '>
                         <button className='text-sm bg-white drop-shadow-md rounded-md p-1'>View Profile</button>
                         <button className='text-sm bg-white drop-shadow-md rounded-md p-1'>Save Resume</button>
-                        <button className='text-sm bg-white drop-shadow-md rounded-md p-1'>Download</button>
+                        <ReactPrint trigger={() => <button className='text-sm bg-white drop-shadow-md rounded-md p-1'>Download</button>} content={() => ref.current} documentTitle={`Resume`} />
                     </div>
                 </div>
                 {/* the main pdf */}
-                <div className='mt-12 p-4 h-full'>
+                <div className='mt-12 p-4 h-full' ref={ref}>
                     {/* name section */}
                     <div className='flex gap-4 w-full'>
                         <div className='bg-dblue text-white w-24 h-20 text-4xl rounded-full flex justify-center items-center'><span>KE</span></div>
@@ -109,13 +109,44 @@ function PdfTemplate(props) {
                         </div>
                            
                         <div className='bg-black w-0.5'></div>
-                        <div className=' w-8 flex flex-col gap-4 py-2' style={{width:"48%"}}>.</div>
+                        <div className=' w-8 flex flex-col gap-4 py-2' style={{width:"48%"}}>
+                            {/* education */}
+                            <div className='flex flex-col gap-4'>
+                                <h1 className='font-bold'>EDUCATION</h1>
+                                <div className='text-sm'>
+                                    <p className='font-bold'>College/University</p>
+                                    <p>BSC in Computer Science</p>
+                                    <p>Massachusets Institue of TEchnology</p>
+                                    <p>2015-2019</p>
+                                </div>
+                            </div>
+                            {/* Non-technical skills */}
+                            <div className='flex flex-col gap-4'>
+                                <h1 className='font-bold'>NON-TECHNICAL SKILLS</h1>
+                                <ul className='flex flex-col pl-6 text-sm' style={{listStyleType:"disc"}}>
+                                    <li>Time Management</li>
+                                    <li>Communication</li>
+                                    <li>Problem Solving</li>
+                                    <li>Open Mindedness</li>
+                                    <li>Innovativeness</li>
+                                </ul>
+                            </div>
+                            {/* Technical skills */}
+                            <div className='flex flex-col gap-4'>
+                                <h1 className='font-bold'>TECHNICAL SKILLS</h1>
+                                <ul className='flex flex-col pl-6 text-sm' style={{listStyleType:"disc"}}>
+                                    <li>REACT JS</li>
+                                    <li>C++</li>
+                                    <li>NUMPY</li>
+                                    <li>SOLIDITY</li>
+                                    <li>C#</li>
+                                </ul>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-             <ReactPrint trigger={() => <button>Print</button>} content={() => ref.current} documentTitle={`INVOICE ${props.InvoiceNumber}`} />
 
-            <button onClick={() => setAirPopup(true)} >Add Product</button>
         </div>
 
     );
