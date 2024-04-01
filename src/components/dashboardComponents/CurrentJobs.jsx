@@ -1,11 +1,13 @@
 import React from 'react'
+import { useNavigate } from 'react-router-dom'
 
 const CurrentJobs = () => {
+    const navigate=useNavigate()
   return (
     <div>
         <h1 className='font-bold'>Current Jobs Open</h1>
         <div className='flex flex-col gap-2 w-full text-xs py-4'>
-            <div className='md:border bg-white drop-shadow-lg border-dblue flex justify-between p-2 rounded-md'>
+            <div onClick={()=>navigate("/manageJob/viewJob")} className='md:border cursor-pointer bg-white drop-shadow-lg border-dblue flex justify-between p-2 rounded-md'>
                 <span className='flex flex-col gap-2'>
                     <span>UI/UX Designer</span>
                     <span className='text-dblue font-bold text-xs'>Deadline: 21st August 2023</span>
@@ -15,7 +17,7 @@ const CurrentJobs = () => {
                     <span className='text-dblue bg-vlblue p-1 rounded-md text-xs'> See details</span>
                 </span>
             </div>
-            <div className='md:border bg-white drop-shadow-lg border-dblue flex justify-between p-2 rounded-md'>
+            <div onClick={()=>navigate("/manageJob/viewJob")} className='md:border cursor-pointer bg-white drop-shadow-lg border-dblue flex justify-between p-2 rounded-md'>
                 <span className='flex flex-col gap-2'>
                     <span>UI/UX Designer</span>
                     <span className='text-dblue font-bold text-xs'>Deadline: 21st August 2023</span>

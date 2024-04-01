@@ -22,6 +22,7 @@ import MyProfile from "./pages/Tabs/MyProfile"
 import EditJob from './pages/EditJob';
 import ManageJob from './pages/ManageJob';
 import SubmitApplication from './pages/SubmitApplication';
+import Resume from "./pages/Resume"
 
 function App() {
   return (
@@ -37,6 +38,7 @@ function App() {
         <Route path='editJob' element={<EditJob/>}/>
         <Route path='manageJob/:tab' element={<ManageJob/>}/>
         <Route path='submitApplication/:id' element={<SubmitApplication/>}/>
+        <Route path="resume" element={<Resume/>}/>
         <Route path='tabs' element={<Tabs/>}>       
           <Route path="dashboard" element={<Dashboard/>}/>
           <Route path="companyProfile" element={<CompanyProfile/>}/>
