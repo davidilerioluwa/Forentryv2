@@ -39,8 +39,8 @@ function PdfTemplate(props) {
     console.log(`Sum is = ${sum}`);
 
     return (
-        <div className='flex flex-col items-center justify-center bg-lgray h-full '>
-            <div  className='bg-white px-8 pt-4 pb-12 m-2 w-[800px] m-auto'>
+        <div className=' flex flex-col items-center justify-center bg-lgray py-12  overflow-x-auto'>
+            <div  className='bg-white px-8 pt-4 pb-12 m-2 w-[800px] m-auto overflow-x-hidden'>
                 <div className='flex justify-between pb-2 border-b border-dblue text-dblue' >
                     <h1>View Resume</h1>
                     <div className='flex gap-2 '>
