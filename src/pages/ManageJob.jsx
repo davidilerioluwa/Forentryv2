@@ -8,10 +8,32 @@ const ManageJob = () => {
   const [activeTab,setActiveTab]= useState("viewJob")
   const params=useParams()
   const navigate=useNavigate()
-  console.log(params.tab);
+  
   useEffect(()=>{
     setActiveTab(params.tab)
-  },[])
+    console.log(activeTab);
+  },[params.tab])
+
+  const ViewApplicants= ()=>{
+  return( <div className='flex flex-col p-3 w-full  gap-4 rounded-md bg-white text-xs border border-dblue'>
+  <div className='flex gap-2'>
+    <div className='bg-dblue w-10 h-10 rounded-full '></div>
+    <div className='flex flex-col gap-1'>
+      <div className='text-dblue font-bold'>James Shawn</div>
+      <div>Front End Developer</div>
+      <div>Johannesburg, SA</div>
+    </div>
+  </div>
+  <div className='w-full gap-2 flex flex-col'>
+    <div className='w-full grid grid-cols-2 gap-2'>
+      <button className='border border-dblue py-2 rounded-md text-dblue'>View Profile</button>
+      <button className='border border-dblue py-2 rounded-md text-dblue'>View Resume</button>
+    </div>
+    <button className='w-full text-center border border-dblue py-2 rounded-md text-dblue'>Send Message</button>
+  </div>
+</div>)
+  }
+  
   return (
     <div className='md:p-10 bg-lgray flex flex-col gap-2' >
       <div className='w-full'><button className='text-white bg-dgray p-2 rounded-md ml-4 ' onClick={()=>navigate("/tabs/company-jobs")}>Back</button></div>
@@ -39,7 +61,13 @@ const ManageJob = () => {
         <button className={`w-1/2 p-2 rounded-md ${activeTab==="viewJob"?"bg-white text-black":"text-white"}`} onClick={()=>navigate("/manageJob/viewJob")}>View Job</button>
         <button className={`w-1/2 p-2 rounded-md ${activeTab==="viewApplicants"?"bg-white text-black":"text-white"}`} onClick={()=>navigate("/manageJob/viewApplicants")}>View Applicants</button>
       </div>
-      <JobDetails jobPreviewDetails={jobDetails[1]} hideTopbar={true}/>
+      <div className={`${activeTab==="viewJob"?"":"hidden"}`}><JobDetails jobPreviewDetails={jobDetails[1]} hideTopbar={true}/></div>
+      <div className={`${activeTab==="viewApplicants"?"flex flex-col md:grid grid-cols-2 gap-2":"hidden"}`}>
+        <ViewApplicants/>
+        <ViewApplicants/>
+        <ViewApplicants/>
+        <ViewApplicants/>
+      </div>
     </div>
   )
 }

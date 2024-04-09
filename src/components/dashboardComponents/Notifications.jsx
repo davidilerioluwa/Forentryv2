@@ -1,10 +1,10 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { BsEnvelopeFill } from 'react-icons/bs';
-
 import {BiBriefcase,BiNotification,BiBookmark,BiMessageAltDetail} from "react-icons/bi";
+import NotificationsPopup from './NotificationsPopup';
 
 const Notifications = () => {
-
+    const [showPopup,setShowPopup]=useState(false)
     const notifications=()=>{
         return(
             <div className='text-xs flex flex-col gap-2 '>
@@ -26,9 +26,10 @@ const Notifications = () => {
     }
   return (
     <div className='bg-white relative'>
+        <NotificationsPopup showPopup={showPopup} setShowPopup={setShowPopup}/>
         <span className='flex justify-between'>
-            <h3 className='font-bold top-6'>Notifications</h3>
-            <span>See all</span>
+            <h3 className='font-bold top-6 cursor-pointer text-dblue' onClick={()=>setShowPopup(true)}>Notifications</h3>
+            <span className='cursor-pointer text-dblue' onClick={()=>setShowPopup(true)}>See all</span>
         </span>
         <div className='p-2'>
             {notifications()}

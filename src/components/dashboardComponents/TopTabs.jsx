@@ -7,7 +7,7 @@ import state from '../../store/state';
 
 const CreatedJobs=()=>{
   return(
-    <Link to="/tabs/company-jobs" className='flex md:flex-col bg-white rounded-md p-4 md:p-1.5 xl:p-5 justify-between items-start cursor-pointer drop-shadow-lg md:border-b-8 border-dblue md:w-60 lg:w-52' >
+    <Link to="/tabs/candidates" className='flex md:flex-col bg-white rounded-md p-4 md:p-1.5 xl:p-5 justify-between items-start cursor-pointer drop-shadow-lg md:border-b-8 border-dblue md:w-60 lg:w-52' >
     <span className='flex justify-between w-full items-center'>
       <span className=' bg-dblue rounded-full p-3 border border-white '>
         <BiBriefcase className='text-white text-lg xl:text-3xl font-bold'/>
@@ -87,7 +87,7 @@ const Hired=()=>{
 }
 const Messages=()=>{
   return(
-    <Link className='flex justify-between w-full md:w-48 xl:w-64 items-center bg-white p-4 md:p-2 rounded-md h-1/2 drop-shadow-lg'>
+    <Link to="/tabs/messages" className='flex justify-between w-full md:w-48 xl:w-64 items-center bg-white p-4 md:p-2 rounded-md h-1/2 drop-shadow-lg'>
       <div className='flex items-center justify-between md:justify-start gap-2 w-full md:w-fit'>
         <span className='bg-lgray text-lblue p-2 rounded-full w-10 h-10'>
           <BiMessageAltDetail className='w-full h-full text-10xl'/>
