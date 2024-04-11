@@ -29,7 +29,7 @@ const CurrentJobs = () => {
             </div>
         </div>
         <div className='w-full px-2'>
-            <button className='py-2  px-4 text-white bg-dblue rounded-md mt-2 w-full md:w-fit'>Post Job</button>
+            <button onClick={()=>navigate("/post-job")} className='py-2  px-4 text-white bg-dblue rounded-md mt-2 w-full md:w-fit'>Post Job</button>
         </div>
     </div>
   )

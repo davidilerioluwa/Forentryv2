@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import state from "../../store/state";
 import { useSnapshot } from "valtio";
 import UpdateProfile from "../../components/UpdateProfile";
@@ -8,6 +9,7 @@ import { BiEditAlt } from "react-icons/bi";
 import {languagesList,educationList,workExperienceList, certificationsList} from "../../store/resume"
 
 const MyResume = () => {
+  const navigate=useNavigate()
   const snap = useSnapshot(state);
   const [skillsList,setSkillsList]=useState([{id:"1",skill:"Agile"},{id:"2",skill:" C#"},{id:"3",skill:"Java"},{id:"4",skill:"HTML"},{id:"5",skill:"UI/UX"}])
   const [Edit,setEdit]=useState({
@@ -224,8 +226,8 @@ console.log(Edit);
                 <p className="text-dblue font-semibold text-xl">Added Resume</p>
                 <p>Update your personal experience information</p>
               </div>
-              <div className="mt-4">
-                <div className="py-1 px-4 border border-dblue rounded-md flex justify-between">
+              <div onClick={()=> navigate("/resume")} className="mt-4">
+                <div  className="cursor-pointer py-1 px-4 border border-dblue rounded-md flex justify-between">
                   <div className="flex gap-4">
                     <span>
                       <img src={Doc} alt="" />
@@ -247,8 +249,8 @@ console.log(Edit);
                   </div>
                 </div>
               </div>
-              <div className="mt-4">
-                <div className="py-1 px-4 border border-dblue rounded-md flex justify-between">
+              <div onClick={()=> navigate("/resume")} className="mt-4">
+                <div className="py-1 px-4 cursor-pointer border border-dblue rounded-md flex justify-between">
                   <div className="flex gap-4">
                     <span>
                       <img src={Doc} alt="" />
