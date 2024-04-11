@@ -1,46 +1,18 @@
 import ReactPrint from 'react-to-print'
 import { useRef, useState, useEffect } from 'react';
-import Barcode from 'react-barcode';
-
+import state from '../store/state';
 function PdfTemplate(props) {
     const ref = useRef();
-    const [openAirPopup, setAirPopup] = useState(false);
+  
 
-    // const [Products, setProducts] = useState([]);
-
-    const [Item, setItem] = useState('');
-    const [Amount, setAmount] = useState(0);
-
-    const [Discount, setDiscount] = useState(props.discount);
-
-    // const [productName, setProductName] = useState('');
-    // const [productAmout, setProductAmount] = useState(0);
-
-    const [Total, setTotal ] = useState(0);
-
-    const [List, setList] = useState([]);
-
-    const addData = () => {
-        List.push({
-            product: Item,
-            amount: Amount,
-        })
-        console.log(List);
-        setItem('')
-        setAmount('')
-        setAirPopup(false);
-    }
-
-    let sum = 0;
-    List.forEach(amount => {
-        sum += parseInt(amount.amount)
-    })
-    // setTotal(sum)
-    console.log(`Sum is = ${sum}`);
+    useEffect(()=>{
+        state.showFooter=false
+        return(()=>{state.showFooter=true})
+      },[])
 
     return (
-        <div className=' flex flex-col items-center justify-center bg-lgray py-12  overflow-x-auto'>
-            <div  className='bg-white px-8 pt-4 pb-12 m-2 w-[800px] m-auto overflow-x-hidden'>
+        <div className=' flex flex-col items-center justify-center bg-lgray py-12 w-fit md:w-full p-8'>
+            <div  className='bg-white px-8 pt-4 pb-12 m-2 w-[800px] m-auto '>
                 <div className='flex justify-between pb-2 border-b border-dblue text-dblue' >
                     <h1>View Resume</h1>
                     <div className='flex gap-2 '>

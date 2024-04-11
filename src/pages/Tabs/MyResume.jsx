@@ -10,7 +10,7 @@ import {languagesList,educationList,workExperienceList, certificationsList} from
 const MyResume = () => {
   const snap = useSnapshot(state);
   const [skillsList,setSkillsList]=useState([{id:"1",skill:"Agile"},{id:"2",skill:" C#"},{id:"3",skill:"Java"},{id:"4",skill:"HTML"},{id:"5",skill:"UI/UX"}])
-  const [skillEdit,setSkillEdit]=useState({
+  const [Edit,setEdit]=useState({
     property:"none",
     skillIndex:0,
     value:""
@@ -19,14 +19,6 @@ const MyResume = () => {
   const [languageEdit,setLanguageEdit]=useState({
     showPopup:false,
     languageIndex:languagesList.length
-  })
-  const [educationEdit,setEducationEdit]=useState({
-    property:"none",
-    skillIndex:0,
-    value:{
-      degree:"",
-      fieldOfStudy:""
-    }
   })
   const [workExperienceEdit,setWorkExperienceEdit]=useState({
     showPopup:false,
@@ -49,7 +41,7 @@ const MyResume = () => {
 //   setSkillsList(skills)
 //   console.log(skillsList);
 // }
-console.log(skillEdit);
+console.log(Edit);
   // This is function renders skills for skill section
   const Skills = () => {
     return (
@@ -57,7 +49,7 @@ console.log(skillEdit);
       <div>
           <div className="flex justify-between mt-8">
                   <p className="font-semibold">Skills</p>
-                  <small onClick={()=>setSkillEdit({
+                  <small onClick={()=>setEdit({
                     showPopup:"true",
                     skillIndex:skillsList.length
                   })} className="text-dblue font-semibold">Add Skills</small>
@@ -66,7 +58,7 @@ console.log(skillEdit);
         {skillsList.map((skill,index)=>{
           return(
             <span onClick={()=>{
-              setSkillEdit({
+              setEdit({
                 property:"skill",
                 skillIndex:index,
                 value:skill.skill
@@ -121,7 +113,16 @@ console.log(skillEdit);
       <div className="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-2">
         {workExperienceList.map((experience,index)=>{
           return(
-                  <div className="bg-lgray border border-dblue rounded-md p-4 flex justify-between">
+                  <div onClick={()=>{
+                    setEdit({
+                      property:"workExperience",
+                      skillIndex:index,
+                      value:{
+                        company:experience.company,
+                        fieldOfStudy:experience.role
+                      }
+                    })
+                  }} className="bg-lgray border border-dblue rounded-md p-4 flex justify-between">
                     <span>
                       <p className="font-semibold text-sm">{experience.company}</p>
                       <small>{experience.role}</small>
@@ -150,7 +151,7 @@ console.log(skillEdit);
                   {educationList.map((education,index)=>{
                     return(
                           <div onClick={()=>{
-                            setEducationEdit({
+                            setEdit({
                               property:"education",
                               skillIndex:index,
                               value:{
@@ -177,11 +178,11 @@ console.log(skillEdit);
   const SkillsPopup=()=>{
     
     return(
-          <div className={`fixed flex items-center justify-center h-screen w-screen bg-black top-0 left-0 z-40  ${skillEdit.property==="skill"?"":"hidden"}`}
+          <div className={`fixed flex items-center justify-center h-screen w-screen bg-black top-0 left-0 z-40  ${Edit.property==="skill"?"":"hidden"}`}
     style={{ backgroundColor: 'rgba(128, 128, 128, 0.7)' }}
     >
       <div className="relative bg-white   p-8 m-auto my-80 w-full md:w-4/5 xl:w-2/5 rounded-lg max-h-screen overflow-y-auto">
-        <div onClick={()=>setSkillEdit({showPopup:false})} className="absolute top-2 right-2 rounded-md w-8 h-8 bg-red flex items-center justify-center cursor-pointer" >
+        <div onClick={()=>setEdit({showPopup:false})} className="absolute top-2 right-2 rounded-md w-8 h-8 bg-red flex items-center justify-center cursor-pointer" >
           <span className=" text-xl text-white pb-1">x</span>
         </div>
         <h1 className="w-full pb-2 text-center font-bold text-dblue">Notifications</h1>
@@ -206,7 +207,7 @@ console.log(skillEdit);
       <div className="w-11/12 mx-auto">
         <div>
           <div>
-            <h1 className="text-4xl text-dblue font-semibold mb-4" onClick={()=>{setSkill(skillEdit.skillIndex,)}}>
+            <h1 className="text-4xl text-dblue font-semibold mb-4" onClick={()=>{setSkill(Edit.skillIndex,)}}>
               My Resume
             </h1>
             <p className="mb-8">Add and Update your Resume</p>
@@ -306,33 +307,38 @@ console.log(skillEdit);
       </div>
 
       {/* begining of skill popup */}
-      <div className={`fixed flex items-center justify-center h-screen w-screen bg-black top-0 left-0 z-40  ${skillEdit.property==="skill"?"":"hidden"}`}
+      <div className={`fixed flex items-center justify-center h-screen w-screen bg-black p-4 top-0 left-0 z-40  ${Edit.property==="skill"?"":"hidden"}`}
         style={{ backgroundColor: 'rgba(128, 128, 128, 0.7)' }}
       >
-        <div className="relative bg-white   p-8 m-auto my-80 w-full md:w-4/5 xl:w-2/5 rounded-lg max-h-screen overflow-y-auto">
-          <div onClick={()=>setSkillEdit({showPopup:false})} className="absolute top-2 right-2 rounded-md w-8 h-8 bg-red flex items-center justify-center cursor-pointer" >
+        <div className="relative bg-white   p-8 m-auto my-80 w-full md:w-4/5 xl:w-2/5 max-w-lg rounded-lg max-h-screen overflow-y-auto">
+          <div onClick={()=>setEdit({showPopup:false})} className="absolute top-2 right-2 rounded-md w-8 h-8 bg-red flex items-center justify-center cursor-pointer" >
             <span className=" text-xl text-white pb-1">x</span>
           </div>
           <h1 className="w-full pb-2 text-center font-bold text-dblue">Notifications</h1>
             
-            <div className='flex flex-col gap-1 text-sm'>
+            <div className='flex flex-col gap-2 text-sm'>
             <label htmlFor=''>
               Skill
             </label>
-            <input value={skillEdit.value}
+            <input value={Edit.value}
                 type="text"
                 className="border border-dblue rounded-md outline-none p-2"
-                onChange={(e)=>setSkillEdit({...skillEdit,value:e.target.value})}
+                onChange={(e)=>setEdit({...Edit,value:e.target.value})}
             /> 
+            <div className="grid grid-cols-2  gap-4 mt-4 w-full">
+              <button onClick={()=>setEdit({...Edit,property:"none"})} className="cursor-pointer text-white w-full bg-dblue px-6 xs:px-12 py-2 rounded-md">Save</button>
+              <button onClick={()=>setEdit({...Edit,property:"none"})} className="cursor-pointer text-dblue w-full border border-dblue rounded-md px-6 xs:px-12 py-2">Cancel</button>
+            </div>
           </div>
+          
         </div>
       </div>
       {/* end of skill popup */}
-      <div className={`fixed flex items-center justify-center h-screen w-screen bg-black top-0 left-0 z-40  ${educationEdit.property==="education"?"":"hidden"}`}
+      <div className={`fixed flex items-center justify-center h-screen w-screen bg-black p-6 top-0 left-0 z-40  ${Edit.property==="education"?"":"hidden"}`}
         style={{ backgroundColor: 'rgba(128, 128, 128, 0.7)' }}
       >
-        <div className="relative bg-white   p-8 m-auto my-80 w-full md:w-4/5 xl:w-2/5 rounded-lg max-h-screen overflow-y-auto">
-          <div onClick={()=>setEducationEdit({...educationEdit,property:"none"})} className="absolute top-2 right-2 rounded-md w-8 h-8 bg-red flex items-center justify-center cursor-pointer" >
+        <div className="flex flex-col gap-4 relative bg-white   p-8 m-auto my-80 w-full md:w-4/5 xl:w-2/5 rounded-lg max-h-screen overflow-y-auto">
+          <div onClick={()=>setEdit({...Edit,property:"none",value:{degree:"",fieldOfStudy:""}})} className="absolute top-2 right-2 rounded-md w-8 h-8 bg-red flex items-center justify-center cursor-pointer" >
             <span className=" text-xl text-white pb-1">x</span>
           </div>
           <h1 className="w-full pb-2 text-center font-bold text-dblue">Education</h1>
@@ -342,12 +348,12 @@ console.log(skillEdit);
                 Degree
               </label>
               <input 
-                  value={educationEdit.value.degree}
+                  value={Edit.property==="education"?Edit.value.degree:""}
                   type="text"
                   className="border border-dblue rounded-md outline-none p-2"
                   onChange={(e)=>{
                     
-                    setEducationEdit({...educationEdit,value:{...educationEdit.value,degree:e.target.value}})
+                    setEdit({...Edit,value:{...Edit.value,degree:e.target.value}})
                     console.log();
                   }}
               /> 
@@ -357,15 +363,66 @@ console.log(skillEdit);
                 Field of Study
               </label>
               <input 
-                  value={educationEdit.value.fieldOfStudy}
+                  value={Edit.property==="education"?Edit.value.fieldOfStudy:""}
                   type="text"
                   className="border border-dblue rounded-md outline-none p-2"
                   onChange={(e)=>{
                     
-                    setEducationEdit({...educationEdit,value:{...educationEdit.value,fieldOfStudy:e.target.value}})
+                    setEdit({...Edit,value:{...Edit.value,fieldOfStudy:e.target.value}})
                     console.log();
                   }}
               /> 
+            </div>
+            <div className="grid grid-cols-2  gap-4 mt-4 w-full">
+              <button onClick={()=>setEdit({...Edit,property:"none",value:{degree:"",fieldOfStudy:""}})} className="cursor-pointer text-white w-full bg-dblue px-6 xs:px-12 py-2 rounded-md">Save</button>
+              <button onClick={()=>setEdit({...Edit,property:"none",value:{degree:"",fieldOfStudy:""}})} className="cursor-pointer text-dblue w-full border border-dblue rounded-md px-6 xs:px-12 py-2">Cancel</button>
+            </div>
+        </div>
+      </div>
+
+      {/* work experience section */}
+      <div className={`fixed flex items-center justify-center h-screen w-screen bg-black p-6 top-0 left-0 z-40  ${Edit.property==="workExperience"?"":"hidden"}`}
+        style={{ backgroundColor: 'rgba(128, 128, 128, 0.7)' }}
+      >
+        <div className="flex flex-col gap-4 relative bg-white   p-8 m-auto my-80 w-full md:w-4/5 xl:w-2/5 rounded-lg max-h-screen overflow-y-auto">
+          <div onClick={()=>setEdit({...Edit,property:"none"})} className="absolute top-2 right-2 rounded-md w-8 h-8 bg-red flex items-center justify-center cursor-pointer" >
+            <span className=" text-xl text-white pb-1">x</span>
+          </div>
+          <h1 className="w-full pb-2 text-center font-bold text-dblue">Work Experience</h1>
+            
+            <div className='flex flex-col gap-1 text-sm'>
+              <label htmlFor=''>
+                Company
+              </label>
+              <input 
+                  value={Edit.property==="workExperience"?Edit.value.company:""}
+                  type="text"
+                  className="border border-dblue rounded-md outline-none p-2"
+                  onChange={(e)=>{
+                    
+                    setEdit({...Edit,value:{...Edit.value,company:e.target.value}})
+                    console.log();
+                  }}
+              /> 
+            </div>
+            <div className='flex flex-col gap-1 text-sm'>
+              <label htmlFor=''>
+                Role
+              </label>
+              <input 
+                  value={Edit.property==="workExperience"?Edit.value.role:""}
+                  type="text"
+                  className="border border-dblue rounded-md outline-none p-2"
+                  onChange={(e)=>{
+                    
+                    setEdit({...Edit,value:{...Edit.value,role:e.target.value}})
+                    console.log();
+                  }}
+              /> 
+            </div>
+            <div className="grid grid-cols-2  gap-4 mt-4 w-full">
+              <button onClick={()=>setEdit({...Edit,property:"none"})} className="cursor-pointer text-white w-full bg-dblue px-6 xs:px-12 py-2 rounded-md">Save</button>
+              <button onClick={()=>setEdit({...Edit,property:"none"})} className="cursor-pointer text-dblue w-full border border-dblue rounded-md px-6 xs:px-12 py-2">Cancel</button>
             </div>
         </div>
       </div>
