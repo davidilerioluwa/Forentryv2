@@ -3,6 +3,7 @@ import ChatListComponent from "./ChatListComponent"
 import state from '../../store/state'
 import { useSnapshot } from 'valtio'
 import chats from '../../store/chats'
+import { FaCheckDouble } from "react-icons/fa";
 import { CiMenuKebab } from "react-icons/ci"
 import { useState } from 'react'
 import { useEffect } from 'react'
@@ -16,8 +17,12 @@ const Chat = ({setDisplay}) => {
     
     const Message=({chat})=>{
             return(
-                <span className={`w-full flex  ${chat.sender==="me"?"justify-end":""}`}>
-                    <span className={` rounded-md text-xs sm:text-sm w-fit max-w-[80%] p-2 ${chat.sender==="me"?"bg-dblue text-white":"bg-white text-black"}`}>{chat.message}</span>
+                <span className={`w-full flex relative  ${chat.sender==="me"?"justify-end":""}`}>
+                    <span className={` rounded-md text-xs sm:text-sm w-fit max-w-[80%] p-2 pb-6 ${chat.sender==="me"?"bg-dblue text-white pr-12":"bg-white text-black pl-12 "}`}>{chat.message}</span>
+                    <div className={`absolute bottom-0 text-xs flex gap-1 p-1 ${chat.sender==="me"?" text-white ":" text-black "}`}> 
+                        <span><FaCheckDouble/></span>
+                        <span> 12:23pm</span>
+                    </div>
                 </span>)
     }
 
