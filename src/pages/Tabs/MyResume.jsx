@@ -9,6 +9,8 @@ import { BiEditAlt } from "react-icons/bi";
 import {languagesList,educationList,workExperienceList, certificationsList} from "../../store/resume"
 
 const MyResume = () => {
+
+ 
   const navigate=useNavigate()
   const snap = useSnapshot(state);
   const [skillsList,setSkillsList]=useState([{id:"1",skill:"Agile"},{id:"2",skill:" C#"},{id:"3",skill:"Java"},{id:"4",skill:"HTML"},{id:"5",skill:"UI/UX"}])
@@ -17,19 +19,7 @@ const MyResume = () => {
     skillIndex:0,
     value:""
   })
-  const [editIndex,setEditIndex]=useState(2)
-  const [languageEdit,setLanguageEdit]=useState({
-    showPopup:false,
-    languageIndex:languagesList.length
-  })
-  const [workExperienceEdit,setWorkExperienceEdit]=useState({
-    showPopup:false,
-    workExperienceIndex:workExperienceList.length
-  })
-  const [certificationsEdit,setCertificationsEdit]=useState({
-    showPopup:false,
-    certificationsIndex:certificationsList.length
-  })
+  
   
   useEffect(() => {
     state.tab = "myResume";
@@ -52,9 +42,11 @@ console.log(Edit);
           <div className="flex justify-between mt-8">
                   <p className="font-semibold">Skills</p>
                   <small onClick={()=>setEdit({
-                    showPopup:"true",
+                    property:"skill",
+                    value:"",
                     skillIndex:skillsList.length
-                  })} className="text-dblue font-semibold">Add Skills</small>
+                  })} 
+                  className="text-dblue font-semibold cursor-pointer">Add Skills</small>
                 </div>
         <div className="gap-4 mt-4 flex flex-wrap">
         {skillsList.map((skill,index)=>{
@@ -81,7 +73,7 @@ console.log(Edit);
               <div className="mt-8">
                 <div className="flex justify-between">
                   <p className="font-semibold">Certifications</p>
-                  <small className="text-dblue font-semibold">
+                  <small className="text-dblue font-semibold cursor-pointer">
                     Add Certifications
                   </small>
                 </div>
@@ -94,7 +86,7 @@ console.log(Edit);
               <div className="mt-8 mb-8">
                 <div className="flex justify-between">
                   <p className="font-semibold">Languages</p>
-                  <small className="text-dblue font-semibold">
+                  <small className="text-dblue font-semibold cursor-pointer">
                     Add Languages
                   </small>
                 </div>
@@ -108,7 +100,13 @@ console.log(Edit);
     <div className="mt-8">
       <div className="flex justify-between">
         <p className="font-semibold">Work Experience</p>
-        <small className="text-dblue font-semibold">
+        <small 
+          onClick={()=>setEdit({
+            property:"workExperience",
+            value:"",
+            skillIndex:workExperienceList.length
+          })} 
+        className="text-dblue font-semibold cursor-pointer">
           Add Work Experience
         </small>
       </div>
@@ -121,7 +119,7 @@ console.log(Edit);
                       skillIndex:index,
                       value:{
                         company:experience.company,
-                        fieldOfStudy:experience.role
+                        role:experience.role
                       }
                     })
                   }} className="bg-lgray border border-dblue rounded-md p-4 flex justify-between">
@@ -145,7 +143,13 @@ console.log(Edit);
               <div className="mt-8">
                 <div className="flex justify-between">
                   <p className="font-semibold">Education</p>
-                  <small className="text-dblue font-semibold">
+                  <small
+                    onClick={()=>setEdit({
+                      property:"education",
+                      value:"",
+                      skillIndex:educationList.length
+                    })} 
+                  className="text-dblue font-semibold cursor-pointer">
                     Add Education
                   </small>
                 </div>
