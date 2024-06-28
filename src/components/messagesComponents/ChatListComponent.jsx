@@ -12,7 +12,7 @@ const ChatListComponent = ({border,setDisplay,chatDetails}) => {
                 setDisplay?setDisplay("chat"):"";
                 state.activeChat=chatDetails.id
             
-            }} className={`flex justify-between ${border==="border"?" bg-white border border-dblue drop-shadow-lg":""} border-dblue  p-1 rounded-md items-center relative cursor-pointer drop-shadow-2xl w-full`}>
+            }} className={`flex justify-between ${border==="border"?" bg-white  drop-shadow-xl":""} border-dblue  p-1 rounded-md items-center relative cursor-pointer drop-shadow-2xl w-full`}>
                 <div className='flex gap-2 xs:gap-4  '>
                     <span><img className='h-8 w-8 xs:w-12 xs:h-12 bg-vlblue rounded-full object-cover border border-dblue' src={chatDetails.image}/></span>
                         <div className='flex flex-col justify-center'>
@@ -25,8 +25,8 @@ const ChatListComponent = ({border,setDisplay,chatDetails}) => {
                     Active
                 </div>
                 <div className={`flex flex-col text-right gap-1 ${border==="border"?"":"hidden"}` }>
-                    <span className='text-xs bg-vlblue p-1 rounded-md'>0 unread</span>
-                    <span className='text-dgray w-12 text-xs'>{lastMessage.time}</span>
+                    <span className='text-xs font-semibold'>sept 23</span>
+                    <span className='text-xs'>{lastMessage.time}</span>
                 </div>
             </div>
   )

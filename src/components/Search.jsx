@@ -56,7 +56,7 @@ function Search() {
 
 const SearchFilter=({showFilter,setShowFilter})=>{
   return(
-    <div className={`fixed flex items-center justify-center h-screen w-screen bg-black top-0 left-0 z-40 ${showFilter?"":"hidden"}`}
+    <div className={`fixed flex items-center justify-center h-screen w-screen bg-black top-0 left-0 z-40 p-4 ${showFilter?"":"hidden"}`}
     style={{ backgroundColor: 'rgba(128, 128, 128, 0.7)' }}
     >
       
@@ -142,6 +142,7 @@ const SearchFilter=({showFilter,setShowFilter})=>{
                 </div>
               </div>
             </div>
+            <button className="bg-dblue text-white rounded-md py-2 mt-2">Search</button>
         </form>
       </div>
     </div>

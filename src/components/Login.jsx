@@ -1,17 +1,20 @@
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
+import axios from "axios";
 import { GrClose } from "react-icons/gr";
 import { useSnapshot } from "valtio";
 import state from "../store/state";
+import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+
 
 function Login({ setOpenLogin, setOpen }) {
   const [openSignUp, setOpenSignUp] = useState(false);
- 
   return (
-    <section
+    <motion.section
       className="fixed flex top-0 bottom-0 left-0 right-0   p-4  h-full z-50 text-sm"
       style={{ backgroundColor: "rgba(128, 128, 128, 0.8)" }}
     >
+      {}
       <div className="bg-white relative px-6 py-4 m-auto w-full max-w-screen-xs  rounded-lg h-fit overflow-y-auto">
         <GrClose
           className="text-4xl absolute top-2 right-2 ml-auto cursor-pointer bg-lgray p-2 hover:bg-dblue hover:text-white rounded-md"
@@ -30,16 +33,62 @@ function Login({ setOpenLogin, setOpen }) {
           />
         )}
       </div>
-    </section>
+    </motion.section>
   );
 }
 
 function LoginDetails({ setOpenSignUp, setOpenLogin, setOpen }) {
   const snap = useSnapshot(state);
   const navigate=useNavigate()
-  const [accountType, setAccountType] = useState("employer");
+  const [accountType, setAccountType] = useState("employer")
+  const [username, setUsername]= useState("")
+  const [password,setPassword] =useState("")
+  const [incorrectPassword, setIncorrectPassword]= useState(false)
+
+  const authenticate = (e) => {
+    e.preventDefault()
+   state.showLoading= true
+    const createAccountDetails = {
+      username: username,
+      password: password
+    }
+
+    axios.post("/api/account/auth",createAccountDetails,{withCredentials:true})
+    .then((res)=>{
+      const status = res.data.status
+      if(status){
+        state.loggedIn = status
+        localStorage.setItem("userId",res.data.user.id)
+        localStorage.setItem("userToken",res.data.token.access.token);
+        state.accountType = res.data.user.account_type
+        state.showLoading=false
+        navigate("/tabs/dashboard")
+        setOpenLogin(false);
+        console.log(res);
+      }
+    })
+    .catch((err)=>{
+      state.showLoading=false
+      {err.response.data.StatusCode=== "401" || "404"?setIncorrectPassword(true):""}
+    })
+
+  }
   return (
-    <>
+    <motion.div
+   initial="hidden"
+   animate="show"
+   variants={{
+    hidden:{opacity:0,scale:1},
+    show:{opacity:1,scale:1}
+   }}
+    transition={{
+      duration: 0.7,
+      ease: "easeInOut",
+      times: [0, 0.2, 0.5, 0.8, 1],
+      repeat: 0,
+      repeatDelay: 1
+    }}
+    >
       <h1 className="text-center text-black font-bold pb-4 text-xl">
         Login
       </h1>
@@ -56,13 +105,15 @@ function LoginDetails({ setOpenSignUp, setOpenLogin, setOpen }) {
           >
             Continue with Google
         </button>
+        <span className={`text-red text-center text-lg ${incorrectPassword?"":"hidden"}`}>Incorrect username or password</span>
         <div className='flex flex-col gap-1 text-sm'>
           <label htmlFor=''>
             Email Address
           </label>
           <input
-            type="email"
-            placeholder="email"
+          onChange={(e)=>setUsername(e.target.value)}
+            type="username or email"
+            placeholder="username or email"
             className="border border-dblue rounded-md outline-none p-2"
           />
         </div>
@@ -72,6 +123,7 @@ function LoginDetails({ setOpenSignUp, setOpenLogin, setOpen }) {
             Password
           </label>
           <input
+            onChange={(e)=>setPassword(e.target.value)}
             type="password"
             placeholder="password"
             className="border border-dblue  rounded-md outline-none p-2"
@@ -91,14 +143,7 @@ function LoginDetails({ setOpenSignUp, setOpenLogin, setOpen }) {
 
         <button
           className="bg-dblue font-bold hover:bg-lblue h-12 rounded-md text-lgray"
-          onClick={(e) => {
-            e.preventDefault();
-            state.loggedIn = true;
-            state.accountType=accountType
-            setOpenLogin(false);
-            setOpen(false);
-            navigate("/tabs/dashboard")
-          }}
+          onClick={(e) => {authenticate(e)}}
         >
           LOGIN
         </button>
@@ -113,14 +158,57 @@ function LoginDetails({ setOpenSignUp, setOpenLogin, setOpen }) {
           SignUp
         </span>
       </p>
-    </>
+    </motion.div>
   );
 }
 
 function SignUpDetails({ setOpenSignUp }) {
     const [accountType, setAccountType] = useState("employer");
+   
+    const [username, setUsername]= useState("")
+    const [password,setPassword] =useState("")
+  
+    const authenticate = () => {
+      // state.loggedIn = true;
+      // state.accountType=accountType
+      // setOpenLogin(false);
+      // setOpen(false);
+      // navigate("/tabs/dashboard")
+     
+      const createAccountDetails = {
+        username: username,
+        password: password
+      }
+  
+      axios.post("/api/account/create",createAccountDetails,{withCredentials:true})
+      .then((res)=>{
+        const status = res.data.status
+        if(status){
+          state.loggedIn = status
+          state.accountType = res.data.user.account_type
+          console.log(res.data);
+        }
+      })
+      .catch((err)=>console.log(err))
+
+    }
+    
   return (
-    <>
+    <motion.div
+   initial="hidden"
+   animate="show"
+   variants={{
+    hidden:{opacity:0},
+    show:{opacity:1}
+   }}
+    transition={{
+      duration: 0.7,
+      ease: "easeInOut",
+      times: [0, 0.2, 0.5, 0.8, 1],
+      repeat: 0,
+      repeatDelay: 1
+    }}
+    >
       <h1 className="text-center text-black font-bold pb-4 text-xl">
         Create a new <span className="text-dblue text-2xl">forEntry</span>{" "}
         account
@@ -143,8 +231,9 @@ function SignUpDetails({ setOpenSignUp }) {
             Email Address
           </label>
           <input
-            type="email"
-            placeholder="email"
+          onChange={(e)=>setUsername(e.target.value)}
+            type="username or email"
+            placeholder="username or email"
             className="border border-dblue rounded-md outline-none p-2"
           />
         </div>
@@ -154,6 +243,7 @@ function SignUpDetails({ setOpenSignUp }) {
             Password
           </label>
           <input
+            onChange={(e)=>setPassword(e.target.value)}
             type="password"
             placeholder="password"
             className="border border-dblue  rounded-md outline-none p-2"
@@ -170,14 +260,7 @@ function SignUpDetails({ setOpenSignUp }) {
 
         <button
           className="bg-dblue font-bold hover:bg-lblue h-12 rounded-md text-lgray"
-          onClick={(e) => {
-            e.preventDefault();
-            state.loggedIn = true;
-            state.accountType=accountType
-            setOpenLogin(false);
-            setOpen(false);
-            navigate("/tabs/dashboard")
-          }}
+          onClick={(e)=>authenticate(e)}
         >
           LOGIN
         </button>
@@ -191,7 +274,7 @@ function SignUpDetails({ setOpenSignUp }) {
           SignIn
         </span>
       </p>
-    </>
+    </motion.div>
   );
 }
 

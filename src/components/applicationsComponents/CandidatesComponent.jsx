@@ -20,7 +20,7 @@ const ApplicationsComponent = () => {
           <button className='border border-dblue py-2 rounded-md text-dblue'>View Profile</button>
           <button className='border border-dblue py-2 rounded-md text-dblue' onClick={()=>navigate("/resume")}>View Resume</button>
         </div>
-        <button className='w-full text-center border border-dblue py-2 rounded-md text-dblue'>Send Message</button>
+        <button onClick={()=>navigate("/tabs/messages")} className='w-full text-center border border-dblue py-2 rounded-md text-dblue'>Send Message</button>
       </div>
   </div>
   )
