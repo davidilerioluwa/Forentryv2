@@ -45,8 +45,8 @@ function LoginDetails({ setOpenSignUp, setOpenLogin, setOpen }) {
   const [password,setPassword] =useState("")
   const [incorrectPassword, setIncorrectPassword]= useState(false)
 
-  const authenticate = () => {
-
+  const authenticate = (e) => {
+    e.preventDefault()
    state.showLoading= true
     const createAccountDetails = {
       username: username,
@@ -112,8 +112,8 @@ function LoginDetails({ setOpenSignUp, setOpenLogin, setOpen }) {
           </label>
           <input
           onChange={(e)=>setUsername(e.target.value)}
-            type="email"
-            placeholder="email"
+            type="username or email"
+            placeholder="username or email"
             className="border border-dblue rounded-md outline-none p-2"
           />
         </div>
@@ -232,8 +232,8 @@ function SignUpDetails({ setOpenSignUp }) {
           </label>
           <input
           onChange={(e)=>setUsername(e.target.value)}
-            type="email"
-            placeholder="email"
+            type="username or email"
+            placeholder="username or email"
             className="border border-dblue rounded-md outline-none p-2"
           />
         </div>
@@ -260,7 +260,7 @@ function SignUpDetails({ setOpenSignUp }) {
 
         <button
           className="bg-dblue font-bold hover:bg-lblue h-12 rounded-md text-lgray"
-          onClick={()=>authenticate()}
+          onClick={(e)=>authenticate(e)}
         >
           LOGIN
         </button>
