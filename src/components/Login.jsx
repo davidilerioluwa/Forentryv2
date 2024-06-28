@@ -64,11 +64,12 @@ function LoginDetails({ setOpenSignUp, setOpenLogin, setOpen }) {
         state.showLoading=false
         navigate("/tabs/dashboard")
         setOpenLogin(false);
+        console.log(res);
       }
     })
     .catch((err)=>{
       state.showLoading=false
-      {err.response.data.StatusCode=== "401"?setIncorrectPassword(true):""}
+      {err.response.data.StatusCode=== "401" || "404"?setIncorrectPassword(true):""}
     })
 
   }
