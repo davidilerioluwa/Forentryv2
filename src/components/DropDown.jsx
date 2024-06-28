@@ -48,6 +48,8 @@ const CandidateDropdown=({tab})=>{
               alert("sucessfully logged out")
               navigate("/")
               state.loggedIn=false
+              localStorage.setItem("userId","")
+              localStorage.setItem("userToken","");
               setOpenDropdown(false)
               
             }}

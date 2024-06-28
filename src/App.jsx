@@ -23,11 +23,20 @@ import EditJob from './pages/EditJob';
 import ManageJob from './pages/ManageJob';
 import SubmitApplication from './pages/SubmitApplication';
 import Resume from "./pages/Resume"
+import state from './store/state';
+import { useSnapshot } from 'valtio';
+import Loading from './components/Loading';
 
 function App() {
+  const snap = useSnapshot(state)
+  
+  state.userToken=localStorage.getItem("userToken")
+  state.userId=localStorage.getItem("userId")
+  if(state.userToken){state.loggedIn= true}
   return (
     <>
       <Navbar/>
+      {snap.showLoading?<Loading/>:""}
       <Routes>
         <Route path='' element={<Main />} />
         <Route path='post-job' element={<PostJob />}/>

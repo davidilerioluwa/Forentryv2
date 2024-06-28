@@ -10,9 +10,11 @@ const state=proxy({
     salary:{},
     benefits:{}
   },
+  userToken:"",
   activeChat:1,
   showFooter:true,
   showNavbar:true,
+  showLoading: false
 
 })
 export default state

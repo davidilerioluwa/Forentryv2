@@ -12,7 +12,6 @@ import Aside from './Aside';
 function Navbar({Show}) {
   const [open, setOpen] = useState(false);
   const [openLogin, setOpenLogin] = useState(false);
-  const [userLogin, setUserLogin] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(false);
 
   const snap=useSnapshot(state)
