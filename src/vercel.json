@@ -1,12 +1,8 @@
 {
     "rewrites": [
         {
-            "source": "/api/(.*)",
-            "destination": "https://api.forentry.io"
-        },
-        {
-            "source": "/(.*)",
-            "destination": "/"
+            "source": "/api/:path*",
+            "destination": "https://api.forentry.io/:path*"
         }
     ]
 }
