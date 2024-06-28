@@ -92,7 +92,7 @@ function LoginDetails({ setOpenSignUp, setOpenLogin, setOpen }) {
       <h1 className="text-center text-black font-bold pb-4 text-xl">
         Login
       </h1>
-      <form action='' className='flex flex-col gap-4'>
+      <form action='' className='flex flex-col gap-4' onSubmit={(e) => {authenticate(e)}}>
         <div className="w-full flex justify-center text-vdblue">
           <div className=" border border-dblue p-2 rounded-md flex gap-2 justify-center text-sm ">
             <span className={`${accountType==="employer"?"bg-dblue text-white":""} p-2 rounded-md cursor-pointer`} onClick={()=>setAccountType("employer")}>Employer</span>
@@ -213,7 +213,7 @@ function SignUpDetails({ setOpenSignUp }) {
         Create a new <span className="text-dblue text-2xl">forEntry</span>{" "}
         account
       </h1>
-      <form action='' className='flex flex-col gap-4'>
+      <form action='' className='flex flex-col gap-4' onSubmit={(e) => {authenticate(e)}}>
         <div className="w-full flex justify-center text-vdblue">
           <div className=" border border-dblue p-2 rounded-md flex gap-2 justify-center text-sm ">
             <span className={`${accountType==="employer"?"bg-dblue text-white":""} p-2 rounded-md cursor-pointer`} onClick={()=>setAccountType("employer")}>Employer</span>

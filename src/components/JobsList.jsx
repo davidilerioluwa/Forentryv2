@@ -47,7 +47,7 @@ const Jobs=({job})=>{
 
 const JobsList = ({setJobId,id}) => {
   
-    axios.get("http://api.forentry.io/jobs")
+    axios.get("https://api.forentry.io/jobs")
     .then((res)=>console.log(res))
     .catch((err)=>console.log(err))
 
