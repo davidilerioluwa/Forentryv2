@@ -9,14 +9,12 @@ import state from '../store/state';
 
 import DropDown from './DropDown';
 import Aside from './Aside';
-function Navbar({Show}) {
+function Navbar() {
   const [open, setOpen] = useState(false);
   const [openLogin, setOpenLogin] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(false);
 
   const snap=useSnapshot(state)
-
-//  console.log(dontShow);
 
   return (
     <header className={`h-16 bg-gradient-to-r from-white via-vlblue to-white ${snap.showNavbar?"":"hidden sm:block"}`}>
@@ -66,7 +64,7 @@ function Navbar({Show}) {
       <Aside open={open} setOpen={setOpen} setOpenLogin={setOpenLogin}/>
       {/* LOGIN */}
 
-      {openLogin && <Login setOpenLogin={setOpenLogin} setOpen={setOpen}/>}
+      {openLogin && <Login setOpenLogin={setOpenLogin}/>}
       {/* Dropdown */}
       {openDropdown && <DropDown position={"fixed top-[75px] right-[15px]"} setOpenDropdown={setOpenDropdown}/>}
     </header>
