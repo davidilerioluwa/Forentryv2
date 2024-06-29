@@ -14,7 +14,8 @@ const state=proxy({
   activeChat:1,
   showFooter:true,
   showNavbar:true,
-  showLoading: false
+  showLoading: false,
+  email:""
 
 })
 export default state

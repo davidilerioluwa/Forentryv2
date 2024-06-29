@@ -26,6 +26,7 @@ import Resume from "./pages/Resume"
 import state from './store/state';
 import { useSnapshot } from 'valtio';
 import Loading from './components/Loading';
+import ActivateAccount from './components/ActivateAccount';
 
 function App() {
   const snap = useSnapshot(state)
@@ -48,6 +49,7 @@ function App() {
         <Route path='manageJob/:tab' element={<ManageJob/>}/>
         <Route path='submitApplication/:id' element={<SubmitApplication/>}/>
         <Route path="resume" element={<Resume/>}/>
+        <Route path='activateAccount' element={<ActivateAccount/>}/>
         <Route path='tabs' element={<Tabs/>}>       
           <Route path="dashboard" element={<Dashboard/>}/>
           <Route path="companyProfile" element={<CompanyProfile/>}/>

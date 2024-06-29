@@ -13,17 +13,17 @@ const Jobs=({job})=>{
     const viewport=window.innerWidth
     console.log(job.skills);
     const [employerDetails,setEmployerDetails] = useState({})
-    useEffect(()=>{
-        axios.get("https://api.forentry.io/account/3")
-        .then((res)=>{
-            // const employerData=res.data
-            // setJobs(employerData)
-            if(job.id==2){console.log(res)}
-        })
-        .catch((err)=>{
-            if(job.id==2){console.log(err)}
-        })
-    })
+    // useEffect(()=>{
+    //     axios.get("https://api.forentry.io/account/3")
+    //     .then((res)=>{
+    //         // const employerData=res.data
+    //         // setJobs(employerData)
+    //         if(job.id==2){console.log(res)}
+    //     })
+    //     .catch((err)=>{
+    //         if(job.id==2){console.log(err)}
+    //     })
+    // })
     return(
         <div 
             to={`/jobs/${job.id}`}

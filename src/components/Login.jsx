@@ -32,6 +32,7 @@ function LoginDetails({ action,setAction,setOpenLogin}) {
   const [accountType, setAccountType] = useState("employer")
   const [username, setUsername]= useState("")
   const [password,setPassword] =useState("")
+  const [email,setEmail]= useState("")
   const [incorrectPassword, setIncorrectPassword]= useState(false)
 
   const authenticate = (e) => {
@@ -64,29 +65,33 @@ function LoginDetails({ action,setAction,setOpenLogin}) {
   }
 
 
-  const createAccount = () => {
+  const createAccount = (e) => {
           // state.loggedIn = true;
           // state.accountType=accountType
           // setOpenLogin(false);
           // setOpen(false);
           // navigate("/tabs/dashboard")
-         state.showLoading= true
+          e.preventDefault()
+        //  state.showLoading= true
           const createAccountDetails = {
             username: username,
             email:email,
-            password: password
+            password: password,
+            account_type:state.accountType
           }
       
           axios.post("/api/account/create",createAccountDetails)
           .then((res)=>{
-            const status = res.data.status
+            const status = res.status
             if(status==201){
               state.loggedIn = status
               state.accountType = res.data.user.account_type
               state.showLoading=false
+              state.email= res.data.user.email
               console.log(res.data);
-
+              navigate("/activateAccount")
             }
+            console.log(res);
           })
           .catch((err)=>console.log(err))
     
