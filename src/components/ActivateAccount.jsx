@@ -2,9 +2,11 @@ import axios from 'axios'
 import React, { useState } from 'react'
 import { useSnapshot } from 'valtio'
 import state from '../store/state'
+import { useNavigate } from 'react-router-dom'
 
 const ActivateAccount = () => {
     const snap=useSnapshot(state)
+    const navigate= useNavigate()
     const [otp,setOtp] = useState("")
     console.log(otp);
     const activate = (e)=>{
