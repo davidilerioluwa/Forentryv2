@@ -72,7 +72,7 @@ function LoginDetails({ action,setAction,setOpenLogin}) {
           // setOpen(false);
           // navigate("/tabs/dashboard")
           e.preventDefault()
-        //  state.showLoading= true
+         state.showLoading= true
           const createAccountDetails = {
             username: username,
             email:email,
@@ -88,6 +88,7 @@ function LoginDetails({ action,setAction,setOpenLogin}) {
               state.accountType = res.data.user.account_type
               state.showLoading=false
               state.email= res.data.user.email
+              setOpenLogin(false)
               console.log(res.data);
               navigate("/activateAccount")
             }
