@@ -34,16 +34,34 @@ function LoginDetails({ action,setAction,setOpenLogin}) {
   const [password,setPassword] =useState("")
   const [email,setEmail]= useState("")
   const [incorrectPassword, setIncorrectPassword]= useState(false)
+  const [usernameorPassword,setUsernameorPassword] = useState("")
 
+  
+console.log(usernameorPassword);
   const authenticate = (e) => {
     e.preventDefault()
-   state.showLoading= true
-    const createAccountDetails = {
-      username: username,
-      password: password
+    let loginDetails
+    const regex=  /^[a-zA-Z0-9.!#$%&'+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)$/;
+    // console.log(vale);
+    // const value= ""
+    
+    if(usernameorPassword.match(regex)){
+      setEmail(usernameorPassword)
+       loginDetails = {
+        password: password,
+        email:usernameorPassword
+      }
+    }else{
+      setUsername(usernameorPassword)
+      loginDetails = {
+        username: usernameorPassword,
+        password: password
+      }
     }
 
-    axios.post("/api/account/auth",createAccountDetails)
+   state.showLoading= true
+    console.log(loginDetails);
+    axios.post("/api/account/auth",loginDetails)
     .then((res)=>{
       const status = res.data.status
       if(status){
@@ -118,10 +136,13 @@ function LoginDetails({ action,setAction,setOpenLogin}) {
       </h1>
       <form action='' className='flex flex-col gap-4' onSubmit={(e) => {authenticate(e)}}>
         <div className="w-full flex justify-center text-vdblue">
+          {action==="signIn"?""
+          :
           <div className=" border border-dblue p-2 rounded-md flex gap-2 justify-center text-sm ">
             <span className={`${accountType==="employer"?"bg-dblue text-white":""} p-2 rounded-md cursor-pointer`} onClick={()=>setAccountType("employer")}>Employer</span>
             <span className={`${accountType==="candidate"?"bg-dblue text-white":""} p-2 rounded-md cursor-pointer`}  onClick={()=> setAccountType("candidate")}> Job Seeker</span>
           </div>
+          }
         </div>
         <button
             type="submit"
@@ -132,10 +153,10 @@ function LoginDetails({ action,setAction,setOpenLogin}) {
         <span className={`text-red text-center text-lg ${incorrectPassword?"":"hidden"}`}>Incorrect username or password</span>
         <div className={`flex flex-col gap-1 text-sm ${action==="signIn"?"":"hidden"}`}>
           <label htmlFor=''>
-            Email Address
+            Email Address or Username
           </label>
           <input
-          onChange={(e)=>setUsername(e.target.value)}
+          onChange={(e)=>setUsernameorPassword(e.target.value)}
             type="username or email"
             placeholder="username or email"
             className="border border-dblue rounded-md outline-none p-2"
