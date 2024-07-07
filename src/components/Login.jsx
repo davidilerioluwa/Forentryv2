@@ -11,7 +11,7 @@ function Login({ setOpenLogin }) {
   const [action,setAction] = useState("signIn")
   return (
     <motion.section
-      className="fixed flex top-0 bottom-0 left-0 right-0   p-4  h-full z-50 text-sm"
+      className="fixed flex top-0 bottom-0 left-0 right-0   p-4  h-full z-40 text-sm"
       style={{ backgroundColor: "rgba(128, 128, 128, 0.8)" }}
     >
       {}
@@ -95,9 +95,10 @@ console.log(usernameorPassword);
             username: username,
             email:email,
             password: password,
-            account_type:state.accountType
+            account_type:accountType
           }
-      
+          
+      console.log(createAccountDetails);
           axios.post("/api/account/create",createAccountDetails)
           .then((res)=>{
             const status = res.status
@@ -134,7 +135,13 @@ console.log(usernameorPassword);
       <h1 className="text-center text-black font-bold pb-4 text-xl">
         Login
       </h1>
-      <form action='' className='flex flex-col gap-4' onSubmit={(e) => {authenticate(e)}}>
+      <form action='' className='flex flex-col gap-4' onSubmit={(e) =>{
+          if(action==="signIn"){
+            authenticate(e)
+          }else{
+            createAccount(e)
+          }
+      } }>
         <div className="w-full flex justify-center text-vdblue">
           {action==="signIn"?""
           :
@@ -218,7 +225,7 @@ console.log(usernameorPassword);
             }
           }}
         >
-          LOGIN
+          {action==="signIn"?"Login":"Create"}
         </button>
       </form>
 

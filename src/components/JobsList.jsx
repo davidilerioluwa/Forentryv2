@@ -3,6 +3,7 @@ import { BiBriefcase,BiCurrentLocation,BiTime,BiMoney } from 'react-icons/bi'
 import { Link, useNavigate } from 'react-router-dom'
 import jobsArr from '../store/jobsArr'
 import axios from 'axios'
+import state from "../store/state"
 
 
 
@@ -13,17 +14,17 @@ const Jobs=({job})=>{
     const viewport=window.innerWidth
     console.log(job.skills);
     const [employerDetails,setEmployerDetails] = useState({})
-    // useEffect(()=>{
-    //     axios.get("https://api.forentry.io/account/3")
-    //     .then((res)=>{
-    //         // const employerData=res.data
-    //         // setJobs(employerData)
-    //         if(job.id==2){console.log(res)}
-    //     })
-    //     .catch((err)=>{
-    //         if(job.id==2){console.log(err)}
-    //     })
-    // })
+    useEffect(()=>{
+        axios.get("https://api.forentry.io/account/2/employer")
+        .then((res)=>{
+            // const employerData=res.data
+            // setJobs(employerData)
+            if(job.id==2){console.log(res)}
+        })
+        .catch((err)=>{
+            if(job.id==2){console.log(err)}
+        })
+    })
     return(
         <div 
             to={`/jobs/${job.id}`}
@@ -66,11 +67,13 @@ const JobsList = ({setJobId,id}) => {
   const [jobs,setJobs] = useState([])
    
   useEffect(()=>{
+    // state.showLoading=true
     const  getJobs= ()=>{
-        axios.get("/api/jobs/",{withCredentials:true})
+        axios.get("https://api.forentry.io/jobs/",{withCredentials:true})
         .then((res)=>{
             const allJobs=res.data.data
             setJobs(allJobs)
+            state.showLoading=false
         })
         .catch((err)=>console.log(err))
    }

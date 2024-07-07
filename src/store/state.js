@@ -15,7 +15,7 @@ const state=proxy({
   showFooter:true,
   showNavbar:true,
   showLoading: false,
-  email:""
+  email:"davidilerioluwa1998@gmail.com"
 
 })
 export default state

@@ -46,11 +46,11 @@ function PostJob({customClasses,removeDropShadow}) {
 
   const jobForm={
     email: email,
-    jobTitle: jobTitle,
+    title: jobTitle,
     location: location,
     remotePosition: remotePosition,
-    employmentType: employmentType,
-    jobDescription: jobDescription,
+    contract_type: employmentType,
+    description: jobDescription,
     benefits: benefits,
     salary:salary,
     companyDetails:companyDetails

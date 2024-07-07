@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 
 const Loading = () => {
   return (
-    <div className='fixed flex justify-center items-center z-50 w-screen h-screen bg-black bg-opacity-20'
+    <div className='fixed flex justify-center items-center z-40 w-screen h-screen bg-black bg-opacity-20'
    
     >
         <motion.span className='w-20 h-4 bg-dblue rounded-md'
