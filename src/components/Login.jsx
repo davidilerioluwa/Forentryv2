@@ -88,13 +88,13 @@ function LoginDetails({ action,setAction,setOpenLogin}) {
           console.log(err.response.data.StatusCode);
           break;
         case "Invalid Credentials":
-          setIncorrectPassword(true)
+          setError("Incorrect username or password")
         default:
           break;
 
       }
       if(err.response.data.detail==="No Account matches the given query."){
-        setIncorrectPassword(true)
+        setError("Incorrect username or password")
       }
     })
   }
