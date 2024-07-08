@@ -91,8 +91,11 @@ function LoginDetails({ action,setAction,setOpenLogin}) {
           setIncorrectPassword(true)
         default:
           break;
+
       }
-      // console.log(err);
+      if(err.response.data.detail==="No Account matches the given query."){
+        setIncorrectPassword(true)
+      }
     })
   }
 
