@@ -1,19 +1,19 @@
 import axios from 'axios'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useSnapshot } from 'valtio'
 import state from '../store/state'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate,useParams } from 'react-router-dom'
 
 const ActivateAccount = () => {
+    const {from}=useParams()
+    console.log(from);
     const snap=useSnapshot(state)
     const navigate= useNavigate()
     const [otp,setOtp] = useState("")
-    console.log(otp);
-
     const resendOtp= ()=>{
         axios.post("https://api.forentry.io/account/activate/resend",{email:state.email})
         .then((res)=>{
-          console.log(res.response);
+          console.log(res);
         })
         .catch((err)=>console.log(err))
     }
@@ -33,6 +33,11 @@ const ActivateAccount = () => {
         })
         .catch((err)=>console.log(err))
     }
+    useEffect(()=>{
+        if(from =="signIn"){
+            resendOtp()
+        }
+    },[])
   return (
     <div className='h-screen w-full flex justify-center items-center'>
         <form className='bg-white h-fit w-80 drop-shadow-md p-4 rounded-md flex flex-col gap-4 items-center'>

@@ -49,7 +49,7 @@ function App() {
         <Route path='manageJob/:tab' element={<ManageJob/>}/>
         <Route path='submitApplication/:id' element={<SubmitApplication/>}/>
         <Route path="resume" element={<Resume/>}/>
-        <Route path='activateAccount' element={<ActivateAccount/>}/>
+        <Route path='activateAccount/:from' element={<ActivateAccount/>}/>
         <Route path='tabs' element={<Tabs/>}>       
           <Route path="dashboard" element={<Dashboard/>}/>
           <Route path="companyProfile" element={<CompanyProfile/>}/>

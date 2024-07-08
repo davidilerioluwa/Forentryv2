@@ -5,6 +5,7 @@ import { useSnapshot } from "valtio";
 import state from "../store/state";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import InactivePopup from "./InactivePopup";
 
 
 function Login({ setOpenLogin }) {
@@ -17,7 +18,7 @@ function Login({ setOpenLogin }) {
       {}
       <div className="bg-white relative px-6 py-4 m-auto w-full max-w-screen-xs  rounded-lg h-fit overflow-y-auto">
         <GrClose
-          className="text-4xl absolute top-2 right-2 ml-auto cursor-pointer bg-lgray p-2 hover:bg-dblue hover:text-white rounded-md"
+          className="text-4xl  absolute top-2 right-2 ml-auto cursor-pointer bg-red text-white p-2  rounded-md"
           onClick={() => setOpenLogin(false)}
         />
           <LoginDetails action={action} setAction={setAction} setOpenLogin={setOpenLogin} />
@@ -35,9 +36,10 @@ function LoginDetails({ action,setAction,setOpenLogin}) {
   const [email,setEmail]= useState("")
   const [incorrectPassword, setIncorrectPassword]= useState(false)
   const [usernameorPassword,setUsernameorPassword] = useState("")
-
-  
-console.log(usernameorPassword);
+  const [showInactivePopup,setShowInactivePopup] =useState(false)
+  const [usernameTaken,setUsernameTaken]=useState(false)
+  const [emailTaken,setEmailTaken]=useState(false)
+  const [error,setError]=useState("")
   const authenticate = (e) => {
     e.preventDefault()
     let loginDetails
@@ -77,20 +79,32 @@ console.log(usernameorPassword);
     })
     .catch((err)=>{
       state.showLoading=false
-      {err.response.data.StatusCode=== "401" || "404"?setIncorrectPassword(true):""}
-      console.log(err);
+      switch (err.response.data.message) {
+        case "Account not activated":
+          state.email= usernameorPassword
+          console.log(usernameorPassword);
+            setShowInactivePopup(true)
+          console.log(err.response.data.StatusCode);
+          break;
+        case "Invalid Credentials":
+          setIncorrectPassword(true)
+        default:
+          break;
+      }
+      // console.log(err);
     })
   }
 
 
   const createAccount = (e) => {
+    
           // state.loggedIn = true;
           // state.accountType=accountType
           // setOpenLogin(false);
           // setOpen(false);
           // navigate("/tabs/dashboard")
           e.preventDefault()
-         state.showLoading= true
+        //  state.showLoading= true
           const createAccountDetails = {
             username: username,
             email:email,
@@ -108,12 +122,26 @@ console.log(usernameorPassword);
               state.showLoading=false
               state.email= res.data.user.email
               setOpenLogin(false)
+              setEmailTaken(false)
+              setUsernameTaken(false)
               console.log(res.data);
-              navigate("/activateAccount")
+              setShowInactivePopup(true)
+            }else if(res.errors){
+                console.log(res.errors);
             }
-            console.log(res);
+            
           })
-          .catch((err)=>console.log(err))
+          .catch((err)=>{
+            console.log(err);
+            if(err.response.data.errors){
+              if(err.response.data.errors.find(()=>"Username already exists")){
+                setError("username already taken, try using a different username")
+              }
+            }else if(err.response.data.email=="Email already exists"){
+                setError("Email already exists")
+                console.log(true);
+            }
+          })
     
         }
   return (
@@ -132,6 +160,7 @@ console.log(usernameorPassword);
       repeatDelay: 1
     }}
     >
+      <InactivePopup setShowPopup={setShowInactivePopup} showPopup={showInactivePopup} setOpenLogin={setOpenLogin} from={action}/>
       <h1 className="text-center text-black font-bold pb-4 text-xl">
         Login
       </h1>
@@ -139,7 +168,13 @@ console.log(usernameorPassword);
           if(action==="signIn"){
             authenticate(e)
           }else{
-            createAccount(e)
+            const regex=  /^[a-zA-Z0-9.!#$%&'+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)$/;
+            if(email.match(regex)){
+              createAccount(e)
+            }else{
+              e.preventDefault()
+              setError("Invalid Email Address")
+            }
           }
       } }>
         <div className="w-full flex justify-center text-vdblue">
@@ -158,45 +193,54 @@ console.log(usernameorPassword);
             Continue with Google
         </button>
         <span className={`text-red text-center text-lg ${incorrectPassword?"":"hidden"}`}>Incorrect username or password</span>
-        <div className={`flex flex-col gap-1 text-sm ${action==="signIn"?"":"hidden"}`}>
+        <span className={`text-red text-center text-lg ${error?"":"hidden"}`}>{error}</span>
+        
+        {action==="signIn"?<div className={`flex flex-col gap-1 text-sm ${action==="signIn"?"":"hidden"}`}>
           <label htmlFor=''>
             Email Address or Username
           </label>
           <input
           onChange={(e)=>setUsernameorPassword(e.target.value)}
+            required
             type="username or email"
             placeholder="username or email"
             className="border border-dblue rounded-md outline-none p-2"
           />
-        </div>
-        <div className={`flex flex-col gap-1 text-sm ${action==="signUp"?"":"hidden"}`}>
+        </div>:""}
+
+        {action==="signUp"?<div className={`flex flex-col gap-1 text-sm `}>
           <label htmlFor=''>
             Email Address
           </label>
           <input
+          required
           onChange={(e)=>setEmail(e.target.value)}
             type=" email"
             placeholder="email"
             className="border border-dblue rounded-md outline-none p-2"
           />
-      </div>
-      <div className={`flex flex-col gap-1 text-sm ${action==="signUp"?"":"hidden"}`}>
+      </div>:""}
+
+      {action==="signUp"?<div className={`flex flex-col gap-1 text-sm `}>
           <label htmlFor=''>
           Username
           </label>
           <input
+          required
           onChange={(e)=>setUsername(e.target.value)}
             type="username"
             placeholder="username"
             className="border border-dblue rounded-md outline-none p-2"
           />
-      </div>
+      </div>:""}
+      
 
         <div className="flex flex-col gap-1 text-sm">
           <label htmlFor="">
             Password
           </label>
           <input
+          required
             onChange={(e)=>setPassword(e.target.value)}
             type="password"
             placeholder="password"
@@ -217,13 +261,7 @@ console.log(usernameorPassword);
 
         <button
           className="bg-dblue font-bold hover:bg-lblue h-12 rounded-md text-lgray"
-          onClick={(e) => {
-            if(action==="signIn"){
-              authenticate(e)
-            }else{
-              createAccount(e)
-            }
-          }}
+          type="submit"
         >
           {action==="signIn"?"Login":"Create"}
         </button>
@@ -233,7 +271,10 @@ console.log(usernameorPassword);
         Don't have an account?
         <span
           className="font-bold text-dblue hover:text-dblue cursor-pointer pl-2"
-          onClick={() => setAction("signUp")}
+          onClick={() => {
+            setAction("signUp")
+            setError("")
+          }}
         >
           SignUp
         </span>
@@ -243,7 +284,10 @@ console.log(usernameorPassword);
         Already have an account?
         <span
          className="font-bold text-dblue hover:text-dblue cursor-pointer pl-2"
-           onClick={() => setAction("signIn")}
+           onClick={() => {
+            setAction("signIn")
+            setError("")
+           }}
          >
            SignIn
          </span>
@@ -252,134 +296,5 @@ console.log(usernameorPassword);
     </motion.div>
   );
 }
-
-// function SignUpDetails({ setOpenSignUp }) {
-//     const [accountType, setAccountType] = useState("employer");
-   
-//     const [username, setUsername]= useState("")
-//     const [password,setPassword] =useState("")
-//     const [email,setEmail] = useState("")
-  
-//     const authenticate = () => {
-//       // state.loggedIn = true;
-//       // state.accountType=accountType
-//       // setOpenLogin(false);
-//       // setOpen(false);
-//       // navigate("/tabs/dashboard")
-     
-//       const createAccountDetails = {
-//         username: username,
-//         email:email,
-//         password: password
-//       }
-  
-//       axios.post("/api/account/create",createAccountDetails)
-//       .then((res)=>{
-//         const status = res.data.status
-//         if(status){
-//           state.loggedIn = status
-//           state.accountType = res.data.user.account_type
-//           console.log(res.data);
-//         }
-//       })
-//       .catch((err)=>console.log(err))
-
-//     }
-    
-//   return (
-//     <motion.div
-//    initial="hidden"
-//    animate="show"
-//    variants={{
-//     hidden:{opacity:0},
-//     show:{opacity:1}
-//    }}
-//     transition={{
-//       duration: 0.7,
-//       ease: "easeInOut",
-//       times: [0, 0.2, 0.5, 0.8, 1],
-//       repeat: 0,
-//       repeatDelay: 1
-//     }}
-//     >
-//       <h1 className="text-center text-black font-bold pb-4 text-xl">
-//         Create a new <span className="text-dblue text-2xl">forEntry</span>{" "}
-//         account
-//       </h1>
-//       <form action='' className='flex flex-col gap-4' onSubmit={(e) => {authenticate(e)}}>
-//         <div className="w-full flex justify-center text-vdblue">
-//           <div className=" border border-dblue p-2 rounded-md flex gap-2 justify-center text-sm ">
-//             <span className={`${accountType==="employer"?"bg-dblue text-white":""} p-2 rounded-md cursor-pointer`} onClick={()=>setAccountType("employer")}>Employer</span>
-//             <span className={`${accountType==="candidate"?"bg-dblue text-white":""} p-2 rounded-md cursor-pointer`}  onClick={()=> setAccountType("candidate")}> Job Seeker</span>
-//           </div>
-//         </div>
-//         <button
-//             type="submit"
-//             className=" w-full  p-2 mt-2 rounded-md border border-dblue"
-//           >
-//             Continue with Google
-//         </button>
-//         <div className='flex flex-col gap-1 text-sm'>
-//           <label htmlFor=''>
-//             Email Address
-//           </label>
-//           <input
-//           onChange={(e)=>setEmail(e.target.value)}
-//             type=" email"
-//             placeholder="email"
-//             className="border border-dblue rounded-md outline-none p-2"
-//           />
-//         </div>
-//         <div className='flex flex-col gap-1 text-sm'>
-//           <label htmlFor=''>
-//           Username
-//           </label>
-//           <input
-//           onChange={(e)=>setUsername(e.target.value)}
-//             type="username"
-//             placeholder="username or email"
-//             className="border border-dblue rounded-md outline-none p-2"
-//           />
-//         </div>
-
-//         <div className="flex flex-col gap-1 text-sm">
-//           <label htmlFor="">
-//             Password
-//           </label>
-//           <input
-//             onChange={(e)=>setPassword(e.target.value)}
-//             type="password"
-//             placeholder="password"
-//             className="border border-dblue  rounded-md outline-none p-2"
-//           />
-//         </div>
-
-//         <div className="flex justify-between">
-//           <div className="flex items-center gap-2">
-//             <input type="checkbox" />
-//             <p>Remember me</p>
-//           </div>
-//         </div>
-      
-
-//         <button
-//           className="bg-dblue font-bold hover:bg-lblue h-12 rounded-md text-lgray"
-//           onClick={(e)=>authenticate(e)}
-//         >
-//           LOGIN
-//         </button>
-//       </form>
-//       <p className="text-center py-4">
-//         Already have an account?
-//         <span
-//           className="font-bold text-dblue hover:text-dblue cursor-pointer pl-2"
-//           onClick={() => setOpenSignUp(false)}
-//         >
-//           SignIn
-//         </span>
-//       </p>
-//     </motion.div>
-//   );
-// }
 
 export default Login;
