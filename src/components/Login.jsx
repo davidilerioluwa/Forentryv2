@@ -78,11 +78,12 @@ function LoginDetails({ action,setAction,setOpenLogin}) {
       }
     })
     .catch((err)=>{
+      console.log(err);
       state.showLoading=false
       switch (err.response.data.message) {
         case "Account not activated":
           state.email= usernameorPassword
-          console.log(usernameorPassword);
+          
             setShowInactivePopup(true)
           console.log(err.response.data.StatusCode);
           break;
