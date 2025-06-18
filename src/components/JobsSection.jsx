@@ -13,12 +13,13 @@ const JobsSection = () => {
 
     useEffect(()=>{
       // when no id is provided from the params then the first entry from the jobsArray is set 
-        setJobId(jobsArr[0].jobId)
+        setJobId(jobsArr[0].id)
         
         // but if there is an id from the params that id is set as the curren id and is passed down
         {id && setJobId(id)}
       
     },[id])
+  //  console.log();
    
   return (
     <div className=' bg-lgray'>

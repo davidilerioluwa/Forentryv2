@@ -31,9 +31,9 @@ import ActivateAccount from './components/ActivateAccount';
 function App() {
   const snap = useSnapshot(state)
   
-  state.userToken=localStorage.getItem("userToken")
-  state.userId=localStorage.getItem("userId")
-  if(state.userToken){state.loggedIn= true}
+  // state.userToken=localStorage.getItem("userToken")
+  // state.userId=localStorage.getItem("userId")
+  // if(state.userToken){state.loggedIn= true}
   return (
     <>
       <Navbar/>

@@ -9,12 +9,8 @@ const Tabs = () => {
     state.showFooter=false
     return(()=>{state.showFooter=true})
   },[])
-  const handleScroll=(event)=>{
-    console.log(event.target)
-    console.log("L");
-  }
   return (
-    <div className=' bg-lgray ' onScroll={handleScroll}>
+    <div className=' bg-lgray ' >
       <div className='hidden lg:block px-4 '>
         <DropDown position={"fixed rounded-none z-0 drop-shadow-md left-0 border-none h-full "}/>
       </div>

@@ -1,6 +1,6 @@
 const jobsArr=[
     {
-        jobId:"1",
+        id:"1",
         employer:"Netflix",
         jobTitle:"Ui/UX designer",
         location:"California,USA",
@@ -10,7 +10,7 @@ const jobsArr=[
 
     },
     {
-        jobId:"2",
+        id:"2",
         employer:"Ethereum",
         jobTitle:"BlockChain Engineer",
         location:"Berlin, Germany",
@@ -20,7 +20,7 @@ const jobsArr=[
 
     },
     {
-        jobId:"3",
+        id:"3",
         employer:"Google",
         jobTitle:"Backend Web Developer",
         location:"Texas, USA",
@@ -30,7 +30,7 @@ const jobsArr=[
 
     },
     {
-        jobId:"4",
+        id:"4",
         employer:"Facebook",
         jobTitle:"Cyber security researcher",
         location:"Paris, France",
